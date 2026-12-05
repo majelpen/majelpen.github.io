@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coil — The Living Reading Sanctuary | Atmospheric RSVP, Neural Audiobook &amp; Sensory Skies</title>
+  <meta
+    name="description"
+    content="Coil transforms every EPUB, PDF, and classic into a living cinematic world. Real-time sentiment-reactive WebGL skies, material-true fractures, WPM-synced offline neural audiobooks, procedural rain &amp; hearth soundscapes, and hand-blown glass typography."
+  />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- OpenGraph / Pomelli Brand DNA Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Coil Reader" />
+  <meta property="og:title" content="Coil — Read Inside a Living Sky" />
+  <meta
+    property="og:description"
+    content="Where prose shapes the weather, glass shatters on the climax, and offline neural voices move in lockstep with your reading pace."
+  />
+  <meta property="og:image" content="./media/storm-thunderhead.webp" />
+
+  <!-- Brand Typography for Google Labs Pomelli DNA Scanner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil",
+    "alternateName": "Coil Living Reader",
+    "applicationCategory": "BookApplication",
+    "operatingSystem": "Android, Web",
+    "description": "An atmospheric focus reader and offline neural audiobook sanctuary whose living WebGL skies, glass typography, and procedural soundscapes respond in real time to the emotion and weather of every sentence.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Coil",
+      "slogan": "Read inside a living sky."
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --coil-abyss: #030712;
+      --coil-obsidian: #0b1220;
+      --coil-slate: #131d33;
+      --coil-amber: #f59e0b;
+      --coil-amber-soft: #fcd34d;
+      --coil-cyan: #38bdf8;
+      --coil-ivory: #f8fafc;
+      --coil-mist: #94a3b8;
+      --coil-border: rgba(248, 250, 252, 0.11);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-literary: 'EB Garamond', Georgia, serif;
+      --font-accent: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--coil-abyss);
+      color: var(--coil-ivory);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(960px 540px at 16% 6%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(880px 520px at 84% 12%, rgba(245, 158, 11, 0.13), transparent 62%),
+        linear-gradient(180deg, #030712 0%, #070d1b 50%, #030712 100%);
+      color: var(--coil-ivory);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 7, 18, 0.78);
+      border-bottom: 1px solid var(--coil-border);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-family: var(--font-accent);
+      font-size: 0.9rem;
+      color: var(--coil-mist);
+    }
+
+    .nav-links a:hover {
+      color: var(--coil-ivory);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--coil-amber), #d97706);
+      color: #070b14;
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.78);
+      color: var(--coil-ivory);
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 78px 0 64px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--coil-amber-soft);
+      font-family: var(--font-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--coil-amber-soft);
+    }
+
+    .hero-lead {
+      font-size: 1.14rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-specimen {
+      margin: 0 0 30px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(11, 18, 32, 0.85);
+      border-left: 3px solid var(--coil-amber);
+      font-family: var(--font-literary);
+      font-size: 1.24rem;
+      font-style: italic;
+      color: #f1f5f9;
+    }
+
+    .hero-specimen span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-accent);
+      font-style: normal;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--coil-cyan);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Framed Hero Device Showcase */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(330px, 82vw);
+      aspect-ratio: 9 / 18.8;
+      padding: 11px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #273248 0%, #0b111e 45%, #1e293b 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+        0 0 60px rgba(56, 189, 248, 0.14);
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #030712;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone-island {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 22px;
+      border-radius: 999px;
+      background: #04070f;
+      z-index: 4;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-word-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(3, 7, 18, 0.24), transparent 68%);
+      pointer-events: none;
+    }
+
+    .rsvp-word-demo {
+      font-family: var(--font-literary);
+      font-size: 2.35rem;
+      letter-spacing: 0.02em;
+      color: var(--coil-ivory);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .rsvp-word-demo b {
+      color: var(--coil-amber);
+      font-weight: 600;
+    }
+
+    .phone-caption-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(9, 13, 24, 0.82);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-family: var(--font-accent);
+      font-size: 0.72rem;
+      color: #fde68a;
+    }
+
+    /* ── Pillars ────────────────────────────────────────────────────────── */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--coil-border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      line-height: 1.16;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--coil-mist);
+      font-size: 1.05rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-card {
+      padding: 28px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.72), rgba(11, 18, 32, 0.92));
+      border: 1px solid var(--coil-border);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-family: var(--font-accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coil-cyan);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    /* ── Living Atmospheres Catalog (Pomelli Image Bank) ────────────────── */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .catalog-item {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--coil-obsidian);
+      border: 1px solid var(--coil-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .catalog-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #050914;
+    }
+
+    .catalog-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .catalog-item:hover .catalog-media img {
+      transform: scale(1.04);
+    }
+
+    .catalog-copy {
+      padding: 20px 22px 24px;
+    }
+
+    .catalog-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .catalog-copy p {
+      font-size: 0.9rem;
+      color: var(--coil-mist);
+    }
+
+    /* ── Explicit Brand DNA Strip ───────────────────────────────────────── */
+    .dna-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      padding: 34px;
+      border-radius: 24px;
+      background: rgba(11, 18, 32, 0.9);
+      border: 1px solid var(--coil-border);
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .swatch {
+      border-radius: 14px;
+      padding: 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-accent);
+      font-size: 0.72rem;
+    }
+
+    .swatch-chip {
+      height: 44px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .voice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .voice-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      font-family: var(--font-accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 42px 0 58px;
+      border-top: 1px solid var(--coil-border);
+      color: var(--coil-mist);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .dna-panel {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid,
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatches {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="./media/coil-icon.png" alt="Coil Living Reader emblem" />
+        <span>Coil</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#sanctuary">Why Coil</a>
+        <a href="#atmospheres">Living Skies</a>
+        <a href="#audiobook">WPM Audiobook</a>
+        <a href="#brand-dna">Brand Aesthetic</a>
+      </nav>
+      <a class="btn-primary" href="../">Open Coil Reader</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Atmospheric Focus Reader &amp; Offline Neural Audiobook</span>
+        <h1>Read inside a <em>living sky</em> that feels every line.</h1>
+        <p class="hero-lead">
+          Coil anchors your eyes in calm, effortless flow while twenty-eight real-time shaders,
+          hand-blown glass typography, and WPM-synced offline neural voices breathe with the
+          emotion, temperature, and weather of your book.
+        </p>
+        <blockquote class="hero-specimen">
+          “When thunder breaks on the page, lightning arcs through the clouds overhead—and fractured
+          mirrors mend from the tips inward as warmth returns to the chapter.”
+          <span>100% On-Device · EPUB, PDF &amp; Classics · Zero Ads or Distractions</span>
+        </blockquote>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="../">Start Reading Free</a>
+          <a class="btn-secondary" href="#atmospheres">Explore the Atmospheres</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone-frame">
+          <div class="phone-island"></div>
+          <div class="phone-screen">
+            <img
+              src="./media/hero-phone-screen.webp"
+              alt="Coil Storm Thunderhead atmosphere lit from within by lightning"
+            />
+            <div class="phone-caption-pill">260 WPM · Synced Neural Voice · Storm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sanctuary">
+      <div class="section-head">
+        <span class="eyebrow">Built for Deep Focus &amp; Book Lovers</span>
+        <h2>Designed for minds that wander on static walls of text.</h2>
+        <p class="section-sub">
+          Traditional e-readers hand you a spreadsheet of grey paragraphs. Coil gives every word
+          its own stage, cadence, and sensory room—turning distracted scrolling into deep literary immersion.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-tag">Sentiment &amp; Sensory Shaders</span>
+          <h3>Prose-Driven Weather &amp; Fractures</h3>
+          <p>
+            Cold passages grow crystalline frost across the edges; hearth scenes glow with rising
+            embers; violent turns fracture mirror, windowpane, ice, or crystal—then zip shut as calm returns.
+          </p>
+        </article>
+
+        <article class="pillar-card" id="audiobook">
+          <span class="pillar-tag">Streaming WSOLA Neural Voice</span>
+          <h3>Live WPM-Synced Audiobook</h3>
+          <p>
+            Listen to any chapter with warm, 100% offline neural voices locked word-for-word to the
+            RSVP stream. Drag your WPM mid-sentence and the voice accelerates smoothly without pitch shift.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag">Optical Craft &amp; Smart Books</span>
+          <h3>Blown Glass, Bubbles &amp; Smart Chapters</h3>
+          <p>
+            Read in refractive hand-blown glass or interactive floating bubbles, with automatic
+            PDF/EPUB chapter discovery and non-destructive skipping past footnotes and publishing matter.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="atmospheres">
+      <div class="section-head">
+        <span class="eyebrow">Signature Worlds</span>
+        <h2>Six living atmospheres, rendered at 60fps in your palm.</h2>
+        <p class="section-sub">
+          Paired automatically to each book’s emotional arc and procedural rain, ocean, hearth, and
+          storm soundscapes.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/storm-thunderhead.webp"
+              alt="Coil Storm atmosphere with towering thunderheads lit from within by lightning"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Storm — Thunderhead Dome</h3>
+            <p>Towering nocturnal thunderheads lit from within by forked sheet lightning at narrative peaks.</p>
+          </div>
+        </article>
+
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/mirrors-shatter.webp"
+              alt="Coil Hall of Infinity mirror reflections fracturing under tense prose"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Hall of Infinity</h3>
+            <p>Recursive candlelit mirror corridors that fracture violently on dark turns and heal inward in quiet scenes.</p>
+          </div>
+        </article>
+
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/horizon-ocean.webp"
+              alt="Coil Horizon 3D ocean waves with iridescent bubble typography"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Horizon &amp; Bubbles</h3>
+            <p>3D open-ocean swells shifting from golden dusk to moonlit calm beneath tactile, pop-able bubble letters.</p>
+          </div>
+        </article>
+
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/rainy-pane.webp"
+              alt="Coil Rainy Glass atmosphere with neon bokeh droplets and windowpane fracture"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Rainy Glass</h3>
+            <p>Refractive raindrops trailing down midnight glass over blurred city lights and gentle procedural rain.</p>
+          </div>
+        </article>
+
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/elements-frost.webp"
+              alt="Coil Elements atmosphere crystallizing frost and thermal ice cracks"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Elements — Frost &amp; Hearth</h3>
+            <p>Physical cold crystallizes window frost on wintry sentences; hearth warmth melts the ice from within.</p>
+          </div>
+        </article>
+
+        <article class="catalog-item">
+          <div class="catalog-media">
+            <img
+              src="./media/blown-glass.webp"
+              alt="Coil Blown Glass 3D refractive typography glowing over warm embers"
+            />
+          </div>
+          <div class="catalog-copy">
+            <h3>Hand-Blown Glass Type</h3>
+            <p>Real-time GPU-refracted glass letterforms that bend and tint the living sky directly behind every word.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="brand-dna">
+      <div class="dna-panel">
+        <div>
+          <span class="eyebrow">Visual Identity &amp; Palette</span>
+          <h2>Crafted like a midnight edition bound in glass and ember.</h2>
+          <p class="section-sub">
+            Coil pairs deep nocturnal obsidian surfaces with warm hearth-amber focal accents and
+            celestial cyan refraction—protecting night vision while making every word luminous.
+          </p>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#030712;"></div>
+              <strong>Abyss</strong><br />#030712
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#0B1220;"></div>
+              <strong>Obsidian</strong><br />#0B1220
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#F59E0B;"></div>
+              <strong>Hearth Amber</strong><br />#F59E0B
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#38BDF8;"></div>
+              <strong>Sky Cyan</strong><br />#38BDF8
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:#F8FAFC;"></div>
+              <strong>Parchment</strong><br />#F8FAFC
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Editorial Voice</span>
+          <h3 style="font-family:var(--font-display);font-size:1.55rem;margin-bottom:10px;">
+            Poetic. Calm. Tactile. Literary.
+          </h3>
+          <p style="color:#cbd5e1;font-size:0.95rem;">
+            Coil speaks to nocturnal readers, neurodivergent speed-readers, and lovers of physical
+            craft—celebrating the feeling of losing yourself inside a chapter without notifications,
+            accounts, or cloud tracking.
+          </p>
+          <div class="voice-pills">
+            <span class="voice-pill">Atmospheric</span>
+            <span class="voice-pill">Literary Sanctuary</span>
+            <span class="voice-pill">Sensory Craft</span>
+            <span class="voice-pill">100% Offline Privacy</span>
+            <span class="voice-pill">ADHD-Friendly Flow</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>
+      <strong>Coil — Living Reading Sanctuary</strong> · Offline EPUB, PDF &amp; Neural Audiobook Reader
+    </div>
+    <div>
+      <a href="../privacy.html">Privacy Policy</a> · <a href="../licenses.html">Open Source Licenses</a>
+    </div>
+  </footer>
+</body>
+</html>
