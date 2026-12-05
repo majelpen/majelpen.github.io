@@ -3,217 +3,1246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coil — a quiet place to read</title>
-  <meta name="description" content="coil streams a book one word at a time under a living sky that reads along with you." />
+  <title>coil — a quiet place to read, under a living sky</title>
+  <meta
+    name="description"
+    content="coil streams a book one word at a time under twenty-eight living skies that take their weather from the page — with refractive glass type, 1-tap definitions, and offline WPM-synced neural voices."
+  />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- OpenGraph / Social & Brand Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="coil" />
+  <meta property="og:title" content="coil — a quiet place to read, under a living sky" />
+  <meta
+    property="og:description"
+    content="One word at a time under a sky that reads along with you. Prose-driven weather, hand-blown glass &amp; bubble type, 1-tap word definitions, and live WPM-synced offline neural narration."
+  />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/storm-thunderhead.webp" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
   <!--
-    Device-sniffing store hop for coil. Every share card's QR and printed
-    link ("majelpen.github.io/coil") lands here, so this ONE page decides
-    where a scanner ends up — which is what lets the same printed card serve
-    Android today and iPhone later without regenerating anything.
+    Landing page + QR device-sniffing store hop for coil.
+    Every share card's QR ("https://majelpen.github.io/coil/") lands here:
+    - Bare /coil/ on iOS or Android hops straight to its store so printed QR
+      cards remain a single instant scan.
+    - Direct visits to /coil/index.html, ?stay=1, internal navigation from
+      privacy/licences, and all desktop browsers render the full showcase.
 
-    DEPLOY: copy this directory into the majelpen.github.io repo as /coil/
-    (see DEPLOY.md next to this file).
-
-    IOS_URL and PLAY_URL below are the only two destinations. Each drives
-    both its own button and its platform's redirect, so the button a visitor
-    sees and the store a scanner lands in can never disagree. Leaving IOS_URL
-    empty degrades to an inert "coming soon" pill rather than a dead link.
+    IOS_URL and PLAY_URL below are the single source of truth for both the
+    store buttons and the QR redirect.
   -->
   <style>
-    :root { --amber: #fbbf24; --ink: #030712; }
+    :root {
+      color-scheme: dark;
+      --amber: #fbbf24;
+      --amber-deep: #f59e0b;
+      --ink: #030712;
+      --obsidian: #0a101f;
+      --panel: rgba(13, 20, 36, 0.72);
+      --border: rgba(248, 250, 252, 0.11);
+      --border-strong: rgba(248, 250, 252, 0.2);
+      --ivory: #f9fafb;
+      --mist: rgba(249, 250, 252, 0.7);
+      --muted: rgba(249, 250, 252, 0.46);
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --display: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      background: var(--ink);
+      color: var(--ivory);
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: #030712;
+      background-color: var(--ink);
       background-image:
-        radial-gradient(ellipse 70% 55% at 22% 10%, rgba(99, 102, 241, 0.30), transparent 72%),
-        radial-gradient(ellipse 60% 50% at 80% 85%, rgba(20, 60, 90, 0.35), transparent 70%),
-        radial-gradient(ellipse 40% 35% at 50% 45%, rgba(251, 191, 36, 0.07), transparent 75%);
+        radial-gradient(ellipse 75% 42% at 20% 6%, rgba(56, 130, 190, 0.22), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 82% 14%, rgba(99, 102, 241, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 50% 48%, rgba(251, 191, 36, 0.06), transparent 75%),
+        linear-gradient(180deg, #030712 0%, #070d1c 48%, #030712 100%);
       min-height: 100vh;
+      font-family: var(--serif);
+      color: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(68rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    /* ── Top quiet bar ─────────────────────────────────────────────────── */
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      color: #f9fafb;
-      text-align: center;
-      padding: 2rem;
+      justify-content: space-between;
+      padding: 1.35rem 0;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: var(--muted);
     }
-    .card { max-width: 26rem; }
-    .mark { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 1.6rem; display: block; }
-    h1 {
-      font-size: 3.2rem;
+
+    .topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .topbar-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .topbar-brand span {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
       color: var(--amber);
-      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
     }
-    .tagline { font-size: 1.05rem; color: rgba(249, 250, 252, 0.72); line-height: 1.6; margin-bottom: 2.2rem; font-style: italic; }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .topbar-links a {
+      text-decoration: none;
+      color: var(--mist);
+      transition: color 0.18s ease;
+    }
+
+    .topbar-links a:hover { color: var(--ivory); }
+
+    /* ── Hero ──────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 2.2rem 0 4rem;
+      text-align: center;
+    }
+
+    .mark {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      margin: 0 auto 1.35rem;
+      display: block;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(251, 191, 36, 0.14);
+    }
+
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(3rem, 7vw, 4.1rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--amber);
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+      font-size: clamp(1.14rem, 2.5vw, 1.34rem);
+      color: rgba(249, 250, 252, 0.84);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* ── Store CTAs ──────────────────────────────────────────────────────
+       Equal-width pills driven by PLAY_URL and IOS_URL so neither store
+       looks like an afterthought and neither link can ever drift from the
+       QR redirect target. */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0 auto 2.5rem;
+    }
+
     .cta {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 17.25rem;
+      max-width: 100%;
+      white-space: nowrap;
       background: var(--amber);
       color: var(--ink);
-      font-family: -apple-system, system-ui, sans-serif;
+      font-family: var(--sans);
       font-weight: 700;
-      font-size: 1rem;
-      padding: 0.9rem 2.2rem;
-      border-radius: 50px;
+      font-size: 0.96rem;
+      padding: 0.88rem 1.35rem;
+      border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 4px 24px rgba(251, 191, 36, 0.35);
+      border: 1px solid transparent;
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.30);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-    /* Two stores, stacked rather than side by side: at 26rem the card is
-       narrower than two pills, and a row that wraps on a phone reads as a
-       mistake. Equal widths so neither store looks like an afterthought. */
-    /* The row carries the width and both pills fill it, rather than each
-       sizing to its own label — "Download on the App Store" is 42px longer
-       than "Get it on Google Play", and two nearly-but-not-quite equal pills
-       read as a mistake where two identical ones read as a pair. */
-    .cta-row {
-      display: flex; flex-direction: column; align-items: stretch;
-      gap: 0.7rem; width: min(18.5rem, 100%); margin: 0 auto;
+
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.40);
     }
-    .cta-row .cta { width: 100%; padding-left: 1rem; padding-right: 1rem; }
-    /* The App Store pill is deliberately NOT amber. One primary action stays
-       primary; a second identical pill would make the pair read as a choice
-       the visitor has to weigh rather than "whichever phone you carry". */
+
     .cta.secondary {
       background: rgba(249, 250, 252, 0.07);
-      color: #f9fafb;
-      border: 1px solid rgba(249, 250, 252, 0.22);
+      color: var(--ivory);
+      border-color: rgba(249, 250, 252, 0.22);
       box-shadow: none;
     }
-    /* No listing yet: it must not look clickable, and must say why. */
+
+    .cta.secondary:hover {
+      background: rgba(249, 250, 252, 0.12);
+      box-shadow: none;
+    }
+
     .cta.pending {
       background: rgba(249, 250, 252, 0.03);
       color: rgba(249, 250, 252, 0.38);
       border-color: rgba(249, 250, 252, 0.10);
+      box-shadow: none;
       cursor: default;
       pointer-events: none;
     }
-    /* Footer nav — matches the one on privacy/licences so the three pages
-       read as one site. Quiet by design: it must not compete with the store
-       buttons, which are the only thing this page is asking anyone to do. */
-    .site-nav {
-      margin-top: 2.6rem;
-      font-family: -apple-system, system-ui, sans-serif;
-      font-size: 0.82rem;
-      color: rgba(249, 250, 252, 0.35);
-    }
-    .site-nav a { color: rgba(249, 250, 252, 0.55); text-decoration: none; }
-    .site-nav a:hover { text-decoration: underline; }
-    .site-nav .sep { padding: 0 0.5rem; color: rgba(249, 250, 252, 0.18); }
-    .site-nav [aria-current] { color: rgba(249, 250, 252, 0.75); }
-    .note { margin-top: 1.4rem; font-family: -apple-system, system-ui, sans-serif; font-size: 0.85rem; color: rgba(249, 250, 252, 0.45); line-height: 1.5; }
 
-    /* ── The demo ────────────────────────────────────────────────────────
-       A real sentence streamed the way the app streams it, because the
-       pitch is the FEELING of being read to and that cannot be described
-       in a paragraph — the same reasoning as DemoIntro in the app itself.
-       Deliberately self-contained: DEPLOY.md copies one HTML file and one
-       icon, so no build step, no fonts fetched, no network. */
+    /* ── Interactive Live Stage ──────────────────────────────────────────
+       Streams real public-domain prose at the fixed recognition point over
+       a reactive sky. Visitors can switch places, pause on any word, and
+       tap the paused word to open its literary gloss & pronunciation.
+       No guide marks above or below the highlighted letter, anywhere, ever —
+       that treatment is another product's trade dress. The amber letter is
+       the anchor and the only anchor. */
+    .stage-shell {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
     .demo {
       position: relative;
-      margin: 0 auto 2rem;
-      max-width: 24rem;
-      height: 8.2rem;
-      border-radius: 18px;
-      border: 1px solid rgba(249, 250, 252, 0.10);
-      background: rgba(255, 255, 255, 0.035);
+      height: 14.5rem;
+      border-radius: 24px;
+      border: 1px solid rgba(249, 250, 252, 0.14);
+      background: #060c1a;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    /* The sky. Two slow drifting fields — the app's atmosphere reacts to the
-       sentiment of what you are reading; this is a still of that idea. */
-    .demo::before {
-      content: '';
+
+    .demo-sky {
       position: absolute;
-      inset: -40%;
+      inset: -30%;
+      pointer-events: none;
+      transition: opacity 0.9s ease, filter 0.9s ease;
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+
+    .demo[data-scene="storm"] .demo-sky {
       background:
-        radial-gradient(ellipse 50% 40% at 30% 40%, rgba(56, 130, 190, 0.42), transparent 70%),
-        radial-gradient(ellipse 45% 38% at 72% 62%, rgba(99, 102, 241, 0.34), transparent 72%);
-      animation: drift 26s ease-in-out infinite alternate;
+        radial-gradient(ellipse 52% 42% at 32% 34%, rgba(71, 108, 158, 0.56), transparent 70%),
+        radial-gradient(ellipse 56% 48% at 72% 66%, rgba(30, 52, 88, 0.72), transparent 74%),
+        radial-gradient(ellipse 32% 24% at 52% 24%, rgba(226, 238, 255, 0.22), transparent 65%);
     }
+
+    .demo[data-scene="frost"] .demo-sky {
+      background:
+        radial-gradient(ellipse 58% 46% at 24% 26%, rgba(125, 211, 252, 0.34), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 78% 72%, rgba(56, 98, 148, 0.46), transparent 72%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.5), rgba(3, 7, 18, 0.92));
+    }
+
+    .demo[data-scene="embers"] .demo-sky {
+      background:
+        radial-gradient(ellipse 54% 44% at 48% 82%, rgba(234, 88, 12, 0.42), transparent 68%),
+        radial-gradient(ellipse 46% 36% at 28% 46%, rgba(251, 191, 36, 0.22), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 70% 25%, rgba(68, 28, 22, 0.55), transparent 74%);
+    }
+
+    .demo[data-scene="horizon"] .demo-sky {
+      background:
+        radial-gradient(ellipse 64% 40% at 50% 30%, rgba(56, 189, 248, 0.28), transparent 70%),
+        radial-gradient(ellipse 70% 45% at 50% 85%, rgba(14, 116, 144, 0.44), transparent 72%),
+        radial-gradient(ellipse 35% 25% at 68% 36%, rgba(251, 191, 36, 0.18), transparent 68%);
+    }
+
+    /* Subtle frost vignette when in Elements · Frost */
+    .demo-frost-rim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      box-shadow: inset 0 0 48px rgba(186, 230, 253, 0.28), inset 0 0 14px rgba(224, 242, 254, 0.22);
+    }
+
+    .demo[data-scene="frost"] .demo-frost-rim { opacity: 1; }
+
+    /* Occasional distant sheet-lightning flash in Storm */
+    .demo-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 58% 24%, rgba(224, 238, 255, 0.34), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.18s ease-out;
+    }
+
+    .demo-flash.lit { opacity: 1; }
+
     @keyframes drift {
-      from { transform: translate3d(-4%, -2%, 0) scale(1.05); }
-      to   { transform: translate3d(5%, 3%, 0) scale(1.18); }
+      from { transform: translate3d(-3%, -2%, 0) scale(1.04); }
+      to   { transform: translate3d(4%, 3%, 0) scale(1.14); }
     }
-    /* Fixed-centre layout: the recognition point is PINNED and the word grows
-       either side of it, which is the whole mechanism. Three slots, and the
-       middle one never moves. */
+
+    .demo-topline {
+      position: absolute;
+      top: 0.85rem;
+      left: 1.15rem;
+      right: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: rgba(249, 250, 252, 0.52);
+      z-index: 2;
+    }
+
+    .demo-book {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      color: rgba(249, 250, 252, 0.72);
+    }
+
+    .demo-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(3, 7, 18, 0.48);
+      border: 1px solid rgba(249, 250, 252, 0.12);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .demo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .demo.is-paused .demo-dot {
+      background: #94a3b8;
+    }
+
+    /* Fixed-centre ORP layout: three slots, middle character pinned. */
     .rsvp {
       position: relative;
+      z-index: 2;
       display: flex;
       align-items: baseline;
       justify-content: center;
       width: 100%;
-      font-size: clamp(1.5rem, 7vw, 2.1rem);
+      padding: 0 1rem;
+      font-family: Georgia, 'EB Garamond', serif;
+      font-size: clamp(1.9rem, 6.2vw, 2.75rem);
       letter-spacing: 0.01em;
       white-space: pre;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
     }
-    /* Only the three SLOTS are blocks. A blanket rule here stacks the
-       context spans nested inside them onto their own lines. */
+
     .r-left  { flex: 1 1 0; text-align: right; overflow: hidden; }
     .r-right { flex: 1 1 0; text-align: left; overflow: hidden; }
     .r-orp   { flex: 0 0 auto; color: var(--amber); }
-    /* No guide marks above or below the highlighted letter, anywhere, ever —
-       that treatment is another product's trade dress. The amber letter is
-       the anchor and the only anchor. */
-    .r-ctx { opacity: 0.30; font-size: 0.62em; }
+    .r-ctx   { opacity: 0.28; font-size: 0.64em; }
+
+    /* Blown-glass & bubble word craft treatments in the live stage */
+    .demo[data-scene="embers"] #w-left,
+    .demo[data-scene="embers"] #w-right {
+      color: rgba(255, 248, 235, 0.86);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 20px rgba(234, 88, 12, 0.38);
+    }
+
+    .demo[data-scene="horizon"] #w-left,
+    .demo[data-scene="horizon"] #w-right {
+      color: rgba(224, 247, 255, 0.92);
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .demo.is-paused .rsvp-word-hit {
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.45);
+    }
+
+    /* Inline 1-tap dictionary card expanding cleanly below the stage */
+    .demo-dict {
+      margin: 0.75rem auto 0;
+      width: min(30rem, 100%);
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(10, 16, 31, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.30);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      text-align: left;
+      font-family: var(--sans);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .demo-dict.open { display: block; }
+
+    .demo-dict-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .demo-dict-word {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .demo-dict-pos {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-left: 0.4rem;
+    }
+
+    .demo-dict-speak {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .demo-dict-def {
+      font-size: 0.82rem;
+      color: rgba(249, 250, 252, 0.84);
+      line-height: 1.45;
+    }
+
     .demo-caption {
       position: absolute;
-      bottom: 0.55rem;
-      left: 0;
-      right: 0;
-      font-family: -apple-system, system-ui, sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.09em;
+      bottom: 0.7rem;
+      left: 1rem;
+      right: 1rem;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(249, 250, 252, 0.28);
+      color: rgba(249, 250, 252, 0.42);
     }
+
+    /* Scene switcher pills under the live stage */
+    .scene-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.95rem;
+    }
+
+    .scene-tab {
+      appearance: none;
+      background: rgba(249, 250, 252, 0.045);
+      color: var(--mist);
+      border: 1px solid rgba(249, 250, 252, 0.11);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .scene-tab:hover {
+      color: var(--ivory);
+      border-color: rgba(249, 250, 252, 0.24);
+    }
+
+    .scene-tab[aria-selected="true"] {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    /* ── Trio Device Banner ────────────────────────────────────────────── */
+    .trio-showcase {
+      margin: 3.6rem auto 1rem;
+      max-width: 56rem;
+      text-align: center;
+    }
+
+    .trio-showcase img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.65));
+    }
+
+    .trio-caption {
+      margin-top: 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── Section scaffolding ───────────────────────────────────────────── */
+    .section {
+      padding: 4.5rem 0;
+      border-top: 1px solid rgba(249, 250, 252, 0.07);
+    }
+
+    .section-head {
+      max-width: 40rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-head p {
+      font-size: 1.12rem;
+      color: var(--mist);
+      line-height: 1.62;
+    }
+
+    /* ── Living Skies Gallery (6 real shader captures) ─────────────────── */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .place-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .place-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .place-media {
+      aspect-ratio: 4 / 3;
+      background: #050914;
+      overflow: hidden;
+    }
+
+    .place-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .place-card:hover .place-media img {
+      transform: scale(1.035);
+    }
+
+    .place-body {
+      padding: 1.15rem 1.25rem 1.35rem;
+    }
+
+    .place-body h3 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 0.35rem;
+    }
+
+    .place-body p {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+
+    .more-places {
+      margin-top: 1.6rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 16px;
+      background: rgba(249, 250, 252, 0.03);
+      border: 1px solid rgba(249, 250, 252, 0.08);
+      font-family: var(--sans);
+      font-size: 0.87rem;
+      color: var(--mist);
+      line-height: 1.6;
+    }
+
+    .more-places strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    /* ── Audiobook & Soundscapes Split Feature ─────────────────────────── */
+    .audio-split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .audio-points {
+      display: grid;
+      gap: 1.15rem;
+      margin-top: 1.75rem;
+    }
+
+    .audio-point {
+      padding: 1.05rem 1.2rem;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .audio-point h3 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 0.28rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+
+    .audio-point p {
+      font-family: var(--sans);
+      font-size: 0.87rem;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+
+    .audio-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .audio-visual img {
+      width: min(21rem, 100%);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 26px 50px rgba(0, 0, 0, 0.65));
+    }
+
+    /* ── Reading Craft & Sanctuary Grid ────────────────────────────────── */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .craft-card {
+      padding: 1.4rem 1.45rem;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .craft-kicker {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .craft-card h3 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 0.45rem;
+    }
+
+    .craft-card p {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.58;
+    }
+
+    /* ── Closing CTA + Shared Footer Nav ───────────────────────────────── */
+    .closing {
+      padding: 4.2rem 0 3.4rem;
+      border-top: 1px solid rgba(249, 250, 252, 0.08);
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.6vw, 2.3rem);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    .closing p {
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--mist);
+      margin-bottom: 1.8rem;
+    }
+
+    /* Matches privacy.html and licenses.html so all three read as one site */
+    .site-nav {
+      margin-top: 2.8rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: rgba(249, 250, 252, 0.38);
+    }
+
+    .site-nav a {
+      color: rgba(249, 250, 252, 0.6);
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { text-decoration: underline; }
+    .site-nav .sep { padding: 0 0.55rem; color: rgba(249, 250, 252, 0.2); }
+    .site-nav [aria-current] { color: rgba(249, 250, 252, 0.82); }
+
+    @media (max-width: 920px) {
+      .places-grid,
+      .craft-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .audio-split {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+      .audio-visual {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar-links { display: none; }
+      .hero { padding-top: 1.2rem; }
+      .cta-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .cta { width: min(19rem, 100%); }
+      .places-grid,
+      .craft-grid {
+        grid-template-columns: 1fr;
+      }
+      .demo { height: 14.2rem; }
+      .demo-caption {
+        justify-content: center;
+        font-size: 0.64rem;
+        letter-spacing: 0.07em;
+      }
+      #demo-hint { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .demo::before { animation: none; }
+      .demo-sky { animation: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img class="mark" src="icon.png" alt="" />
-    <h1>coil</h1>
-    <p class="tagline">A quiet place to read at the end of the day. One word at a time, under a sky that reads along with you.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="rsvp">
-        <span class="r-left"><span class="r-ctx" id="ctx-l"></span><span id="w-left"></span></span><span class="r-orp" id="w-orp"></span><span class="r-right"><span id="w-right"></span><span class="r-ctx" id="ctx-r"></span></span>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="topbar-brand" href="./index.html">
+        <img src="./icon.png" alt="coil app icon" />
+        <span>coil</span>
+      </a>
+      <nav class="topbar-links" aria-label="Sections">
+        <a href="#places">Living skies</a>
+        <a href="#voice">Voice &amp; sound</a>
+        <a href="#craft">How it reads</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="mark" src="./icon.png" alt="coil emblem" />
+        <h1>coil</h1>
+        <p class="tagline">
+          A quiet place to read, whatever the hour. One word at a time, under a living sky that takes its weather, light, and voice from the page.
+        </p>
+
+        <div class="cta-row">
+          <a id="cta" class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+          <a id="cta-ios" class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+        </div>
+
+        <div class="stage-shell">
+          <div class="demo" id="demo-stage" data-scene="storm" role="region" aria-label="Live interactive reading preview">
+            <div class="demo-sky" aria-hidden="true"></div>
+            <div class="demo-frost-rim" aria-hidden="true"></div>
+            <div class="demo-flash" id="demo-flash" aria-hidden="true"></div>
+
+            <div class="demo-topline">
+              <span class="demo-book" id="demo-book">Moby-Dick</span>
+              <span class="demo-status-pill">
+                <span class="demo-dot"></span>
+                <span id="demo-state-label">Streaming · tap to pause</span>
+              </span>
+            </div>
+
+            <div class="rsvp" aria-live="off">
+              <span class="r-left"><span class="r-ctx" id="ctx-l"></span><span class="rsvp-word-hit" id="w-left"></span></span><span class="r-orp rsvp-word-hit" id="w-orp"></span><span class="r-right"><span class="rsvp-word-hit" id="w-right"></span><span class="r-ctx" id="ctx-r"></span></span>
+            </div>
+
+            <div class="demo-caption">
+              <span id="demo-place-caption">Storm · 300 words a minute</span>
+              <span id="demo-hint">Tap stage to pause &amp; define any word</span>
+            </div>
+          </div>
+
+          <div class="demo-dict" id="demo-dict" role="dialog" aria-label="Word definition">
+            <div class="demo-dict-head">
+              <div>
+                <span class="demo-dict-word" id="dict-word">watery</span>
+                <span class="demo-dict-pos" id="dict-pos">adj · wa·ter·y</span>
+              </div>
+              <button type="button" class="demo-dict-speak" id="dict-speak">Listen</button>
+            </div>
+            <div class="demo-dict-def" id="dict-def">Consisting of or pertaining to the open sea; spread beneath rain or ocean mist.</div>
+          </div>
+
+          <div class="scene-tabs" role="tablist" aria-label="Choose a sky">
+            <button type="button" class="scene-tab" role="tab" aria-selected="true" data-pick="storm">Storm · Moby-Dick</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="frost">Elements · Frankenstein</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="embers">Blown Glass · Jane Eyre</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="horizon">Horizon · The Odyssey</button>
+          </div>
+        </div>
+
+        <figure class="trio-showcase">
+          <img
+            src="./media/flagship-trio.webp"
+            alt="Three phones running coil: Horizon at dusk, Storm clouds overhead, and Elements growing crystalline winter frost around the pinned word"
+            loading="eager"
+          />
+          <figcaption class="trio-caption">
+            The recognition point stays pinned in warm amber so your eyes never chase lines across a page — while the surrounding sentence rests quietly in refractive glass.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ── Section 1: 28 Living Places & Prose-Driven Weather ─────────── -->
+      <section class="section" id="places">
+        <div class="section-head">
+          <span class="eyebrow">Twenty-Eight Living Places</span>
+          <h2>Weather that rises from the sentence you are reading.</h2>
+          <p>
+            coil reads the emotional arc and physical weather of each chapter ahead of time. Cold pages grow frost across the glass, dark turns fracture mirrors or ice before mending as warmth returns, and skies follow your local clock and tonight’s real phase of the moon.
+          </p>
+        </div>
+
+        <div class="places-grid">
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/storm-thunderhead.webp" alt="Storm atmosphere with towering clouds lit from behind behind unlit glass letters" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Storm</h3>
+              <p>Clouds gather with the tension of the chapter, lit from behind with a burning silver rim and sheet lightning on dramatic peaks.</p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/mirrors-shatter.webp" alt="Hall of Infinity candlelit mirrors fracturing on a dark climax" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Hall of Infinity</h3>
+              <p>Lamps flanking facing mirrors that recede forever — fracturing sharply on violent turns and zipping shut from the tips inward as calm returns.</p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/blown-glass.webp" alt="Blown Glass typography bending sunset water and clouds through clear refractive letters" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Blown Glass</h3>
+              <p>Every letter is shaped from clear, real-time GPU glass that bends and tints the living sky directly behind the word you are reading.</p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/horizon-ocean.webp" alt="Horizon ocean waves beneath floating iridescent soap-bubble letters" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Horizon &amp; Bubbles</h3>
+              <p>Open-ocean swells rolling from golden dusk to starlight beneath soap-film bubble letters — pause and tap any bubble to hear it pop on a quiet scale.</p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/rainy-pane.webp" alt="Rainy Glass wet windowpane catching warm streetlamp bokeh at night" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Rainy Glass</h3>
+              <p>A city street seen through a wet window: drops gather, trail downward with streetlamps caught inside them, and soften by daylight.</p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="./media/elements-frost.webp" alt="Elements growing crystalline frost along the screen edges during an arctic passage" loading="lazy" />
+            </div>
+            <div class="place-body">
+              <h3>Elements — Frost &amp; Hearth</h3>
+              <p>Wintry chapters crystallize ice across the pane; a fireside scene melts it away into rising embers and heat haze.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="more-places">
+          <strong>And twenty-two more places inside the app:</strong>
+          <em>The Gyre</em>, <em>Dying Embers</em>, <em>Komorebi</em> (sunlight through a swaying canopy), <em>Suminagashi</em> (marbled ink on dark water), <em>Celestial Orrery</em>, <em>The Gallery</em> (fourteen paintings hung by mood — Turner for a storm, Friedrich for awe, Whistler for a quiet night), <em>Woven</em>, <em>Star Chart</em>, <em>Universe in a Drop</em>, <em>Zellige</em>, <em>Under the Lens</em>, <em>Amalgamation</em>, and the <em>Deep Focus</em> vault &amp; textbook blueprint.
+        </div>
+      </section>
+
+      <!-- ── Section 2: Offline WPM-Synced Neural Audiobook ─────────────── -->
+      <section class="section" id="voice">
+        <div class="audio-split">
+          <div>
+            <span class="eyebrow">Voice &amp; Atmosphere</span>
+            <h2 style="font-family:var(--display);font-size:clamp(1.85rem,4vw,2.5rem);line-height:1.18;margin-bottom:0.8rem;">
+              A narrator on your phone, locked word-for-word to your pace.
+            </h2>
+            <p style="font-size:1.1rem;color:var(--mist);">
+              Turn any EPUB, PDF, or classic into a synchronized audiobook without ever sending a page to the cloud. Drag your speed from a gentle murmur to rapid study mid-sentence and the voice follows smoothly without changing pitch.
+            </p>
+
+            <div class="audio-points">
+              <div class="audio-point">
+                <h3>Studio AI &amp; Instant Voices <span class="badge">100% On-Device</span></h3>
+                <p>
+                  Choose between four warm neural narrators powered locally by <em>Kokoro-82M</em> — mastered for warm, unhurried storytelling — or zero-download <em>Instant</em> device voices that start in milliseconds.
+                </p>
+              </div>
+
+              <div class="audio-point">
+                <h3>Phase-Locked WPM Sync</h3>
+                <p>
+                  The highlighted word and the spoken syllable never drift apart. Pause to inspect a sentence, scrub back a few lines, or nudge your WPM live while listening.
+                </p>
+              </div>
+
+              <div class="audio-point">
+                <h3>Procedural Rain, Ocean, Hearth &amp; Storm</h3>
+                <p>
+                  Optional ambient soundscapes synthesized in real time on your device — soft rain on glass, distant surf, crackling embers, or low thunder mixed gently underneath the voice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="audio-visual">
+            <img
+              src="./media/audiobook-framed.webp"
+              alt="coil narrating a passage over Rainy Glass at 240 words per minute with live transport controls"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section 3: How Coil Reads Today ────────────────────────────── -->
+      <section class="section" id="craft">
+        <div class="section-head">
+          <span class="eyebrow">Made for Real Reading</span>
+          <h2>Quiet craft in every pause, margin, and chapter.</h2>
+          <p>
+            Built for nocturnal readers, wandering minds that stall on grey walls of paragraphs, and anyone who wants to finish more books in peace.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <span class="craft-kicker">One-Tap Lookup</span>
+            <h3>Tap any paused word to define</h3>
+            <p>
+              Pause and tap directly on the word in front of you — or open the surrounding page — for instant definitions, pronunciation by syllable, live translation, and inline glosses for older literary words.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-kicker">Human Cadence</span>
+            <h3>Paced like speech, not a metronome</h3>
+            <p>
+              coil eases into a sitting, holds words for as long as they take to <em>say</em> rather than how long they look, breathes at commas and dialogue, and lingers for a beat after a heavy passage. From 1 WPM to 1,000+.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-kicker">Your Shelf &amp; Classics</span>
+            <h3>EPUB, PDF, TXT, RSS &amp; Gutenberg</h3>
+            <p>
+              Bring your own books and textbooks with nested chapter outlines, skip past publishing front-matter and inline footnotes automatically, or browse thousands of typeset classics ready to read.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-kicker">Commonplace Book</span>
+            <h3>Notes, kept lines &amp; share cards</h3>
+            <p>
+              Leave notes in the margin, collect passages that reopen on the exact word you kept, and share 4:5 passage cards set over the real sky that was on screen while you read them.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-kicker">Every Script &amp; Eye</span>
+            <h3>Glass, serif, bionic &amp; RTL</h3>
+            <p>
+              Read in <em>EB Garamond</em>, <em>Playfair Display</em>, <em>Unlit Glass</em>, <em>Blown Glass</em>, or <em>Bubbles</em>, with optional word-start emphasis and native right-to-left flow for Arabic, Farsi, and Hebrew.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-kicker">Private by Architecture</span>
+            <h3>No accounts. No ads. No cloud.</h3>
+            <p>
+              coil runs no servers, embeds no analytics or advertising SDKs, and requires no sign-in. Your library, margin notes, voice synthesis, and nights read stay solely on your device.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="closing">
+      <h2>Step out of the feed and into a chapter.</h2>
+      <p>Available for Android and iPhone &amp; iPad.</p>
+
+      <div class="cta-row" style="margin-bottom: 0;">
+        <a id="cta-bottom" class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+        <a id="cta-ios-bottom" class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
       </div>
-      <div class="demo-caption">Moby-Dick · 320 words a minute</div>
-    </div>
-    <div class="cta-row">
-      <a id="cta" class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
-      <a id="cta-ios" class="cta secondary">Download on the App Store</a>
-    </div>
-    <nav class="site-nav">
-      <span aria-current="page">coil</span><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
-    </nav>
+
+      <nav class="site-nav" aria-label="Site">
+        <span aria-current="page">coil</span><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
+      </nav>
+    </footer>
   </div>
+
   <script>
-    // ── Demo loop ────────────────────────────────────────────────────────
-    // Melville, public domain — a real opening sentence rather than a
-    // description of one. Runs only on the surfaces that actually see this
-    // page: Android and iPhone scanners are redirected or shown the note
-    // below, so this is desktop's to enjoy and costs a phone nothing.
+    // ── Store links & QR device-sniffing hop ─────────────────────────────
+    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.coilreader.app';
+    var IOS_URL = 'https://apps.apple.com/us/app/coil-reader/id6796910059';
+
     (function () {
-      var WORDS = ('Call me Ishmael. Some years ago—never mind how long precisely—having little or no money '
-        + 'in my purse, and nothing particular to interest me on shore, I thought I would sail about a '
-        + 'little and see the watery part of the world.').split(/\s+/);
-      var MS = 60000 / 320; // the caption has to be true
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      var playBtns = [document.getElementById('cta'), document.getElementById('cta-bottom')];
+      var iosBtns = [document.getElementById('cta-ios'), document.getElementById('cta-ios-bottom')];
+
+      playBtns.forEach(function (btn) {
+        if (btn) btn.href = PLAY_URL;
+      });
+
+      iosBtns.forEach(function (btn) {
+        if (!btn) return;
+        if (IOS_URL) {
+          btn.href = IOS_URL;
+        } else {
+          btn.classList.add('pending');
+          btn.textContent = 'App Store — coming soon';
+          btn.removeAttribute('href');
+        }
+      });
+
+      // On iPhone/iPad when staying on the page, promote App Store to primary.
+      if (isIOS && IOS_URL) {
+        iosBtns.forEach(function (btn) { if (btn) btn.classList.remove('secondary'); });
+        playBtns.forEach(function (btn) { if (btn) btn.classList.add('secondary'); });
+      }
+
+      // Printed share cards encode bare "https://majelpen.github.io/coil/".
+      // Direct visits to /index.html, ?stay=1 / ?preview=1, or visitors coming
+      // from Privacy / Licences stay on the landing page on mobile too.
+      var path = location.pathname || '';
+      var explicitPageVisit =
+        /\/index\.html$/i.test(path) ||
+        /[?&](stay|preview|landing)\b/i.test(location.search || '') ||
+        /\/(privacy|licenses|promo)\b/i.test(document.referrer || '');
+
+      if (!explicitPageVisit) {
+        if (isIOS && IOS_URL) {
+          location.replace(IOS_URL);
+          return;
+        }
+        if (isAndroid) {
+          location.replace(PLAY_URL);
+          return;
+        }
+      }
+    })();
+
+    // ── Live multi-atmosphere RSVP & 1-tap dictionary stage ──────────────
+    (function () {
+      var SCENES = {
+        storm: {
+          book: 'Moby-Dick',
+          caption: 'Storm · 300 words a minute',
+          wpm: 300,
+          text: 'Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.'
+        },
+        frost: {
+          book: 'Frankenstein',
+          caption: 'Elements (Frost) · 280 words a minute',
+          wpm: 280,
+          text: 'Inspirited by this wind of promise, my daydreams become more fervent and vivid. I try in vain to be persuaded that the pole is the seat of frost and desolation; it ever presents itself to my imagination as the region of beauty and delight.'
+        },
+        embers: {
+          book: 'Jane Eyre',
+          caption: 'Dying Embers · Blown Glass · 260 words a minute',
+          wpm: 260,
+          text: 'Folds of scarlet drapery shut in my view to the right hand; to the left were the clear panes of glass, protecting, but not separating me from the drear November day.'
+        },
+        horizon: {
+          book: 'The Odyssey',
+          caption: 'Horizon · Bubbles · 320 words a minute',
+          wpm: 320,
+          text: 'As soon as early Dawn appeared, the rosy-fingered, we set up the mast and hoisted the white sails, and the wind filled the belly of the canvas while the dark wave sang loudly round the stem.'
+        }
+      };
+
+      var GLOSSARY = {
+        ishmael: ['n · Ish·ma·el', 'The narrator and lone survivor of the whaleship Pequod in Herman Melville’s Moby-Dick.'],
+        precisely: ['adv · pre·cise·ly', 'In exact terms; without vagueness or approximation.'],
+        purse: ['n · purse', 'A small pouch carried for coins; figuratively, one’s available means.'],
+        watery: ['adj · wa·ter·y', 'Belonging to the open sea; spread beneath rain, tide, or ocean mist.'],
+        inspirited: ['v · in·spir·it·ed', 'Filled with fresh life, courage, or animating warmth.'],
+        fervent: ['adj · fer·vent', 'Glowing with quiet intensity, warmth, or conviction.'],
+        desolation: ['n · des·o·la·tion', 'Bleak, uninhabited emptiness; a solitary arctic waste.'],
+        scarlet: ['adj · scar·let', 'Of a rich, glowing red tinged with hearth orange.'],
+        drapery: ['n · dra·per·y', 'Heavy woven cloth hung in folds beside a window or alcove.'],
+        drear: ['adj · drear', 'Literary: dismal, overcast, and wintry in mood.'],
+        hoisted: ['v · hoist·ed', 'Raised aloft by ropes and pulleys to catch the wind.'],
+        canvas: ['n · can·vas', 'Strong woven sailcloth stretched across a ship’s yard.']
+      };
+
+      var stage = document.getElementById('demo-stage');
+      var flashEl = document.getElementById('demo-flash');
+      var bookEl = document.getElementById('demo-book');
+      var captionEl = document.getElementById('demo-place-caption');
+      var stateLabel = document.getElementById('demo-state-label');
+      var hintEl = document.getElementById('demo-hint');
+      var dictBox = document.getElementById('demo-dict');
+      var dictWord = document.getElementById('dict-word');
+      var dictPos = document.getElementById('dict-pos');
+      var dictDef = document.getElementById('dict-def');
+      var dictSpeak = document.getElementById('dict-speak');
       var el = {
-        l: document.getElementById('w-left'), o: document.getElementById('w-orp'),
-        r: document.getElementById('w-right'), cl: document.getElementById('ctx-l'),
+        l: document.getElementById('w-left'),
+        o: document.getElementById('w-orp'),
+        r: document.getElementById('w-right'),
+        cl: document.getElementById('ctx-l'),
         cr: document.getElementById('ctx-r')
       };
-      if (!el.o) return;
-      // Optimal Recognition Point: not the middle. The eye lands slightly
-      // left of centre, and pinning THAT character is what removes the
-      // saccade — the same rule as src/utils/orpCalculator.js.
+      if (!stage || !el.o) return;
+
+      var sceneKey = 'storm';
+      var words = SCENES.storm.text.split(/\s+/);
+      var i = 0;
+      var paused = false;
+      var timer = null;
+
       function orpIndex(w) {
         var core = w.replace(/[^\p{L}\p{N}]/gu, '').length || w.length;
         if (core <= 1) return 0;
@@ -221,55 +1250,132 @@
         if (core <= 9) return 2;
         return 3;
       }
-      var i = 0;
-      function step() {
-        var w = WORDS[i];
+
+      function syllabify(clean) {
+        return clean.toLowerCase().replace(/([aeiouy]+[^aeiouy\s]{1,2})(?=[a-z]{2})/g, '$1·');
+      }
+
+      function renderWord(idx) {
+        var w = words[idx] || '';
         var k = orpIndex(w);
         el.l.textContent = w.slice(0, k);
         el.o.textContent = w[k] || '';
         el.r.textContent = w.slice(k + 1);
-        el.cl.textContent = (WORDS[i - 1] ? WORDS[i - 1] + ' ' : '');
-        el.cr.textContent = (WORDS[i + 1] ? ' ' + WORDS[i + 1] : '');
-        // Longer words and sentence ends hold — flat timing reads as a
-        // machine, and the app's whole pacing model is that punctuation is
-        // where a reader breathes.
-        var hold = MS * (1 + Math.max(0, w.length - 6) * 0.045)
-          * (/[.,;:—]$/.test(w) ? 2.2 : 1);
-        i = (i + 1) % WORDS.length;
-        setTimeout(step, i === 0 ? 1600 : hold);
+        el.cl.textContent = words[idx - 1] ? words[idx - 1] + ' ' : '';
+        el.cr.textContent = words[idx + 1] ? ' ' + words[idx + 1] : '';
+
+        if (sceneKey === 'storm' && (idx === 14 || idx === 36) && flashEl) {
+          flashEl.classList.add('lit');
+          setTimeout(function () { flashEl.classList.remove('lit'); }, 170);
+        }
       }
-      step();
+
+      function openDefinitionForCurrent() {
+        var raw = words[i] || '';
+        var clean = raw.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '') || raw;
+        var key = clean.toLowerCase();
+        var entry = GLOSSARY[key];
+        dictWord.textContent = clean;
+        if (entry) {
+          dictPos.textContent = entry[0];
+          dictDef.textContent = entry[1];
+        } else {
+          dictPos.textContent = syllabify(clean);
+          dictDef.textContent = 'In coil, tapping any paused word opens its offline dictionary entry, literary gloss, and spoken pronunciation without leaving your place.';
+        }
+        dictBox.classList.add('open');
+        stage.classList.add('dict-open');
+      }
+
+      function scheduleNext() {
+        clearTimeout(timer);
+        if (paused) return;
+        var w = words[i] || '';
+        var baseMs = 60000 / SCENES[sceneKey].wpm;
+        var hold = baseMs
+          * (1 + Math.max(0, w.length - 6) * 0.045)
+          * (/[.,;:—]$/.test(w) ? 2.15 : 1);
+        timer = setTimeout(function () {
+          i = (i + 1) % words.length;
+          renderWord(i);
+          if (i === 0) {
+            timer = setTimeout(scheduleNext, 1300);
+          } else {
+            scheduleNext();
+          }
+        }, hold);
+      }
+
+      function setPaused(nextPaused, showDict) {
+        paused = nextPaused;
+        stage.classList.toggle('is-paused', paused);
+        if (paused) {
+          clearTimeout(timer);
+          stateLabel.textContent = 'Paused · tap word to define';
+          hintEl.textContent = 'Tap background to resume';
+          if (showDict) openDefinitionForCurrent();
+        } else {
+          dictBox.classList.remove('open');
+          stage.classList.remove('dict-open');
+          stateLabel.textContent = 'Streaming · tap to pause';
+          hintEl.textContent = 'Tap stage to pause & define any word';
+          scheduleNext();
+        }
+      }
+
+      stage.addEventListener('click', function (ev) {
+        if (dictBox.contains(ev.target)) return;
+        var hitWord = ev.target && ev.target.classList && ev.target.classList.contains('rsvp-word-hit');
+        if (!paused) {
+          setPaused(true, hitWord);
+        } else if (hitWord && !dictBox.classList.contains('open')) {
+          openDefinitionForCurrent();
+        } else {
+          setPaused(false, false);
+        }
+      });
+
+      if (dictSpeak) {
+        dictSpeak.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var wordToSay = dictWord.textContent || '';
+          if ('speechSynthesis' in window && wordToSay) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(wordToSay);
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+          }
+        });
+      }
+
+      var tabs = document.querySelectorAll('.scene-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var pick = tab.getAttribute('data-pick');
+          if (!SCENES[pick]) return;
+          sceneKey = pick;
+          stage.setAttribute('data-scene', pick);
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          words = SCENES[pick].text.split(/\s+/);
+          i = 0;
+          bookEl.textContent = SCENES[pick].book;
+          captionEl.textContent = SCENES[pick].caption;
+          dictBox.classList.remove('open');
+          stage.classList.remove('dict-open');
+          renderWord(0);
+          if (paused) {
+            setPaused(false, false);
+          } else {
+            scheduleNext();
+          }
+        });
+      });
+
+      renderWord(0);
+      scheduleNext();
     })();
-
-    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.coilreader.app';
-    var IOS_URL = 'https://apps.apple.com/us/app/coil-reader/id6796910059';
-
-    var ua = navigator.userAgent || '';
-    var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS masquerades as Mac
-    var isAndroid = /Android/i.test(ua);
-
-    // The App Store pill is wired from IOS_URL alone, so setting that one
-    // constant is still the whole switch — it lights the button here AND
-    // starts redirecting iPhone scanners, with nothing else to remember.
-    // Until it is set the pill is inert and says so, because a button that
-    // goes nowhere costs more trust than an absent one.
-    var iosBtn = document.getElementById('cta-ios');
-    if (IOS_URL) {
-      iosBtn.href = IOS_URL;
-    } else {
-      iosBtn.classList.add('pending');
-      iosBtn.textContent = 'App Store — coming soon';
-      iosBtn.removeAttribute('href');
-    }
-
-    if (isIOS && IOS_URL) {
-      location.replace(IOS_URL);
-    } else if (isAndroid) {
-      // Straight through to Play — a scanner on Android never needs this page.
-      location.replace(PLAY_URL);
-    }
-    // Desktop and everything else: show the landing with both store buttons.
   </script>
 </body>
 </html>
