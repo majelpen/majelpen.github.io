@@ -19,9 +19,6 @@
     ul { padding-left: 1.25rem; }
     li { margin: 0.35rem 0; }
     .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
-    /* Footer nav — the same three links on every page, so no page is a dead
-       end. The current page is present but not a link: a nav that lets you
-       "go" where you already are makes the set feel unrelated. */
     .site-nav {
       margin-top: 3rem; padding-top: 1.25rem;
       border-top: 1px solid #232839;
@@ -36,19 +33,25 @@
 <body>
   <a class="back" href="./index.html">← Back to coil</a>
   <h1>Privacy Policy</h1>
-  <p class="meta">coil — kinetic speed reader · Effective September 3, 2026</p>
+  <p class="meta">coil — kinetic speed reader &amp; living audiobook sanctuary · Last updated December 5, 2026</p>
 
   <p>coil is designed to work locally on your device. We do not operate any servers,
   and we do not collect, store, sell, or share your personal information. There are
-  no accounts, no advertising, and no analytics or tracking of any kind.</p>
+  no accounts, no advertising, and no analytics or tracking SDKs of any kind.</p>
 
   <h2>What stays on your device</h2>
   <ul>
     <li><strong>Your reading content</strong> — books you fetch, documents you import
       (PDF/EPUB/TXT), and saved news articles are stored only in your device's local
-      browser storage (localStorage and IndexedDB).</li>
+      storage (localStorage and IndexedDB).</li>
     <li><strong>Your settings and progress</strong> — reading positions, bookmarks,
-      speed, and theme preferences are stored locally.</li>
+      speed, audio preferences, and theme settings are stored locally.</li>
+    <li><strong>Audiobook narration and soundscapes</strong> — when you listen to a
+      book or sentence aloud (using either our on-device <em>Studio AI</em> Kokoro
+      neural model or your device's built-in offline Text-to-Speech engine) or enable
+      procedural atmosphere soundscapes, all speech synthesis, time-stretching, and
+      audio mixing happen locally on your device. None of your book text or audio is
+      ever transmitted off your device for speech generation.</li>
     <li><strong>Anything you write or keep</strong> — notes you add in the margin,
       passages you keep, words you are learning, and your record of nights read stay
       in local storage on your device. They are never uploaded, backed up by us, or
@@ -67,57 +70,59 @@
       public-domain book. This may contact <em>gutenberg.org</em>, its mirrors
       <em>aleph.gutenberg.org</em> and <em>gutenberg.pglaf.org</em>, and the
       <em>gutendex.com</em> catalogue index used for search and browsing.</li>
+    <li><strong>Hugging Face Hub (huggingface.co)</strong> — when you first enable
+      the optional <em>Studio AI</em> neural audiobook voice, the app downloads the
+      open-weight quantized voice model and tokenizer files
+      (<em>onnx-community/Kokoro-82M-v1.0-ONNX</em>) once and caches them locally on
+      your device. Only static model files are downloaded; your reading text is never
+      sent to Hugging Face. Choosing the <em>Instant</em> device voice makes no
+      download request.</li>
     <li><strong>RSS/Atom feeds you add</strong> — when you load a news feed, the app
       contacts the feed's own server.</li>
-    <li><strong>Free Dictionary API (dictionaryapi.dev)</strong> — when you
-      double-click a word to look up its definition. Offline lookups use a bundled
-      dictionary and make no request.</li>
+    <li><strong>Free Dictionary API (dictionaryapi.dev)</strong> — when you tap a
+      paused word or select a word in the text view to look up its definition while
+      online. Offline lookups automatically fall back to the bundled local dictionary
+      and make no network request.</li>
     <li><strong>Public relay proxies (corsproxy.io, api.codetabs.com,
       api.allorigins.win)</strong> — the web (browser) version only, to work around
       browser cross-origin limits when fetching books or feeds. These relays see the
       URL being fetched. The Android and iOS apps connect directly and do not use
       them.</li>
     <li><strong>MyMemory Translation API (mymemory.translated.net)</strong> — when
-      you use in-app translation on a device without Chrome's on-device Translator
-      API (Android, iOS, Safari, Firefox). The text you choose to translate is sent
-      to this third-party service to be translated. On desktop Chrome, translation
-      instead runs entirely on-device and nothing is sent anywhere.</li>
+      you turn on live translation on a device without Chrome's on-device Translator
+      API (Android, iOS, Safari, Firefox). Only the paused sentence you choose to
+      translate is sent to this third-party service. On desktop Chrome with the
+      on-device Translator API, translation runs locally and nothing is sent anywhere.</li>
   </ul>
   <p>The app's typefaces are bundled with the app itself — no font service is
   contacted.</p>
 
+  <h2>Permissions &amp; sensors</h2>
+  <p>coil never requests or uses your location, contacts, camera, or microphone in
+  production releases. Backgrounds that follow the time of day or the phase of the
+  moon are computed solely from your device's local clock.</p>
+
   <h2>Purchases</h2>
   <p>The optional Premium unlock is processed entirely by the store you installed
   the app from — Google Play Billing on Android, or Apple's App Store (StoreKit) on
-  iPhone and iPad. We receive only an anonymous confirmation that the purchase
-  succeeded — never your name, email, or payment details.</p>
+  iPhone and iPad. We receive only an anonymous confirmation from the store on your
+  device that the unlock is active — never your name, email, or payment details.</p>
 
   <h2>Sharing a passage</h2>
   <p>When you choose to share a passage, coil renders an image on your device — the
-  passage, over the background you were reading it under — and hands it to your
-  device's own share sheet, together with a link to the app's page. Where that image
-  goes is entirely your choice at that moment; it is never uploaded to us, and we
-  have no record that you shared anything. If you save the image instead, it goes
-  only to your device.</p>
-
-  <h2>Location</h2>
-  <p>coil never requests or uses your location. The backgrounds that follow the time
-  of day or the phase of the moon are computed from your device's own clock alone.</p>
-
-  <h2>Read-aloud and Kids Mode</h2>
-  <p>The "Read to Me" feature uses your device's built-in text-to-speech engine.
-  Depending on your device settings, your operating system's speech service may
-  process the spoken text. Kids Mode collects no information whatsoever and shows
-  no advertising.</p>
+  passage over the atmosphere you were reading it under — and hands it to your
+  device's native share sheet. Where that image goes is entirely your choice at that
+  moment; it is never uploaded to us, and we have no record that you shared anything.
+  If you save the image instead, it is saved only to your device.</p>
 
   <h2>Children's privacy</h2>
   <p>coil does not knowingly collect personal information from anyone, including
   children. There is nothing to collect: the app has no accounts, no messaging,
-  and no data transmission beyond the content requests listed above.</p>
+  and no data transmission beyond the user-initiated content requests listed above.</p>
 
   <h2>Changes to this policy</h2>
   <p>If a future version of coil changes how data is handled, this policy will be
-  updated and the effective date above revised.</p>
+  updated and the date above revised.</p>
 
   <h2>Contact</h2>
   <p>Questions or concerns:

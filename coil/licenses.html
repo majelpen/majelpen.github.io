@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>coil — Open-Source Licenses & Attributions</title>
+  <title>coil — Open-Source Licenses &amp; Attributions</title>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -19,10 +19,9 @@
     table { border-collapse: collapse; width: 100%; margin-top: 0.75rem; font-size: 0.92rem; }
     th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #232839; vertical-align: top; }
     th { color: #8b95ab; font-weight: 600; }
+    ul { padding-left: 1.25rem; }
+    li { margin: 0.35rem 0; }
     .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
-    /* Footer nav — the same three links on every page, so no page is a dead
-       end. The current page is present but not a link: a nav that lets you
-       "go" where you already are makes the set feel unrelated. */
     .site-nav {
       margin-top: 3rem; padding-top: 1.25rem;
       border-top: 1px solid #232839;
@@ -37,39 +36,59 @@
 <body>
   <a class="back" href="./index.html">← Back to coil</a>
   <h1>Open-Source Licenses &amp; Attributions</h1>
-  <p class="meta">coil — kinetic speed reader</p>
+  <p class="meta">coil — kinetic speed reader &amp; living audiobook sanctuary · Updated December 5, 2026</p>
 
-  <p>coil is built with open-source software and public-domain content. We're
-  grateful to the projects and communities below.</p>
+  <p>coil is built with open-source software, open-weight neural speech models, and
+  public-domain art and literature. We're grateful to the authors, researchers, and
+  communities below.</p>
 
   <h2>Software libraries</h2>
   <table>
     <tr><th>Project</th><th>Author / Owner</th><th>License</th></tr>
     <tr><td><a href="https://react.dev">React &amp; React DOM</a></td><td>Meta Platforms, Inc.</td><td>MIT</td></tr>
     <tr><td><a href="https://vite.dev">Vite</a></td><td>VoidZero Inc. &amp; Vite contributors</td><td>MIT</td></tr>
-    <tr><td><a href="https://capacitorjs.com">Capacitor</a></td><td>Ionic (OutSystems)</td><td>MIT</td></tr>
+    <tr><td><a href="https://capacitorjs.com">Capacitor</a> (<code>@capacitor/core</code>, <code>android</code>, <code>app</code>, <code>filesystem</code>, <code>haptics</code>, <code>share</code>)</td><td>Ionic (OutSystems)</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/capacitor-community/keep-awake">@capacitor-community/keep-awake</a> &amp; <a href="https://github.com/capacitor-community/text-to-speech">@capacitor-community/text-to-speech</a></td><td>Capacitor Community</td><td>MIT</td></tr>
     <tr><td><a href="https://mozilla.github.io/pdf.js/">PDF.js (pdfjs-dist)</a></td><td>Mozilla Foundation</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://stuk.github.io/jszip/">JSZip</a></td><td>Stuart Knightley et&nbsp;al.</td><td>MIT</td></tr>
+    <tr><td><a href="https://onnxruntime.ai">ONNX Runtime</a> (<code>onnxruntime-android</code> &amp; <code>onnxruntime-web</code>)</td><td>Microsoft Corporation</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/huggingface/transformers.js">@huggingface/transformers</a></td><td>Hugging Face, Inc. &amp; Joshua Lochner</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/hexgrad/kokoro">kokoro-js</a></td><td>hexgrad &amp; Joshua Lochner (Xenova)</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/xenova/phonemizer.js">phonemizer</a> (incl. <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> phoneme rules)</td><td>Joshua Lochner / eSpeak NG contributors</td><td>Apache-2.0 / GPL-3.0</td></tr>
     <tr><td><a href="https://github.com/thisandagain/sentiment">sentiment</a> (incl. the AFINN-165 word list by Finn Årup Nielsen)</td><td>Andrew Sliwinski et&nbsp;al.</td><td>MIT</td></tr>
-    <tr><td><a href="https://github.com/j3k0/cordova-plugin-purchase">cordova-plugin-purchase</a></td><td>Jean-Christophe Hoelt / Fovea</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/j3k0/cordova-plugin-purchase">cordova-plugin-purchase</a> &amp; Google Play Billing</td><td>Jean-Christophe Hoelt (Fovea) / Google LLC</td><td>MIT / Apache-2.0</td></tr>
     <tr><td><a href="https://vite-pwa-org.netlify.app">vite-plugin-pwa</a> &amp; <a href="https://developer.chrome.com/docs/workbox">Workbox</a></td><td>Anthony Fu / Google LLC</td><td>MIT</td></tr>
-    <tr><td><a href="https://github.com/capacitor-community/keep-awake">@capacitor-community/keep-awake</a></td><td>Capacitor Community</td><td>MIT</td></tr>
-    <tr><td><a href="https://github.com/capacitor-community/text-to-speech">@capacitor-community/text-to-speech</a></td><td>Capacitor Community</td><td>MIT</td></tr>
-    <tr><td><a href="https://capacitorjs.com">@capacitor/android &amp; @capacitor/app</a></td><td>Ionic (OutSystems)</td><td>MIT</td></tr>
-    <tr><td><a href="https://capacitorjs.com">@capacitor/haptics</a></td><td>Ionic (OutSystems)</td><td>MIT</td></tr>
+    <tr><td><a href="https://developer.android.com/jetpack/androidx">AndroidX</a> (<code>appcompat</code>, <code>coordinatorlayout</code>, <code>core-splashscreen</code>)</td><td>The Android Open Source Project</td><td>Apache-2.0</td></tr>
   </table>
 
+  <h2>On-device neural voice models</h2>
+  <ul>
+    <li><strong><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></strong>
+      (quantized ONNX conversion via
+      <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">onnx-community/Kokoro-82M-v1.0-ONNX</a>)
+      by hexgrad — licensed under the
+      <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+      Powers the optional on-device <em>Studio AI</em> audiobook narrator.</li>
+    <li><strong><a href="https://huggingface.co/canopylabs/orpheus-3b-0.1-ft">Orpheus-3B</a></strong>
+      by Canopy Labs — licensed under the
+      <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+      Used offline at build time to render the bundled word and phonics pronunciation
+      sprites.</li>
+  </ul>
+
   <h2>Typefaces</h2>
-  <p>Merriweather, Playfair Display, Inter, Outfit, Fredoka, Heebo, and Vazirmatn are
-  bundled with the app under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>
-  (packaged via the <a href="https://fontsource.org">Fontsource</a> project, MIT).
-  Heebo and Vazirmatn are used for Hebrew and Farsi/Arabic text.</p>
+  <p>Merriweather, EB Garamond, Playfair Display, Inter, Outfit, Fredoka, Heebo, and
+  Vazirmatn are bundled with the app under the
+  <a href="https://openfontlicense.org">SIL Open Font License 1.1</a> (packaged via
+  the <a href="https://fontsource.org">Fontsource</a> project, MIT). Heebo and
+  Vazirmatn are used for Hebrew and Farsi/Arabic text.</p>
 
   <h2>Dictionary data</h2>
   <ul>
     <li>Online definitions are provided by the
       <a href="https://dictionaryapi.dev">Free Dictionary API</a>, whose data is
-      sourced from Wiktionary (Creative Commons BY-SA).</li>
+      sourced from Wiktionary
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>).</li>
     <li>The bundled offline dictionary is derived from <em>Webster's Unabridged
       Dictionary</em> (1913 edition), which is in the public domain.</li>
   </ul>
@@ -83,18 +102,37 @@
   Public-domain texts are distributed here without Project Gutenberg's license
   header, as permitted when the trademark is not used to sell the texts.</p>
 
-  <h2>Services</h2>
+  <h2>Fine art &amp; traditional symbology</h2>
   <ul>
-    <li><a href="https://dictionaryapi.dev">Free Dictionary API</a> — word definitions.</li>
-    <li><a href="https://corsproxy.io">corsproxy.io</a>,
-      <a href="https://codetabs.com">api.codetabs.com</a> and
-      <a href="https://allorigins.win">api.allorigins.win</a> — cross-origin relays
-      for the browser version.</li>
+    <li><strong>The Gallery</strong> — paintings displayed in The Gallery room
+      (works by Caspar David Friedrich, Katsushika Hokusai, Vincent van Gogh,
+      Vilhelm Hammershøi, James McNeill Whistler, Francisco Goya, Henry Fuseli,
+      Arnold Böcklin, Gustav Klimt, Théodore Géricault, J.M.W. Turner, and Claude
+      Monet) are public-domain reproductions sourced from museum open-access
+      collections and <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</li>
+    <li><strong>Woven room symbology</strong> — the Adinkra and global traditional
+      symbol glyphs woven in the Woven room (see
+      <a href="./adinkra/catalog.json">adinkra/catalog.json</a> for per-symbol
+      sources, authors, and licences) are derived from vector illustrations on
+      <a href="https://commons.wikimedia.org">Wikimedia Commons</a> under Public
+      Domain, CC0, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>,
+      and <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 2.5–4.0</a>.</li>
+  </ul>
+
+  <h2>External services</h2>
+  <ul>
+    <li><a href="https://dictionaryapi.dev">Free Dictionary API</a> — online word definitions.</li>
+    <li><a href="https://huggingface.co">Hugging Face Hub</a> — one-time download host
+      for the open-weight Kokoro-82M ONNX voice model.</li>
     <li><a href="https://gutendex.com">gutendex.com</a> — the catalogue index behind
-      book search and browsing.</li>
+      Project Gutenberg book search and browsing.</li>
+    <li><a href="https://corsproxy.io">corsproxy.io</a>,
+      <a href="https://codetabs.com">api.codetabs.com</a>, and
+      <a href="https://allorigins.win">api.allorigins.win</a> — cross-origin relays
+      used by the browser version only.</li>
     <li><a href="https://mymemory.translated.net">MyMemory Translation API</a>
-      (Translated S.r.l.) — fallback in-app translation on platforms without
-      Chrome's on-device Translator API (Android, iOS, Safari, Firefox).</li>
+      (Translated S.r.l.) — fallback sentence translation on platforms without
+      Chrome's on-device Translator API.</li>
   </ul>
 
   <nav class="site-nav">
