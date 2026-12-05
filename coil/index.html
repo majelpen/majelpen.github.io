@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fredoka:wght@600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   />
 
@@ -274,9 +274,9 @@
 
     .demo[data-scene="frost"] .demo-sky {
       background:
-        radial-gradient(ellipse 58% 46% at 24% 26%, rgba(125, 211, 252, 0.34), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 78% 72%, rgba(56, 98, 148, 0.46), transparent 72%),
-        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.5), rgba(3, 7, 18, 0.92));
+        radial-gradient(ellipse 52% 42% at 22% 28%, rgba(251, 191, 36, 0.16), transparent 68%),
+        radial-gradient(ellipse 58% 48% at 78% 70%, rgba(71, 85, 105, 0.42), transparent 72%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.65), rgba(3, 7, 18, 0.95));
     }
 
     .demo[data-scene="embers"] .demo-sky {
@@ -303,7 +303,31 @@
       box-shadow: inset 0 0 48px rgba(186, 230, 253, 0.28), inset 0 0 14px rgba(224, 242, 254, 0.22);
     }
 
-    .demo[data-scene="frost"] .demo-frost-rim { opacity: 1; }
+    .demo[data-scene="frost"] .demo-frost-rim { opacity: 0.45; }
+
+    /* Live sentiment fracture overlay (snaps on violent turns, mends inward) */
+    .demo-fracture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.08s ease-out;
+    }
+
+    .demo-fracture path {
+      fill: none;
+      stroke: rgba(226, 238, 255, 0.72);
+      stroke-linecap: round;
+      stroke-linejoin: bevel;
+      filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.45));
+    }
+
+    .demo-fracture path.sub {
+      stroke: rgba(226, 238, 255, 0.42);
+    }
 
     /* Occasional distant sheet-lightning flash in Storm */
     .demo-flash {
@@ -376,7 +400,7 @@
       align-items: baseline;
       justify-content: center;
       width: 100%;
-      padding: 0 1rem;
+      padding: 0 1.25rem;
       font-family: Georgia, 'EB Garamond', serif;
       font-size: clamp(1.9rem, 6.2vw, 2.75rem);
       letter-spacing: 0.01em;
@@ -384,10 +408,68 @@
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
     }
 
-    .r-left  { flex: 1 1 0; text-align: right; overflow: hidden; }
-    .r-right { flex: 1 1 0; text-align: left; overflow: hidden; }
-    .r-orp   { flex: 0 0 auto; color: var(--amber); }
-    .r-ctx   { opacity: 0.28; font-size: 0.64em; }
+    .r-left {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+    }
+
+    .r-right {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-start;
+      align-items: baseline;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+      mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+    }
+
+    .r-orp { flex: 0 0 auto; color: var(--amber); }
+
+    .r-ctx {
+      display: inline-block;
+      opacity: 0.30;
+      font-size: 0.66em;
+      will-change: transform;
+      transform: translate3d(var(--ctx-shift, 0px), 0, 0);
+    }
+
+    /* In Bubbles mode, the DOM line holds layout & hit-testing while the
+       3D Cycles soap-bubble canvas draws every glyph over it. */
+    .demo.bubbles-ready[data-scene="horizon"] .rsvp {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 600;
+      color: transparent !important;
+      text-shadow: none !important;
+    }
+
+    .demo.bubbles-ready[data-scene="horizon"] .r-orp,
+    .demo.bubbles-ready[data-scene="horizon"] #w-left,
+    .demo.bubbles-ready[data-scene="horizon"] #w-right,
+    .demo.bubbles-ready[data-scene="horizon"] .r-ctx {
+      color: transparent !important;
+      text-shadow: none !important;
+    }
+
+    .demo-bubbles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      display: none;
+    }
+
+    .demo.bubbles-ready[data-scene="horizon"] .demo-bubbles-canvas {
+      display: block;
+    }
 
     /* Blown-glass & bubble word craft treatments in the live stage */
     .demo[data-scene="embers"] #w-left,
@@ -866,6 +948,11 @@
             <div class="demo-sky" aria-hidden="true"></div>
             <div class="demo-frost-rim" aria-hidden="true"></div>
             <div class="demo-flash" id="demo-flash" aria-hidden="true"></div>
+            <svg class="demo-fracture" id="demo-fracture" viewBox="0 0 700 240" preserveAspectRatio="none" aria-hidden="true">
+              <path class="main" d="M595,28 L542,66 L486,84 L418,76 M595,28 L572,88 L528,136 L474,168 M595,28 L646,74 L688,96 M595,28 L618,98 L652,158 M595,28 L536,16 L468,8" stroke-width="1.5" />
+              <path class="sub" d="M542,66 L516,42 L476,34 M572,88 L606,118 L612,152 M528,136 L496,126 L458,134 M618,98 L666,112 M558,48 L604,54 L636,42" stroke-width="0.9" />
+            </svg>
+            <canvas class="demo-bubbles-canvas" id="demo-bubbles-canvas" aria-hidden="true"></canvas>
 
             <div class="demo-topline">
               <span class="demo-book" id="demo-book">Moby-Dick</span>
@@ -898,9 +985,9 @@
 
           <div class="scene-tabs" role="tablist" aria-label="Choose a sky">
             <button type="button" class="scene-tab" role="tab" aria-selected="true" data-pick="storm">Storm · Moby-Dick</button>
-            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="frost">Elements · Frankenstein</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="frost">Mirrors · Frankenstein</button>
             <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="embers">Blown Glass · Jane Eyre</button>
-            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="horizon">Horizon · The Odyssey</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-pick="horizon">Bubbles · The Odyssey</button>
           </div>
         </div>
 
@@ -1173,20 +1260,20 @@
       }
     })();
 
-    // ── Live multi-atmosphere RSVP & 1-tap dictionary stage ──────────────
+    // ── Live multi-atmosphere RSVP, 3D Soap-Bubble Font & Fracture Stage ─
     (function () {
       var SCENES = {
         storm: {
           book: 'Moby-Dick',
-          caption: 'Storm · 300 words a minute',
-          wpm: 300,
+          caption: 'Storm · 290 words a minute',
+          wpm: 290,
           text: 'Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.'
         },
         frost: {
           book: 'Frankenstein',
-          caption: 'Elements (Frost) · 280 words a minute',
-          wpm: 280,
-          text: 'Inspirited by this wind of promise, my daydreams become more fervent and vivid. I try in vain to be persuaded that the pole is the seat of frost and desolation; it ever presents itself to my imagination as the region of beauty and delight.'
+          caption: 'Hall of Infinity · Fractures on dark turns · 260 wpm',
+          wpm: 260,
+          text: 'By the glimmer of the half-extinguished light, I saw the dull yellow eye of the creature open; a convulsive shudder shook the room—the glass shattered in my terror! Yet soon the quiet moonlight returned across the floor, and calm began to mend the night.'
         },
         embers: {
           book: 'Jane Eyre',
@@ -1196,9 +1283,10 @@
         },
         horizon: {
           book: 'The Odyssey',
-          caption: 'Horizon · Bubbles · 320 words a minute',
-          wpm: 320,
-          text: 'As soon as early Dawn appeared, the rosy-fingered, we set up the mast and hoisted the white sails, and the wind filled the belly of the canvas while the dark wave sang loudly round the stem.'
+          caption: 'Horizon · Bubbles · 215 words a minute',
+          wpm: 215,
+          bubbles: true,
+          text: 'As soon as early Dawn appeared, we set up the tall mast and hoisted the white sails, and the warm wind filled the canvas while the dark wave sang softly round the bow.'
         }
       };
 
@@ -1207,9 +1295,9 @@
         precisely: ['adv · pre·cise·ly', 'In exact terms; without vagueness or approximation.'],
         purse: ['n · purse', 'A small pouch carried for coins; figuratively, one’s available means.'],
         watery: ['adj · wa·ter·y', 'Belonging to the open sea; spread beneath rain, tide, or ocean mist.'],
-        inspirited: ['v · in·spir·it·ed', 'Filled with fresh life, courage, or animating warmth.'],
-        fervent: ['adj · fer·vent', 'Glowing with quiet intensity, warmth, or conviction.'],
-        desolation: ['n · des·o·la·tion', 'Bleak, uninhabited emptiness; a solitary arctic waste.'],
+        glimmer: ['n · glim·mer', 'A faint, wavering gleam of candle or lantern light in darkness.'],
+        convulsive: ['adj · con·vul·sive', 'Sudden, violent, and involuntary in motion.'],
+        shattered: ['v · shat·tered', 'Broke suddenly into sharp, radiating shards under impact or shock.'],
         scarlet: ['adj · scar·let', 'Of a rich, glowing red tinged with hearth orange.'],
         drapery: ['n · dra·per·y', 'Heavy woven cloth hung in folds beside a window or alcove.'],
         drear: ['adj · drear', 'Literary: dismal, overcast, and wintry in mood.'],
@@ -1217,8 +1305,30 @@
         canvas: ['n · can·vas', 'Strong woven sailcloth stretched across a ship’s yard.']
       };
 
+      // Split em-dashes cleanly ("ago—never" -> "ago—", "never") just like Coil's
+      // real book tokenizer so hyphenated clauses never clump into giant jumps.
+      function tokenizeProse(str) {
+        return String(str || '')
+          .replace(/([^\s—]+)—([^\s—]+)/g, '$1— $2')
+          .split(/\s+/)
+          .filter(Boolean);
+      }
+
+      // Spoken syllable estimator — Coil holds words for as long as they take to
+      // SAY rather than how long they look ("area" > "straight").
+      function countSyllables(raw) {
+        var w = raw.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return 1;
+        if (w.length <= 3) return 1;
+        var stem = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        var m = stem.match(/[aeiouy]{1,2}/g);
+        return Math.max(1, m ? m.length : 1);
+      }
+
       var stage = document.getElementById('demo-stage');
       var flashEl = document.getElementById('demo-flash');
+      var fractureSvg = document.getElementById('demo-fracture');
+      var bubbleCanvas = document.getElementById('demo-bubbles-canvas');
       var bookEl = document.getElementById('demo-book');
       var captionEl = document.getElementById('demo-place-caption');
       var stateLabel = document.getElementById('demo-state-label');
@@ -1237,11 +1347,390 @@
       };
       if (!stage || !el.o) return;
 
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var sceneKey = 'storm';
-      var words = SCENES.storm.text.split(/\s+/);
+      var words = tokenizeProse(SCENES.storm.text);
       var i = 0;
+      var sessionWords = 0;
       var paused = false;
       var timer = null;
+
+      // ── Peripheral ribbon smooth spring carry-through ──────────────────
+      var ctxSpring = { x: 0, v: 0, raf: 0, lastT: 0 };
+      function kickContextGlide(pxOffset) {
+        if (reduceMotion || SCENES[sceneKey].bubbles) {
+          el.cl.style.setProperty('--ctx-shift', '0px');
+          el.cr.style.setProperty('--ctx-shift', '0px');
+          return;
+        }
+        ctxSpring.x = pxOffset;
+        ctxSpring.v = 0;
+        if (!ctxSpring.raf) {
+          ctxSpring.lastT = performance.now();
+          ctxSpring.raf = requestAnimationFrame(stepContextSpring);
+        }
+      }
+      function stepContextSpring(now) {
+        ctxSpring.raf = 0;
+        var dt = Math.min(0.04, Math.max(0.001, (now - ctxSpring.lastT) / 1000));
+        ctxSpring.lastT = now;
+        var omega = 28;
+        ctxSpring.v += (-omega * omega * ctxSpring.x - 2 * omega * ctxSpring.v) * dt;
+        ctxSpring.x += ctxSpring.v * dt;
+        if (Math.abs(ctxSpring.x) < 0.25 && Math.abs(ctxSpring.v) < 2) {
+          ctxSpring.x = 0;
+          el.cl.style.setProperty('--ctx-shift', '0px');
+          el.cr.style.setProperty('--ctx-shift', '0px');
+          return;
+        }
+        var s = ctxSpring.x.toFixed(2) + 'px';
+        el.cl.style.setProperty('--ctx-shift', s);
+        el.cr.style.setProperty('--ctx-shift', s);
+        ctxSpring.raf = requestAnimationFrame(stepContextSpring);
+      }
+
+      // ── Live fracture propagation & inward mending kinematics ──────────
+      var fracState = { val: 0, target: 0, paths: [], raf: 0, lastT: 0 };
+      if (fractureSvg) {
+        Array.prototype.forEach.call(fractureSvg.querySelectorAll('path'), function (p) {
+          var len = p.getTotalLength ? p.getTotalLength() : 300;
+          p.style.strokeDasharray = String(len);
+          p.style.strokeDashoffset = String(len);
+          fracState.paths.push({ p: p, len: len });
+        });
+      }
+      function setFractureTarget(t) {
+        fracState.target = t;
+        if (!fracState.raf && fractureSvg) {
+          fracState.lastT = performance.now();
+          fracState.raf = requestAnimationFrame(stepFractureAnim);
+        }
+      }
+      function stepFractureAnim(now) {
+        fracState.raf = 0;
+        var dt = Math.min(0.05, Math.max(0.001, (now - fracState.lastT) / 1000));
+        fracState.lastT = now;
+        // Ballistic 55ms shatter when opening; slow organic inward mend when healing
+        var tau = fracState.target > fracState.val ? 0.055 : 1.45;
+        fracState.val += (fracState.target - fracState.val) * (1 - Math.exp(-dt / tau));
+        if (Math.abs(fracState.target - fracState.val) < 0.006) fracState.val = fracState.target;
+        fractureSvg.style.opacity = String(Math.min(1, fracState.val * 1.15));
+        fracState.paths.forEach(function (item) {
+          item.p.style.strokeDashoffset = String(item.len * (1 - fracState.val));
+        });
+        if (fracState.val !== fracState.target) {
+          fracState.raf = requestAnimationFrame(stepFractureAnim);
+        }
+      }
+
+      // ── Authentic 3D Blender Cycles Soap-Bubble Font Renderer ──────────
+      var BUBBLE_GLYPHS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,;:!?\'"-()&\u2019\u2018\u201c\u201d\u2014';
+      var BUBBLE_INDEX = {};
+      for (var gi = 0; gi < BUBBLE_GLYPHS.length; gi++) BUBBLE_INDEX[BUBBLE_GLYPHS[gi]] = gi;
+
+      var bubbleAtlas = { ready: false, img: null, amber: null, cols: 9, cell: 128, cellEm: 1.25, baseFrac: 0.25 };
+      var bState = { letters: [], leaving: [], pops: [], refills: {}, raf: 0, lastT: 0, lastWordAt: 0, omega: 22 };
+
+      (function loadBubbles() {
+        var img = new Image();
+        img.onload = function () {
+          bubbleAtlas.img = img;
+          var ac = document.createElement('canvas');
+          ac.width = img.width;
+          ac.height = img.height;
+          var ag = ac.getContext('2d');
+          ag.drawImage(img, 0, 0);
+          ag.globalCompositeOperation = 'source-atop';
+          ag.fillStyle = '#ffb52e';
+          ag.globalAlpha = 0.58;
+          ag.fillRect(0, 0, ac.width, ac.height);
+          bubbleAtlas.amber = ac;
+          bubbleAtlas.ready = true;
+          stage.classList.add('bubbles-ready');
+          if (SCENES[sceneKey].bubbles) syncBubbleLine(true);
+        };
+        img.src = './media/bubble-letters.webp';
+      })();
+
+      function measureDomLine() {
+        if (!bubbleCanvas) return [];
+        var sr = stage.getBoundingClientRect();
+        if (!sr.width) return [];
+        var rsvpEl = stage.querySelector('.rsvp');
+        var baseSize = parseFloat(getComputedStyle(rsvpEl).fontSize) || 40;
+        var sharedBase = sr.height * 0.5 + baseSize * 0.28;
+        var range = document.createRange();
+        var out = [];
+
+        function collectNode(node, wordOffsetStart, isPeripheral, dir) {
+          var txt = node.textContent || '';
+          if (!txt) return;
+          var textNode = node.firstChild;
+          if (!textNode) return;
+          var size = parseFloat(getComputedStyle(node).fontSize) || baseSize;
+          var wIdx = wordOffsetStart;
+          var inSpace = false;
+          for (var c = 0; c < txt.length; c++) {
+            var ch = txt[c];
+            if (/\s/.test(ch)) {
+              if (!inSpace && dir > 0) wIdx++;
+              inSpace = true;
+              continue;
+            }
+            if (inSpace && dir < 0) wIdx++;
+            inSpace = false;
+            range.setStart(textNode, c);
+            range.setEnd(textNode, c + 1);
+            var rect = range.getBoundingClientRect();
+            var x = rect.left - sr.left + rect.width * 0.5;
+            var edgeFrac = Math.min(x / (sr.width * 0.44), (sr.width - x) / (sr.width * 0.44));
+            var maskA = Math.max(0, Math.min(1, edgeFrac));
+            out.push({
+              ch: ch,
+              x: x,
+              base: sharedBase,
+              size: size,
+              orp: node === el.o,
+              focus: !isPeripheral,
+              dim: isPeripheral ? 0.34 * maskA : 1,
+              w: isPeripheral ? wIdx : 0
+            });
+          }
+        }
+
+        // Count left peripheral words so each word keeps a consistent relative id
+        var leftTxt = (el.cl.textContent || '').trim();
+        var leftCount = leftTxt ? leftTxt.split(/\s+/).length : 0;
+        collectNode(el.cl, -leftCount, true, -1);
+        collectNode(el.l, 0, false, 1);
+        collectNode(el.o, 0, false, 1);
+        collectNode(el.r, 0, false, 1);
+        collectNode(el.cr, 1, true, 1);
+        return out;
+      }
+
+      function drawBubbleGlyph(ctx, l, scaleK, extraAlpha) {
+        var a = (l.dim !== undefined ? l.dim : 1) * (extraAlpha !== undefined ? extraAlpha : 1);
+        if (a < 0.01) return;
+        var idx = BUBBLE_INDEX[l.ch];
+        if (idx === undefined) return;
+        var cs = bubbleAtlas.cell;
+        var sx = (idx % bubbleAtlas.cols) * cs;
+        var sy = Math.floor(idx / bubbleAtlas.cols) * cs;
+        var side = bubbleAtlas.cellEm * l.size * (scaleK || 1);
+        var cy = l.base - (0.5 - bubbleAtlas.baseFrac) * side;
+        var x0 = l.x - side * 0.5;
+        var y0 = cy - side * 0.5;
+        var src = l.orp ? bubbleAtlas.amber : bubbleAtlas.img;
+        ctx.globalAlpha = a;
+        ctx.drawImage(src, sx, sy, cs, cs, x0, y0, side, side);
+        if (l.focus && a > 0.25) {
+          var prev = ctx.globalCompositeOperation;
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = a * (l.orp ? 0.26 : 0.16);
+          ctx.drawImage(src, sx, sy, cs, cs, x0, y0, side, side);
+          ctx.globalCompositeOperation = prev;
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function syncBubbleLine(instant) {
+        if (!bubbleAtlas.ready || !SCENES[sceneKey].bubbles || !bubbleCanvas) return;
+        var sr = stage.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        if (bubbleCanvas.width !== Math.round(sr.width * dpr) || bubbleCanvas.height !== Math.round(sr.height * dpr)) {
+          bubbleCanvas.width = Math.round(sr.width * dpr);
+          bubbleCanvas.height = Math.round(sr.height * dpr);
+        }
+        var now = performance.now();
+        var old = bState.letters;
+        var fresh = measureDomLine();
+
+        if (!instant && !reduceMotion && old.length) {
+          // Group old letters by word index; advancing 1 word shifts w -> w - 1
+          var oldByW = {};
+          old.forEach(function (ol) { (oldByW[ol.w] = oldByW[ol.w] || []).push(ol); });
+          var newByW = {};
+          fresh.forEach(function (nl) { (newByW[nl.w] = newByW[nl.w] || []).push(nl); });
+
+          var focusLeft = Infinity;
+          (newByW[0] || []).forEach(function (fl) { focusLeft = Math.min(focusLeft, fl.x - fl.size * 0.55); });
+
+          var sampleShift = 44;
+          Object.keys(newByW).forEach(function (wk) {
+            var wNum = Number(wk);
+            var prevWord = oldByW[wNum + 1];
+            var curWord = newByW[wNum];
+            var wordStr = curWord.map(function (x) { return x.ch; }).join('');
+            var prevStr = prevWord ? prevWord.map(function (x) { return x.ch; }).join('') : '';
+            if (prevWord && wordStr === prevStr) {
+              curWord.forEach(function (nl, k) {
+                var ol = prevWord[k];
+                var startX = ol.px !== undefined ? ol.px : ol.x;
+                // Cushioned non-overlapping glide so w=-1 never collides with w=0
+                var carry = wNum === 0 ? 0.48 : 0.78;
+                nl.px = nl.x + (startX - nl.x) * carry;
+                if (wNum === -1 && Number.isFinite(focusLeft)) {
+                  nl.px = Math.min(nl.px, focusLeft - nl.size * 0.42);
+                }
+                nl.py = ol.py !== undefined ? ol.py : ol.base;
+                nl.vx = (ol.vx || 0) * carry;
+                nl.vy = ol.vy || 0;
+                sampleShift = Math.max(24, startX - nl.x);
+              });
+            } else {
+              curWord.forEach(function (nl) {
+                nl.px = nl.x + sampleShift * (wNum === 0 ? 0.45 : 0.75);
+                nl.py = nl.base;
+                nl.vx = 0;
+                nl.vy = 0;
+              });
+            }
+          });
+
+          // Outgoing left-most word lifts upward and floats away instead of vanishing
+          var minOldW = Math.min.apply(null, Object.keys(oldByW).map(Number));
+          if (Number.isFinite(minOldW) && oldByW[minOldW]) {
+            oldByW[minOldW].forEach(function (ol, idxL) {
+              if ((ol.dim || 0) > 0.05) {
+                bState.leaving.push({
+                  ch: ol.ch,
+                  x: ol.px !== undefined ? ol.px : ol.x,
+                  base: ol.py !== undefined ? ol.py : ol.base,
+                  size: ol.size,
+                  orp: false,
+                  focus: false,
+                  dim: ol.dim,
+                  start: now,
+                  dur: 520,
+                  phase: idxL * 0.8
+                });
+              }
+            });
+          }
+
+          var gap = bState.lastWordAt ? Math.max(150, Math.min(420, now - bState.lastWordAt)) : 260;
+          bState.omega = 4.6 / Math.max(0.085, (gap * 0.52) / 1000);
+        }
+
+        bState.lastWordAt = now;
+        bState.letters = fresh;
+        bState.refills = {};
+        requestBubbleFrame();
+      }
+
+      function popFocusedBubbleWord() {
+        if (!bubbleAtlas.ready || !SCENES[sceneKey].bubbles) return false;
+        var now = performance.now();
+        var focusLetters = bState.letters.filter(function (l) { return l.w === 0; });
+        if (!focusLetters.length) return false;
+        focusLetters.forEach(function (l, idxL) {
+          for (var d = 0; d < 9; d++) {
+            var ang = -Math.PI * 0.5 + (Math.random() - 0.5) * 2.4;
+            var spd = (1.6 + Math.random() * 2.8) * l.size;
+            bState.pops.push({
+              x: l.x + (Math.random() - 0.5) * l.size * 0.35,
+              y: l.base - l.size * 0.32,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              r: 1.6 + Math.random() * 2.3,
+              orp: l.orp,
+              start: now + idxL * 18,
+              dur: 420 + Math.random() * 260
+            });
+          }
+        });
+        bState.refills[0] = { start: now + 220 + focusLetters.length * 18 };
+        requestBubbleFrame();
+        return true;
+      }
+
+      function requestBubbleFrame() {
+        if (!bState.raf) {
+          bState.lastT = performance.now();
+          bState.raf = requestAnimationFrame(renderBubbleFrame);
+        }
+      }
+
+      function renderBubbleFrame(now) {
+        bState.raf = 0;
+        if (!bubbleAtlas.ready || !SCENES[sceneKey].bubbles || !bubbleCanvas) return;
+        var ctx = bubbleCanvas.getContext('2d');
+        var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        var w = bubbleCanvas.width / dpr;
+        var h = bubbleCanvas.height / dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        var dt = Math.min(0.045, Math.max(0.001, (now - bState.lastT) / 1000));
+        bState.lastT = now;
+        var w2 = bState.omega * bState.omega;
+        var damp = 2 * bState.omega;
+        var busy = false;
+
+        bState.letters.forEach(function (l, idxL) {
+          var rep = bState.refills[l.w];
+          if (rep) {
+            var ru = (now - rep.start - idxL * 24) / 720;
+            if (ru < 1) busy = true;
+            if (ru <= 0) return;
+            var u = Math.min(1, ru);
+            var back = 1 + 2.1 * Math.pow(u - 1, 3) + 1.1 * Math.pow(u - 1, 2);
+            var ry = l.base + (h - l.base + l.size) * (1 - back);
+            var rx = l.x + Math.sin(u * Math.PI * 2.4 + idxL) * l.size * 0.08 * (1 - u);
+            drawBubbleGlyph(ctx, { ch: l.ch, x: rx, base: ry, size: l.size, orp: l.orp, focus: l.focus, dim: l.dim }, 0.92 + 0.08 * u, Math.min(1, u / 0.18));
+            if (ru >= 1 && idxL === bState.letters.length - 1) delete bState.refills[l.w];
+            return;
+          }
+          if (l.px !== undefined) {
+            l.vx += (w2 * (l.x - l.px) - damp * l.vx) * dt;
+            l.px += l.vx * dt;
+            if (Math.abs(l.x - l.px) < 0.25 && Math.abs(l.vx) < 3) {
+              l.px = undefined;
+            } else {
+              busy = true;
+              drawBubbleGlyph(ctx, { ch: l.ch, x: l.px, base: l.base, size: l.size, orp: l.orp, focus: l.focus, dim: l.dim }, 1, 1);
+              return;
+            }
+          }
+          drawBubbleGlyph(ctx, l, 1, 1);
+        });
+
+        bState.leaving = bState.leaving.filter(function (f) {
+          var u = Math.min(1, Math.max(0, (now - f.start) / f.dur));
+          if (u >= 1) return false;
+          busy = true;
+          var rise = 1 - Math.pow(1 - u, 3);
+          var lx = f.x - u * f.size * 0.45 + Math.sin(u * 5 + f.phase) * f.size * 0.06;
+          var ly = f.base - rise * f.size * 1.15;
+          drawBubbleGlyph(ctx, { ch: f.ch, x: lx, base: ly, size: f.size, orp: false, focus: false, dim: f.dim * (1 - u) * (1 - u) }, 1 + 0.06 * u, 1);
+          return true;
+        });
+
+        bState.pops = bState.pops.filter(function (p) {
+          if (now < p.start) { busy = true; return true; }
+          var u = (now - p.start) / p.dur;
+          if (u >= 1) return false;
+          busy = true;
+          var age = (now - p.start) / 1000;
+          var drag = (1 - Math.exp(-3.0 * age)) / 3.0;
+          var px = p.x + p.vx * drag;
+          var py = p.y + p.vy * drag + 110 * age * age;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r * (1 - 0.35 * u), 0, Math.PI * 2);
+          ctx.fillStyle = p.orp
+            ? 'rgba(251, 191, 36, ' + ((1 - u) * 0.9).toFixed(3) + ')'
+            : 'rgba(186, 230, 253, ' + ((1 - u) * 0.85).toFixed(3) + ')';
+          ctx.fill();
+          return true;
+        });
+
+        if (busy) bState.raf = requestAnimationFrame(renderBubbleFrame);
+      }
+
+      window.addEventListener('resize', function () {
+        if (SCENES[sceneKey].bubbles) syncBubbleLine(true);
+      });
 
       function orpIndex(w) {
         var core = w.replace(/[^\p{L}\p{N}]/gu, '').length || w.length;
@@ -1255,18 +1744,56 @@
         return clean.toLowerCase().replace(/([aeiouy]+[^aeiouy\s]{1,2})(?=[a-z]{2})/g, '$1·');
       }
 
-      function renderWord(idx) {
+      function buildContextLeft(idx) {
+        var acc = [];
+        for (var k = Math.max(0, idx - 4); k < idx; k++) acc.push(words[k]);
+        return acc.length ? acc.join(' ') + ' ' : '';
+      }
+
+      function buildContextRight(idx) {
+        var acc = [];
+        for (var k = idx + 1; k <= Math.min(words.length - 1, idx + 4); k++) acc.push(words[k]);
+        return acc.length ? ' ' + acc.join(' ') : '';
+      }
+
+      function renderWord(idx, isAdvance) {
         var w = words[idx] || '';
         var k = orpIndex(w);
         el.l.textContent = w.slice(0, k);
         el.o.textContent = w[k] || '';
         el.r.textContent = w.slice(k + 1);
-        el.cl.textContent = words[idx - 1] ? words[idx - 1] + ' ' : '';
-        el.cr.textContent = words[idx + 1] ? ' ' + words[idx + 1] : '';
+        el.cl.textContent = buildContextLeft(idx);
+        el.cr.textContent = buildContextRight(idx);
 
-        if (sceneKey === 'storm' && (idx === 14 || idx === 36) && flashEl) {
+        if (isAdvance) {
+          var prevW = words[(idx - 1 + words.length) % words.length] || '';
+          kickContextGlide(Math.min(46, Math.max(18, prevW.length * 4.4)));
+        }
+
+        if (SCENES[sceneKey].bubbles) {
+          syncBubbleLine(!isAdvance);
+        }
+
+        // Storm lightning on narrative beats
+        if (sceneKey === 'storm' && (idx === 15 || idx === 38) && flashEl) {
           flashEl.classList.add('lit');
-          setTimeout(function () { flashEl.classList.remove('lit'); }, 170);
+          setTimeout(function () { flashEl.classList.remove('lit'); }, 180);
+        }
+
+        // Mirrors · Frankenstein: snap glass fracture right on the violent shock
+        // ("convulsive shudder ... glass shattered in my terror!"), mend on moonlight
+        if (sceneKey === 'frost') {
+          if (idx >= 19 && idx <= 30) {
+            if (idx === 19 || idx === 25) {
+              flashEl.classList.add('lit');
+              setTimeout(function () { flashEl.classList.remove('lit'); }, 140);
+            }
+            setFractureTarget(1);
+          } else {
+            setFractureTarget(0);
+          }
+        } else {
+          setFractureTarget(0);
         }
       }
 
@@ -1287,19 +1814,32 @@
         stage.classList.add('dict-open');
       }
 
+      // Speech-true cadence: session warm-up + spoken syllable weight + clause &
+      // sentence breathing so the word stream feels read aloud rather than ticked.
+      function wordHoldMs(w) {
+        var baseMs = 60000 / SCENES[sceneKey].wpm;
+        var syl = countSyllables(w);
+        var sylFactor = syl <= 1 ? 0.94 : 1 + (syl - 1) * 0.14;
+        var warmFactor = sessionWords < 6 ? 1 + (6 - sessionWords) * 0.055 : 1;
+        var punctFactor = 1;
+        if (/[.!?][\u2019\u201d"')\]]*$/.test(w)) punctFactor = 2.25;
+        else if (/—$/.test(w)) punctFactor = 1.82;
+        else if (/[,;:][\u2019\u201d"')\]]*$/.test(w)) punctFactor = 1.48;
+        return baseMs * sylFactor * warmFactor * punctFactor;
+      }
+
       function scheduleNext() {
         clearTimeout(timer);
         if (paused) return;
         var w = words[i] || '';
-        var baseMs = 60000 / SCENES[sceneKey].wpm;
-        var hold = baseMs
-          * (1 + Math.max(0, w.length - 6) * 0.045)
-          * (/[.,;:—]$/.test(w) ? 2.15 : 1);
+        var hold = wordHoldMs(w);
         timer = setTimeout(function () {
           i = (i + 1) % words.length;
-          renderWord(i);
+          sessionWords++;
+          renderWord(i, true);
           if (i === 0) {
-            timer = setTimeout(scheduleNext, 1300);
+            sessionWords = 0;
+            timer = setTimeout(scheduleNext, 1350);
           } else {
             scheduleNext();
           }
@@ -1311,14 +1851,21 @@
         stage.classList.toggle('is-paused', paused);
         if (paused) {
           clearTimeout(timer);
-          stateLabel.textContent = 'Paused · tap word to define';
+          stateLabel.textContent = SCENES[sceneKey].bubbles
+            ? 'Paused · tap bubble word to pop & define'
+            : 'Paused · tap word to define';
           hintEl.textContent = 'Tap background to resume';
-          if (showDict) openDefinitionForCurrent();
+          if (showDict) {
+            if (SCENES[sceneKey].bubbles) popFocusedBubbleWord();
+            openDefinitionForCurrent();
+          }
         } else {
           dictBox.classList.remove('open');
           stage.classList.remove('dict-open');
           stateLabel.textContent = 'Streaming · tap to pause';
-          hintEl.textContent = 'Tap stage to pause & define any word';
+          hintEl.textContent = SCENES[sceneKey].bubbles
+            ? 'Tap stage to pause & pop any bubble word'
+            : 'Tap stage to pause & define any word';
           scheduleNext();
         }
       }
@@ -1328,8 +1875,11 @@
         var hitWord = ev.target && ev.target.classList && ev.target.classList.contains('rsvp-word-hit');
         if (!paused) {
           setPaused(true, hitWord);
-        } else if (hitWord && !dictBox.classList.contains('open')) {
-          openDefinitionForCurrent();
+        } else if (hitWord) {
+          if (SCENES[sceneKey].bubbles) popFocusedBubbleWord();
+          if (!dictBox.classList.contains('open')) {
+            openDefinitionForCurrent();
+          }
         } else {
           setPaused(false, false);
         }
@@ -1358,22 +1908,29 @@
           tabs.forEach(function (t) {
             t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
           });
-          words = SCENES[pick].text.split(/\s+/);
+          words = tokenizeProse(SCENES[pick].text);
           i = 0;
+          sessionWords = 0;
+          bState.letters = [];
+          bState.leaving = [];
+          bState.pops = [];
           bookEl.textContent = SCENES[pick].book;
           captionEl.textContent = SCENES[pick].caption;
           dictBox.classList.remove('open');
           stage.classList.remove('dict-open');
-          renderWord(0);
+          renderWord(0, false);
           if (paused) {
             setPaused(false, false);
           } else {
+            hintEl.textContent = SCENES[pick].bubbles
+              ? 'Tap stage to pause & pop any bubble word'
+              : 'Tap stage to pause & define any word';
             scheduleNext();
           }
         });
       });
 
-      renderWord(0);
+      renderWord(0, false);
       scheduleNext();
     })();
   </script>
