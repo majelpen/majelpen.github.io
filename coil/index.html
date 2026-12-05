@@ -415,8 +415,8 @@
       justify-content: flex-end;
       align-items: baseline;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.38) 16%, rgba(0,0,0,0.82) 34%, #000 54%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.38) 16%, rgba(0,0,0,0.82) 34%, #000 54%);
     }
 
     .r-right {
@@ -426,8 +426,8 @@
       justify-content: flex-start;
       align-items: baseline;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
-      mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.9) 55%, #000 84%);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.38) 16%, rgba(0,0,0,0.82) 34%, #000 54%);
+      mask-image: linear-gradient(to left, transparent 0%, rgba(0,0,0,0.38) 16%, rgba(0,0,0,0.82) 34%, #000 54%);
     }
 
     .r-orp { flex: 0 0 auto; color: var(--amber); }
@@ -1452,6 +1452,17 @@
         img.src = './media/bubble-letters.webp';
       })();
 
+      function edgeMaskAt(x, totalW) {
+        if (!totalW) return 1;
+        var margin = 16;
+        var ramp = totalW * 0.24;
+        var d = Math.min(x - margin, totalW - margin - x);
+        if (d <= 0) return 0;
+        if (d >= ramp) return 1;
+        var u = d / ramp;
+        return u * u * (3 - 2 * u);
+      }
+
       function measureDomLine() {
         if (!bubbleCanvas) return [];
         var sr = stage.getBoundingClientRect();
@@ -1484,8 +1495,7 @@
             range.setEnd(textNode, c + 1);
             var rect = range.getBoundingClientRect();
             var x = rect.left - sr.left + rect.width * 0.5;
-            var edgeFrac = Math.min(x / (sr.width * 0.44), (sr.width - x) / (sr.width * 0.44));
-            var maskA = Math.max(0, Math.min(1, edgeFrac));
+            var maskA = edgeMaskAt(x, sr.width);
             out.push({
               ch: ch,
               x: x,
@@ -1692,21 +1702,24 @@
               l.px = undefined;
             } else {
               busy = true;
-              drawBubbleGlyph(ctx, { ch: l.ch, x: l.px, base: l.base, size: l.size, orp: l.orp, focus: l.focus, dim: l.dim }, 1, 1);
+              var dynDim = l.focus ? 1 : 0.36 * edgeMaskAt(l.px, w);
+              drawBubbleGlyph(ctx, { ch: l.ch, x: l.px, base: l.base, size: l.size, orp: l.orp, focus: l.focus, dim: dynDim }, 1, 1);
               return;
             }
           }
           drawBubbleGlyph(ctx, l, 1, 1);
         });
 
+        // Any word passing beyond the 14-word horizon glides horizontally along
+        // the baseline into the 0% edge fade rather than popping or lifting off
         bState.leaving = bState.leaving.filter(function (f) {
           var u = Math.min(1, Math.max(0, (now - f.start) / f.dur));
           if (u >= 1) return false;
+          var lx = f.x - u * f.size * 1.4;
+          var edgeDim = 0.36 * edgeMaskAt(lx, w) * (1 - u);
+          if (edgeDim < 0.005) return false;
           busy = true;
-          var rise = 1 - Math.pow(1 - u, 3);
-          var lx = f.x - u * f.size * 0.45 + Math.sin(u * 5 + f.phase) * f.size * 0.06;
-          var ly = f.base - rise * f.size * 1.15;
-          drawBubbleGlyph(ctx, { ch: f.ch, x: lx, base: ly, size: f.size, orp: false, focus: false, dim: f.dim * (1 - u) * (1 - u) }, 1 + 0.06 * u, 1);
+          drawBubbleGlyph(ctx, { ch: f.ch, x: lx, base: f.base, size: f.size, orp: false, focus: false, dim: edgeDim }, 1, 1);
           return true;
         });
 
@@ -1749,13 +1762,13 @@
 
       function buildContextLeft(idx) {
         var acc = [];
-        for (var k = Math.max(0, idx - 4); k < idx; k++) acc.push(words[k]);
+        for (var k = Math.max(0, idx - 14); k < idx; k++) acc.push(words[k]);
         return acc.length ? acc.join(' ') + ' ' : '';
       }
 
       function buildContextRight(idx) {
         var acc = [];
-        for (var k = idx + 1; k <= Math.min(words.length - 1, idx + 4); k++) acc.push(words[k]);
+        for (var k = idx + 1; k <= Math.min(words.length - 1, idx + 14); k++) acc.push(words[k]);
         return acc.length ? ' ' + acc.join(' ') : '';
       }
 
