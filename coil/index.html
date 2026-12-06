@@ -1355,38 +1355,11 @@
       var paused = false;
       var timer = null;
 
-      // ── Peripheral ribbon smooth spring carry-through ──────────────────
-      var ctxSpring = { x: 0, v: 0, raf: 0, lastT: 0 };
-      function kickContextGlide(pxOffset) {
-        if (reduceMotion || SCENES[sceneKey].bubbles) {
-          el.cl.style.setProperty('--ctx-shift', '0px');
-          el.cr.style.setProperty('--ctx-shift', '0px');
-          return;
-        }
-        ctxSpring.x = pxOffset;
-        ctxSpring.v = 0;
-        if (!ctxSpring.raf) {
-          ctxSpring.lastT = performance.now();
-          ctxSpring.raf = requestAnimationFrame(stepContextSpring);
-        }
-      }
-      function stepContextSpring(now) {
-        ctxSpring.raf = 0;
-        var dt = Math.min(0.04, Math.max(0.001, (now - ctxSpring.lastT) / 1000));
-        ctxSpring.lastT = now;
-        var omega = 28;
-        ctxSpring.v += (-omega * omega * ctxSpring.x - 2 * omega * ctxSpring.v) * dt;
-        ctxSpring.x += ctxSpring.v * dt;
-        if (Math.abs(ctxSpring.x) < 0.25 && Math.abs(ctxSpring.v) < 2) {
-          ctxSpring.x = 0;
-          el.cl.style.setProperty('--ctx-shift', '0px');
-          el.cr.style.setProperty('--ctx-shift', '0px');
-          return;
-        }
-        var s = ctxSpring.x.toFixed(2) + 'px';
-        el.cl.style.setProperty('--ctx-shift', s);
-        el.cr.style.setProperty('--ctx-shift', s);
-        ctxSpring.raf = requestAnimationFrame(stepContextSpring);
+      // Keep the reading line anchored still on the ORP column (no horizontal
+      // scroll pulling the eye sideways); the 14-word edge mask handles exit fade.
+      function kickContextGlide() {
+        el.cl.style.setProperty('--ctx-shift', '0px');
+        el.cr.style.setProperty('--ctx-shift', '0px');
       }
 
       // ── Live fracture propagation & inward mending kinematics ──────────
@@ -1554,80 +1527,13 @@
           bubbleCanvas.height = Math.round(sr.height * dpr);
         }
         var now = performance.now();
-        var old = bState.letters;
         var fresh = measureDomLine();
-
-        if (!instant && !reduceMotion && old.length) {
-          // Group old letters by word index; advancing 1 word shifts w -> w - 1
-          var oldByW = {};
-          old.forEach(function (ol) { (oldByW[ol.w] = oldByW[ol.w] || []).push(ol); });
-          var newByW = {};
-          fresh.forEach(function (nl) { (newByW[nl.w] = newByW[nl.w] || []).push(nl); });
-
-          var focusLeft = Infinity;
-          (newByW[0] || []).forEach(function (fl) { focusLeft = Math.min(focusLeft, fl.x - fl.size * 0.55); });
-
-          var sampleShift = 44;
-          Object.keys(newByW).forEach(function (wk) {
-            var wNum = Number(wk);
-            var prevWord = oldByW[wNum + 1];
-            var curWord = newByW[wNum];
-            var wordStr = curWord.map(function (x) { return x.ch; }).join('');
-            var prevStr = prevWord ? prevWord.map(function (x) { return x.ch; }).join('') : '';
-            if (prevWord && wordStr === prevStr) {
-              curWord.forEach(function (nl, k) {
-                var ol = prevWord[k];
-                var startX = ol.px !== undefined ? ol.px : ol.x;
-                // Cushioned non-overlapping glide so w=-1 never collides with w=0
-                var carry = wNum === 0 ? 0.48 : 0.78;
-                nl.px = nl.x + (startX - nl.x) * carry;
-                if (wNum === -1 && Number.isFinite(focusLeft)) {
-                  nl.px = Math.min(nl.px, focusLeft - nl.size * 0.42);
-                }
-                nl.py = ol.py !== undefined ? ol.py : ol.base;
-                nl.vx = (ol.vx || 0) * carry;
-                nl.vy = ol.vy || 0;
-                sampleShift = Math.max(24, startX - nl.x);
-              });
-            } else {
-              curWord.forEach(function (nl) {
-                nl.px = nl.x + sampleShift * (wNum === 0 ? 0.45 : 0.75);
-                nl.py = nl.base;
-                nl.vx = 0;
-                nl.vy = 0;
-              });
-            }
-          });
-
-          // Only words that actually exited past the left window lift upward & float away
-          Object.keys(oldByW).forEach(function (owk) {
-            var owNum = Number(owk);
-            if (owNum < 0 && !newByW[owNum - 1]) {
-              oldByW[owNum].forEach(function (ol, idxL) {
-                if ((ol.dim || 0) > 0.04) {
-                  bState.leaving.push({
-                    ch: ol.ch,
-                    x: ol.px !== undefined ? ol.px : ol.x,
-                    base: ol.py !== undefined ? ol.py : ol.base,
-                    size: ol.size,
-                    orp: false,
-                    focus: false,
-                    dim: ol.dim,
-                    start: now,
-                    dur: 520,
-                    phase: idxL * 0.8
-                  });
-                }
-              });
-            }
-          });
-
-          var gap = bState.lastWordAt ? Math.max(150, Math.min(420, now - bState.lastWordAt)) : 260;
-          bState.omega = 4.6 / Math.max(0.085, (gap * 0.52) / 1000);
-        }
-
+        // Match BubbleWord.jsx above ~180 WPM: hold every bubble word crisp and
+        // stationary at the pinned amber ORP anchor so the eye never chases a
+        // scrolling line, while the 14-word edge mask dissolves exits smoothly.
         bState.lastWordAt = now;
         bState.letters = fresh;
+        bState.leaving = [];
         bState.refills = {};
         requestBubbleFrame();
       }
