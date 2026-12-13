@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.coilreader.app",
+      "sha256_cert_fingerprints": [
+        "D7:55:25:E6:24:3A:C9:C6:05:CC:EA:7F:B3:6A:66:2E:29:69:C4:C6:8C:E2:DC:FF:50:13:91:71:6B:49:17:15",
+        "0E:FA:25:56:04:DB:5E:04:EF:3B:02:7A:B2:95:78:55:6A:EC:20:9D:8F:17:73:CC:B6:0C:7A:E2:8B:A1:31:B4"
+      ]
+    }
+  }
+]

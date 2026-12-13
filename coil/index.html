@@ -3,23 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coil — a quiet place to read, under a living sky</title>
+  <title>coil — EPUB, PDF &amp; full-page speed reader under 28 living worlds</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/" />
   <meta
     name="description"
-    content="coil streams a book one word at a time under twenty-eight living skies that take their weather from the page — with refractive glass type, 1-tap definitions, and offline WPM-synced neural voices."
+    content="Read EPUB, PDF, and 75,000+ classics in Full-Page Book Mode with 3D Gilded Gold drop-caps or up to 1,000 WPM Focus mode — over 28 living shader worlds, 17-language live subtitles, and offline neural audiobooks."
   />
   <meta name="theme-color" content="#030712" />
 
-  <!-- OpenGraph / Social & Brand Metadata -->
+  <!-- OpenGraph / Twitter & App Store Schema -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="coil" />
-  <meta property="og:title" content="coil — a quiet place to read, under a living sky" />
+  <meta property="og:url" content="https://majelpen.github.io/coil/" />
+  <meta property="og:title" content="coil — a quiet place to read, under 28 living worlds" />
   <meta
     property="og:description"
-    content="One word at a time under a sky that reads along with you. Prose-driven weather, hand-blown glass &amp; bubble type, 1-tap word definitions, and live WPM-synced offline neural narration."
+    content="Full-Page Book Mode with 3D Gilded Gold drop-caps, word-by-word Focus up to 1,000 WPM, sculpted 3D typography, 17-language live subtitles, and offline neural audiobooks."
   />
-  <meta property="og:image" content="https://majelpen.github.io/coil/media/storm-thunderhead.webp" />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="coil — EPUB, PDF &amp; full-page speed reader under 28 living worlds" />
+  <meta
+    name="twitter:description"
+    content="Full-Page Book Mode with 3D Gilded Gold drop-caps, Focus up to 1,000 WPM, 28 reactive shader worlds, 17-language live subtitles, and offline neural audiobooks."
+  />
+  <meta name="twitter:image" content="https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp" />
   <link rel="icon" type="image/png" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil Reader",
+    "alternateName": "coil",
+    "applicationCategory": "BooksApplication",
+    "operatingSystem": "Android, iOS",
+    "softwareVersion": "4.5",
+    "url": "https://majelpen.github.io/coil/",
+    "image": "https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp",
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=com.coilreader.app",
+      "https://apps.apple.com/us/app/coil-reader/id6796910059"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Distraction-free EPUB, PDF, and public-domain classic book reader with Full-Page Book Mode, 3D illuminated typography, 1-1,000+ WPM focus cadence, 28 reactive shader worlds, 17-language live subtitles, and offline Kokoro neural audiobooks."
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -875,6 +908,9 @@
     .site-nav [aria-current] { color: rgba(249, 250, 252, 0.82); }
 
     @media (max-width: 920px) {
+      .tour-grid {
+        grid-template-columns: 1fr;
+      }
       .places-grid,
       .craft-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -923,6 +959,7 @@
         <span>coil</span>
       </a>
       <nav class="topbar-links" aria-label="Sections">
+        <a href="#walkthrough">60s tour</a>
         <a href="#places">Living skies</a>
         <a href="#voice">Voice &amp; sound</a>
         <a href="#craft">How it reads</a>
@@ -1001,6 +1038,63 @@
             The recognition point stays pinned in warm amber so your eyes never chase lines across a page — while the surrounding sentence rests quietly in refractive glass.
           </figcaption>
         </figure>
+      </section>
+
+      <!-- ── New in 4.5: 60-Second Complete Walkthrough & 3D Typography ─── -->
+      <section class="section" id="walkthrough">
+        <div class="section-head">
+          <span class="eyebrow">New in Coil 4.5</span>
+          <h2>Full-page books, 3D illuminated type &amp; 17-language subtitles.</h2>
+          <p>
+            Watch the 60-second feature walkthrough — from importing EPUBs and PDFs to swiping full pages over living Rainy Glass, casting letters in 3D Gilded Gold, Hoarfrost, or Forged Ember, and reading with live cinema subtitles.
+          </p>
+        </div>
+
+        <div class="tour-grid" style="display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:2rem;align-items:center;">
+          <div style="justify-self:center;width:100%;max-width:320px;border-radius:24px;overflow:hidden;border:1px solid rgba(251,191,36,0.28);background:#050914;box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="./media/fullpage-rainy-gold.webp"
+              style="display:block;width:100%;aspect-ratio:9/16;background:#030712;"
+            >
+              <source src="./media/coil-4.5-walkthrough.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="places-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:0;">
+            <article class="place-card">
+              <div class="place-media">
+                <img src="./media/fullpage-rainy-gold.webp" alt="Coil 4.5 Full-Page Book Mode with sculpted 3D Gilded Gold drop-cap I over Rainy Glass" loading="lazy" />
+              </div>
+              <div class="place-body">
+                <h3>Full-Page Mode &amp; 3D Drop-Caps</h3>
+                <p>Swipe 1:1 through paginated chapters or scroll continuously, led by Cycles-baked Gilded Gold, Hoarfrost, or Forged Ember drop-caps.</p>
+              </div>
+            </article>
+
+            <article class="place-card">
+              <div class="place-media">
+                <img src="./media/gold-woven.webp" alt="3D Gilded Gold typography over Coil Woven Adinkra cultural tapestry" loading="lazy" />
+              </div>
+              <div class="place-body">
+                <h3>Gilded Gold &amp; Woven Proverbs</h3>
+                <p>Sculpted 3D material lettering paired with Woven’s 122 Adinkra, Zellige, Komorebi, and Suminagashi cultural symbols &amp; proverbs.</p>
+              </div>
+            </article>
+
+            <article class="place-card">
+              <div class="place-media">
+                <img src="./media/hoarfrost-aurora.webp" alt="Carved 3D Hoarfrost ice typography over Aurora sky" loading="lazy" />
+              </div>
+              <div class="place-body">
+                <h3>Hoarfrost, Ultra Optics &amp; 17 Languages</h3>
+                <p>Switch sharpness from Standard to Ultra, unlock real-time 17-language cinema subtitles, and listen with sharper offline Kokoro voices.</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- ── Section 1: 28 Living Places & Prose-Driven Weather ─────────── -->
