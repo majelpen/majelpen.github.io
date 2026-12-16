@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coil Reader vs. ReadEra &amp; Moon+ Reader (2026): EPUB, PDF &amp; Focus Reading</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/vs-readera-moon-reader.html" />
+  <meta
+    name="description"
+    content="Honest comparison of Coil Reader vs. ReadEra and Moon+ Reader: iOS and Android parity, Full-Page + RSVP speed reading, on-device Kokoro AI narration, 17-language subtitles, and file formats."
+  />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="coil" />
+  <meta property="og:url" content="https://majelpen.github.io/coil/vs-readera-moon-reader.html" />
+  <meta property="og:title" content="Coil Reader vs. ReadEra &amp; Moon+ Reader (2026)" />
+  <meta
+    property="og:description"
+    content="How Coil Reader compares to ReadEra and Moon+ Reader across iOS &amp; Android, ADHD focus cadence, offline AI audiobooks, and classic book formats."
+  />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil Reader",
+    "applicationCategory": "BooksApplication",
+    "operatingSystem": "Android, iOS",
+    "softwareVersion": "4.6",
+    "url": "https://majelpen.github.io/coil/vs-readera-moon-reader.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=com.coilreader.app",
+      "https://apps.apple.com/us/app/coil-reader/id6796910059"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Coil Reader", "item": "https://majelpen.github.io/coil/" },
+      { "@type": "ListItem", "position": 2, "name": "Coil vs. ReadEra & Moon+ Reader", "item": "https://majelpen.github.io/coil/vs-readera-moon-reader.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Coil Reader differ from ReadEra and Moon+ Reader?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ReadEra and Moon+ Reader are traditional page-by-page document readers strongest on Android and older ebook formats like FB2, MOBI, and DJVU. Coil Reader runs natively on both iOS and Android and adds spoken-cadence RSVP speed reading (1-1,000+ WPM), on-device Kokoro neural AI audiobooks with lock-screen playback, 17-language live cinema subtitles, free web article extraction, and 28 prose-reactive shader worlds."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --amber: #fbbf24;
+      --ink: #030712;
+      --panel: rgba(13, 20, 36, 0.72);
+      --border: rgba(248, 250, 252, 0.12);
+      --ivory: #f9fafb;
+      --mist: rgba(249, 250, 252, 0.78);
+      --muted: rgba(249, 250, 252, 0.5);
+      --serif: 'EB Garamond', Georgia, serif;
+      --display: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); color: var(--ivory); }
+    body {
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 20% 6%, rgba(56, 130, 190, 0.2), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 82% 14%, rgba(251, 191, 36, 0.11), transparent 70%),
+        linear-gradient(180deg, #030712 0%, #070d1c 55%, #030712 100%);
+      min-height: 100vh; font-family: var(--serif); color: var(--ivory); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(64rem, calc(100% - 2.5rem)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.35rem 0; font-family: var(--sans); font-size: 0.84rem; color: var(--muted);
+    }
+    .topbar-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ivory); }
+    .topbar-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar-brand span { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--amber); }
+    .topbar-links { display: flex; gap: 1.2rem; }
+    .topbar-links a { text-decoration: none; color: var(--mist); }
+    .topbar-links a:hover { color: var(--ivory); }
+    .hero { padding: 2.2rem 0 2rem; }
+    .eyebrow {
+      display: inline-block; font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(2rem, 4.4vw, 2.95rem); font-weight: 600;
+      line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .lead { font-size: clamp(1.1rem, 2.1vw, 1.28rem); color: var(--mist); max-width: 46rem; margin-bottom: 1.8rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.2rem; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber); color: var(--ink); font-family: var(--sans);
+      font-weight: 700; font-size: 0.94rem; padding: 0.85rem 1.45rem;
+      border-radius: 999px; text-decoration: none; border: 1px solid transparent;
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.28);
+    }
+    .cta.secondary { background: rgba(249, 250, 252, 0.07); color: var(--ivory); border-color: rgba(249, 250, 252, 0.22); box-shadow: none; }
+    .table-wrap {
+      overflow-x: auto; border-radius: 18px; border: 1px solid var(--border);
+      background: var(--panel); margin: 1.5rem 0 2.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.88rem; }
+    th, td { padding: 0.95rem 1.05rem; text-align: left; border-bottom: 1px solid rgba(248, 250, 252, 0.08); vertical-align: top; }
+    th { color: var(--amber); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.03); }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: var(--ivory); width: 24%; }
+    td { color: var(--mist); }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 1.8rem 0 2.6rem; border-top: 1px solid rgba(249, 250, 252, 0.08); }
+    .card { padding: 1.35rem 1.4rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
+    .card h2 { font-family: var(--display); font-size: 1.22rem; font-weight: 600; margin-bottom: 0.55rem; color: var(--ivory); }
+    .card p { font-family: var(--sans); font-size: 0.9rem; color: var(--mist); line-height: 1.6; margin-bottom: 0.65rem; }
+    .closing { padding: 2.8rem 0 3.2rem; border-top: 1px solid rgba(249, 250, 252, 0.08); text-align: center; }
+    .site-nav, .guides-nav { margin-top: 1.3rem; font-family: var(--sans); font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+    .guides-nav a { color: rgba(251, 191, 36, 0.88); text-decoration: none; }
+    .site-nav a { color: rgba(249, 250, 252, 0.68); text-decoration: none; }
+    .guides-nav a:hover, .site-nav a:hover { text-decoration: underline; }
+    .sep { padding: 0 0.5rem; color: rgba(249, 250, 252, 0.22); }
+    @media (max-width: 780px) {
+      .cards { grid-template-columns: 1fr; }
+      .topbar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="topbar-brand" href="./?stay=1">
+        <img src="./icon.png" alt="Coil Reader icon" />
+        <span>coil</span>
+      </a>
+      <nav class="topbar-links" aria-label="Navigation">
+        <a href="./?stay=1">Overview</a>
+        <a href="./vs-speechify.html">vs. Speechify</a>
+        <a href="./best-offline-epub-audiobook-readers.html">Best Readers</a>
+        <a href="./offline-epub-pdf-reader.html">EPUB &amp; PDF</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">E-Reader Comparison · 2026</span>
+        <h1>Coil Reader vs. ReadEra &amp; Moon+ Reader: Traditional Shelf vs. Living Sanctuary.</h1>
+        <p class="lead">
+          ReadEra and Moon+ Reader are two of Android’s most respected local document readers. Coil Reader takes a different path for both iOS and Android: adding spoken Focus speed reading, on-device Kokoro AI audiobooks, web article cleaning, and 28 reactive reading atmospheres.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get Coil on Google Play</a>
+          <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+        </div>
+      </section>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Coil Reader (v4.6)</th>
+              <th>ReadEra</th>
+              <th>Moon+ Reader</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Platforms</td>
+              <td><strong>Android &amp; iOS / iPadOS</strong></td>
+              <td>Android &amp; iOS (Pro sync differs)</td>
+              <td>Android only</td>
+            </tr>
+            <tr>
+              <td>Reading Modes</td>
+              <td><strong>Full-Page 3D book mode + 1–1,000+ WPM Focus mode</strong></td>
+              <td>Paginated / vertical scroll pages</td>
+              <td>Paginated / auto-scroll pages</td>
+            </tr>
+            <tr>
+              <td>Neural AI Audiobooks</td>
+              <td><strong>On-device Kokoro-82M neural voices</strong> + lock-screen playback</td>
+              <td>Basic device TTS only</td>
+              <td>Basic device TTS only</td>
+            </tr>
+            <tr>
+              <td>Live Bilingual Subtitles</td>
+              <td><strong>17-language cinema subtitles</strong> + offline packs</td>
+              <td>Dictionary &amp; external translator link</td>
+              <td>External translator popup</td>
+            </tr>
+            <tr>
+              <td>Web Articles (Substack / AO3)</td>
+              <td><strong>Free built-in Article Reader</strong> (paste link or Share)</td>
+              <td>Requires manual EPUB/HTML save</td>
+              <td>Not built for web article URLs</td>
+            </tr>
+            <tr>
+              <td>Legacy File Formats</td>
+              <td>EPUB, PDF, TXT, RSS, 75,000+ classics</td>
+              <td><strong>EPUB, PDF, DJVU, FB2, MOBI, CHM, DOC</strong></td>
+              <td>EPUB, PDF, DJVU, FB2, MOBI, CBZ</td>
+            </tr>
+            <tr>
+              <td>Free File Imports &amp; Privacy</td>
+              <td>3 free personal books + zero ads, accounts, or tracking</td>
+              <td>Unlimited local files free; Pro unlocks Drive sync &amp; fonts</td>
+              <td>Free tier has ads; Pro one-time unlock</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="cards">
+        <article class="card">
+          <h2>When Coil Reader is Better</h2>
+          <p>
+            If your eyes fatigue on static grey pages, if you switch between iPhone and Android, or if you want lock-screen AI audiobooks, Substack/AO3 article cleaning, and 17-language subtitles without juggling three different apps.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>When ReadEra or Moon+ is Better</h2>
+          <p>
+            If you rely heavily on legacy Russian/comic/academic archives like DJVU, FB2, MOBI, or CBR on Android, or want an unlimited free local file shelf without an IAP unlock.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="closing">
+      <nav class="guides-nav" aria-label="Comparisons and guides">
+        <a href="./?stay=1">← Back to Coil overview</a>
+        <span class="sep">·</span>
+        <a href="./vs-speechify.html">Coil vs. Speechify</a>
+        <span class="sep">·</span>
+        <a href="./best-offline-epub-audiobook-readers.html">Best Offline EPUB &amp; Audiobook Readers</a>
+        <span class="sep">·</span>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./?stay=1">coil</a><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

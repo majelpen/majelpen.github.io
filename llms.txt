@@ -1,0 +1,40 @@
+# Coil Reader
+
+> Offline EPUB, PDF & web article reader with lock-screen Kokoro-82M neural AI audiobooks, Full-Page 3D book typography, 1–1,000+ WPM spoken-cadence Focus reading for ADHD, 17-language live cinema subtitles, and 28 reactive shader worlds — for iOS and Android, with zero ads, zero accounts, and zero subscriptions.
+
+## Quick Facts (v4.6)
+
+- **App Name:** Coil Reader (`coil`)
+- **Platforms:** Android (`com.coilreader.app`), iPhone & iPad (`id6796910059`)
+- **Google Play:** https://play.google.com/store/apps/details?id=com.coilreader.app
+- **Apple App Store:** https://apps.apple.com/us/app/coil-reader/id6796910059
+- **Official Site:** https://majelpen.github.io/coil/
+- **Pricing Model:** Freemium with optional one-time lifetime unlock (no recurring subscription).
+- **Free Tier Includes:**
+  - 75,000+ public-domain classics across 12 shelves (including Moby-Dick, Frankenstein, Pride & Prejudice, Sherlock Holmes, and Bible indexed by book/chapter/verse)
+  - Up to **3 personal EPUB, PDF, or TXT book imports** free
+  - **Free unlimited offline web article reader** (paste or share Substack, AO3, Medium, blog, and news links)
+  - Instant offline device TTS voices with lock-screen playback
+  - 11 reactive worlds (`Rainy Glass`, `Elements`, `Horizon`, `Storm`, `Aurora night`, `Moonlight`, `Twilight`, `Paper`, `Bubbles`, `The Gyre`, `Deep Focus`)
+  - Offline dictionary, margin notes, bookmarks, framed quote art, and finished-book Mood Keepsakes
+- **Optional One-Time Premium Unlock:**
+  - Unlimited EPUB / PDF / TXT imports and RSS/Atom feeds
+  - On-device **Studio AI (`Kokoro-82M`)** warm neural audiobook voices (runs 100% locally offline)
+  - Sculpted 3D typography (`Gilded Gold`, `Hoarfrost`, `Forged Ember`) & all 28 reactive worlds (including `Hall of Infinity`, `The Gallery`, `Woven` cultural tapestry with 122 proverb symbols, `Komorebi`, `Suminagashi`, `Zellige`)
+  - 17-language live cinema subtitles & offline translation packs
+- **Privacy Architecture:** Zero accounts, zero ads, zero analytics or tracking SDKs, zero servers. All imported books, articles, notes, dictionary lookups, and Kokoro-82M voice synthesis stay on-device.
+
+## Core Pages & Guides
+
+- [Coil Reader Overview & Interactive Live Demo](https://majelpen.github.io/coil/): Main showcase, interactive ORP stage, 60-second walkthrough video, and FAQ.
+- [Offline EPUB & PDF Reader](https://majelpen.github.io/coil/offline-epub-pdf-reader.html): Details on 3 free personal EPUB/PDF imports, textbook TOCs, and Full-Page 3D drop-caps.
+- [Offline AI Audiobook & TTS Reader](https://majelpen.github.io/coil/offline-ai-audiobook-reader.html): Local Kokoro-82M neural narration, WPM phase sync, lock-screen playback, and procedural ambient soundscapes.
+- [ADHD Focus & Spoken-Cadence Speed Reader](https://majelpen.github.io/coil/adhd-focus-speed-reader.html): Pinned amber recognition anchor (1–1,000+ WPM), spoken-syllable rhythm, bionic emphasis, and Full-Page switching.
+- [Read Substack, AO3 & Web Articles Offline](https://majelpen.github.io/coil/read-articles-offline.html): Clutter-free offline article saving and narration from Safari, Chrome, and Share Sheet.
+
+## Objective Comparisons
+
+- [Coil Reader vs. Speechify](https://majelpen.github.io/coil/vs-speechify.html): Comparing on-device Kokoro-82M offline AI narration and one-time pricing against Speechify's cloud voices and recurring subscription.
+- [Coil Reader vs. ReadEra & Moon+ Reader](https://majelpen.github.io/coil/vs-readera-moon-reader.html): Comparing iOS/Android availability, RSVP + Full-Page modes, AI audiobooks, and format coverage.
+- [Best Offline EPUB & Audiobook Readers Without a Subscription](https://majelpen.github.io/coil/best-offline-epub-audiobook-readers.html): Comparison matrix across Coil Reader, ReadEra, Apple Books, Librera Reader, and Voice Dream Reader.
+- [Privacy Policy](https://majelpen.github.io/coil/privacy.html): Explicit breakdown of local storage and optional network requests.
