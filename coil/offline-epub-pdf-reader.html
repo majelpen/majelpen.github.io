@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline EPUB &amp; PDF Reader Without Ads or Subscriptions — Coil Reader</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/offline-epub-pdf-reader.html" />
+  <meta
+    name="description"
+    content="Import 3 personal EPUB, PDF, or TXT books free on iOS and Android with zero ads, zero tracking, Full-Page 3D book typography, nested textbook TOCs, and Open with Coil."
+  />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="coil" />
+  <meta property="og:url" content="https://majelpen.github.io/coil/offline-epub-pdf-reader.html" />
+  <meta property="og:title" content="Offline EPUB &amp; PDF Reader Without Ads or Subscriptions — Coil Reader" />
+  <meta
+    property="og:description"
+    content="Read personal EPUBs, PDFs, and 75,000+ classics completely offline in Full-Page Book Mode or 1–1,000+ WPM Focus cadence. 3 personal books free, zero accounts."
+  />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Offline EPUB &amp; PDF Reader Without Ads or Subscriptions — Coil Reader" />
+  <meta
+    name="twitter:description"
+    content="3 free personal EPUB/PDF imports, zero tracking, Full-Page 3D drop-caps, nested chapter outlines, and offline Kokoro AI narration on iOS and Android."
+  />
+  <meta name="twitter:image" content="https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil Reader",
+    "applicationCategory": "BooksApplication",
+    "operatingSystem": "Android, iOS",
+    "softwareVersion": "4.6",
+    "url": "https://majelpen.github.io/coil/offline-epub-pdf-reader.html",
+    "image": "https://majelpen.github.io/coil/media/fullpage-rainy-gold.webp",
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=com.coilreader.app",
+      "https://apps.apple.com/us/app/coil-reader/id6796910059"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Offline EPUB, PDF, and TXT book reader for iOS and Android with 3 free personal book imports, Full-Page Book Mode, 1-1,000+ WPM Focus Mode, offline dictionary, and zero ads or accounts."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Coil Reader",
+        "item": "https://majelpen.github.io/coil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Offline EPUB & PDF Reader",
+        "item": "https://majelpen.github.io/coil/offline-epub-pdf-reader.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many personal EPUB or PDF books can I import for free in Coil Reader?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coil Reader 4.6 lets you import up to 3 personal EPUB, PDF, or TXT files completely free, alongside full access to 75,000+ public-domain classics and the free offline web article reader. One optional lifetime purchase unlocks unlimited imports with no subscription."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I open an EPUB or PDF directly into Coil on iPhone or Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tap + Import EPUB / PDF inside Your Shelf, or use Open with Coil on Android and the iOS Share Sheet Open in Coil action from Safari, Chrome, Mail, or your Files app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Coil work completely offline on flights and commutes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Imported EPUB and PDF files, margin notes, bookmarks, downloaded books, dictionary definitions, and offline Kokoro neural voices are stored locally on your device so you can read or listen in airplane mode."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --amber: #fbbf24;
+      --ink: #030712;
+      --panel: rgba(13, 20, 36, 0.72);
+      --border: rgba(248, 250, 252, 0.11);
+      --ivory: #f9fafb;
+      --mist: rgba(249, 250, 252, 0.76);
+      --muted: rgba(249, 250, 252, 0.48);
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --display: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); color: var(--ivory); }
+    body {
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 20% 6%, rgba(56, 130, 190, 0.2), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 82% 14%, rgba(251, 191, 36, 0.11), transparent 70%),
+        linear-gradient(180deg, #030712 0%, #070d1c 55%, #030712 100%);
+      min-height: 100vh;
+      font-family: var(--serif);
+      color: var(--ivory);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(64rem, calc(100% - 2.5rem)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.35rem 0; font-family: var(--sans); font-size: 0.84rem; color: var(--muted);
+    }
+    .topbar-brand {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; color: var(--ivory);
+    }
+    .topbar-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar-brand span {
+      font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--amber);
+    }
+    .topbar-links { display: flex; gap: 1.2rem; }
+    .topbar-links a { text-decoration: none; color: var(--mist); }
+    .topbar-links a:hover { color: var(--ivory); }
+    .hero { padding: 2.2rem 0 2.6rem; }
+    .eyebrow {
+      display: inline-block; font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.05rem); font-weight: 600;
+      line-height: 1.14; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .lead {
+      font-size: clamp(1.12rem, 2.2vw, 1.32rem); color: var(--mist);
+      max-width: 46rem; margin-bottom: 1.85rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.4rem; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber); color: var(--ink); font-family: var(--sans);
+      font-weight: 700; font-size: 0.94rem; padding: 0.85rem 1.45rem;
+      border-radius: 999px; text-decoration: none; border: 1px solid transparent;
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.28);
+    }
+    .cta.secondary {
+      background: rgba(249, 250, 252, 0.07); color: var(--ivory);
+      border-color: rgba(249, 250, 252, 0.22); box-shadow: none;
+    }
+    .feature-split {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 250, 252, 0.08);
+    }
+    .feature-split img {
+      width: 100%; border-radius: 20px; border: 1px solid var(--border);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); display: block;
+    }
+    h2 {
+      font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600; line-height: 1.2; margin-bottom: 0.85rem;
+    }
+    .prose p {
+      font-family: var(--sans); font-size: 0.95rem; color: var(--mist); margin-bottom: 1rem;
+    }
+    .cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+      padding: 2.4rem 0; border-top: 1px solid rgba(249, 250, 252, 0.08);
+    }
+    .card {
+      padding: 1.35rem 1.4rem; border-radius: 18px;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+    .card h3 {
+      font-family: var(--display); font-size: 1.14rem; font-weight: 600;
+      margin-bottom: 0.45rem; color: var(--ivory);
+    }
+    .card p { font-family: var(--sans); font-size: 0.88rem; color: var(--mist); line-height: 1.58; }
+    .closing {
+      padding: 2.8rem 0 3.2rem; border-top: 1px solid rgba(249, 250, 252, 0.08); text-align: center;
+    }
+    .site-nav, .guides-nav {
+      margin-top: 1.3rem; font-family: var(--sans); font-size: 0.83rem; color: var(--muted); line-height: 1.7;
+    }
+    .guides-nav a { color: rgba(251, 191, 36, 0.88); text-decoration: none; }
+    .site-nav a { color: rgba(249, 250, 252, 0.68); text-decoration: none; }
+    .guides-nav a:hover, .site-nav a:hover { text-decoration: underline; }
+    .sep { padding: 0 0.5rem; color: rgba(249, 250, 252, 0.22); }
+    @media (max-width: 780px) {
+      .feature-split, .cards { grid-template-columns: 1fr; }
+      .topbar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="topbar-brand" href="./?stay=1">
+        <img src="./icon.png" alt="Coil Reader icon" />
+        <span>coil</span>
+      </a>
+      <nav class="topbar-links" aria-label="Navigation">
+        <a href="./?stay=1">Overview</a>
+        <a href="./offline-ai-audiobook-reader.html">AI Audiobooks</a>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus</a>
+        <a href="./read-articles-offline.html">Web Articles</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">EPUB, PDF &amp; TXT Book Sanctuary</span>
+        <h1>An offline EPUB &amp; PDF reader built for books, not accounts.</h1>
+        <p class="lead">
+          Most mobile e-readers bury your shelf behind cloud sign-ins, ad banners, or clunky grey menus. Coil Reader gives your EPUBs, PDFs, textbooks, and classics a quiet sanctuary that lives entirely on your phone — with 3 free personal book imports and zero tracking.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+          <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="feature-split">
+        <div class="prose">
+          <h2>Full-Page Book Mode meets instant Focus cadence.</h2>
+          <p>
+            Read paginated chapters with fluid 1:1 swipe turns (or smooth vertical scroll) anchored by 3D Gilded Gold, Hoarfrost, or Forged Ember illuminated drop-caps — or tap once to switch into word-by-word Focus Mode from 1 to 1,000+ words per minute.
+          </p>
+          <p>
+            Unlike generic EPUB apps that dump copyright boilerplate and footnotes onto your first screen, Coil automatically skips publishing front-matter, handles nested textbook tables of contents cleanly, and remembers the exact word and chapter you left off on across offline sessions.
+          </p>
+        </div>
+        <img src="./media/fullpage-rainy-gold.webp" alt="Coil Reader Full-Page Book Mode showing 3D Gilded Gold drop-cap over Rainy Glass" />
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <h3>3 Free Personal Books + 75,000+ Classics</h3>
+          <p>
+            Try Coil with up to 3 of your own EPUB, PDF, or TXT files right away alongside twelve curated shelves of free public-domain classics. Need an unlimited personal library later? Unlock everything with one optional lifetime purchase — never a monthly subscription.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Open Directly From Files or Browser</h3>
+          <p>
+            Import books straight from Your Shelf, use <strong>Open with Coil</strong> on Android, or tap <strong>Open in Coil</strong> inside the iOS Share Sheet from Safari, Mail, Files, or Discord.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Offline Dictionary, Notes &amp; 17-Language Subtitles</h3>
+          <p>
+            Long-press or pause on any word for instant offline definitions, syllable breakdowns, margin notes, bookmarks, and live 17-language cinema subtitles for bilingual EPUBs and classics.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>100% On-Device Privacy</h3>
+          <p>
+            Coil embeds zero ad SDKs and zero analytics trackers. Your PDF textbooks, novels, vocabulary list, and quote cards never touch our servers because we don’t run any.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="closing">
+      <div class="cta-row" style="justify-content:center;margin-bottom:0.5rem;">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+        <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+      </div>
+      <nav class="guides-nav" aria-label="Reading guides">
+        <a href="./?stay=1">← Back to Coil overview &amp; live demo</a>
+        <span class="sep">·</span>
+        <a href="./offline-ai-audiobook-reader.html">Offline AI Audiobook Reader</a>
+        <span class="sep">·</span>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus Speed Reader</a>
+        <span class="sep">·</span>
+        <a href="./read-articles-offline.html">Read Substack &amp; Web Articles Offline</a>
+      </nav>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./?stay=1">coil</a><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

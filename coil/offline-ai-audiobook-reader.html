@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline AI Audiobook &amp; TTS Reader (No Subscription) — Coil Reader</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/offline-ai-audiobook-reader.html" />
+  <meta
+    name="description"
+    content="Turn any EPUB, PDF, or web article into an offline AI audiobook on iOS and Android with lock-screen Kokoro neural voices, WPM word sync, and ambient soundscapes—zero subscription."
+  />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="coil" />
+  <meta property="og:url" content="https://majelpen.github.io/coil/offline-ai-audiobook-reader.html" />
+  <meta property="og:title" content="Offline AI Audiobook &amp; TTS Reader Without a Subscription — Coil Reader" />
+  <meta
+    property="og:description"
+    content="A private, offline Speechify alternative powered by local Kokoro neural voices with lock-screen playback, ambient rain soundscapes, and one-time unlock pricing."
+  />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/audiobook-framed.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Offline AI Audiobook &amp; TTS Reader — Coil Reader" />
+  <meta
+    name="twitter:description"
+    content="Listen to EPUBs, PDFs, and web articles offline with your screen locked using on-device Kokoro AI voices synced to your exact WPM."
+  />
+  <meta name="twitter:image" content="https://majelpen.github.io/coil/media/audiobook-framed.webp" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil Reader",
+    "applicationCategory": "BooksApplication",
+    "operatingSystem": "Android, iOS",
+    "softwareVersion": "4.6",
+    "url": "https://majelpen.github.io/coil/offline-ai-audiobook-reader.html",
+    "image": "https://majelpen.github.io/coil/media/audiobook-framed.webp",
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=com.coilreader.app",
+      "https://apps.apple.com/us/app/coil-reader/id6796910059"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Offline AI text-to-speech audiobook player for EPUB, PDF, and web articles on iOS and Android using local Kokoro-82M neural voices, lock-screen background playback, and procedural soundscapes with no subscription."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Coil Reader",
+        "item": "https://majelpen.github.io/coil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Offline AI Audiobook Reader",
+        "item": "https://majelpen.github.io/coil/offline-ai-audiobook-reader.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Coil Reader require an internet connection for AI audiobook voices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. After a one-time download of the quantized Kokoro-82M voice model onto your device, all neural speech synthesis runs 100% locally offline without sending your books or articles to any server. Instant device voices also work offline with zero download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I listen with the screen turned off on Android and iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Coil 4.6 includes native lock-screen background audio playback and media controls on both Android and iOS so audiobooks keep playing when you lock your phone or switch apps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why choose Coil Reader over Speechify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Speechify charges recurring monthly or annual fees and streams documents through cloud servers. Coil lets you listen offline with Instant voices and free web article support at zero cost, or unlock Studio AI Kokoro voices permanently with a single optional one-time purchase."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --amber: #fbbf24;
+      --ink: #030712;
+      --panel: rgba(13, 20, 36, 0.72);
+      --border: rgba(248, 250, 252, 0.11);
+      --ivory: #f9fafb;
+      --mist: rgba(249, 250, 252, 0.76);
+      --muted: rgba(249, 250, 252, 0.48);
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --display: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); color: var(--ivory); }
+    body {
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 20% 6%, rgba(56, 130, 190, 0.2), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 82% 14%, rgba(99, 102, 241, 0.16), transparent 70%),
+        linear-gradient(180deg, #030712 0%, #070d1c 55%, #030712 100%);
+      min-height: 100vh; font-family: var(--serif); color: var(--ivory); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(64rem, calc(100% - 2.5rem)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.35rem 0; font-family: var(--sans); font-size: 0.84rem; color: var(--muted);
+    }
+    .topbar-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ivory); }
+    .topbar-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar-brand span { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--amber); }
+    .topbar-links { display: flex; gap: 1.2rem; }
+    .topbar-links a { text-decoration: none; color: var(--mist); }
+    .topbar-links a:hover { color: var(--ivory); }
+    .hero { padding: 2.2rem 0 2.6rem; }
+    .eyebrow {
+      display: inline-block; font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.05rem); font-weight: 600;
+      line-height: 1.14; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .lead { font-size: clamp(1.12rem, 2.2vw, 1.32rem); color: var(--mist); max-width: 46rem; margin-bottom: 1.85rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.4rem; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber); color: var(--ink); font-family: var(--sans);
+      font-weight: 700; font-size: 0.94rem; padding: 0.85rem 1.45rem;
+      border-radius: 999px; text-decoration: none; border: 1px solid transparent;
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.28);
+    }
+    .cta.secondary { background: rgba(249, 250, 252, 0.07); color: var(--ivory); border-color: rgba(249, 250, 252, 0.22); box-shadow: none; }
+    .feature-split {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 250, 252, 0.08);
+    }
+    .feature-split img { width: min(21rem, 100%); margin: 0 auto; display: block; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.65)); }
+    h2 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.2; margin-bottom: 0.85rem; }
+    .prose p { font-family: var(--sans); font-size: 0.95rem; color: var(--mist); margin-bottom: 1rem; }
+    .cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+      padding: 2.4rem 0; border-top: 1px solid rgba(249, 250, 252, 0.08);
+    }
+    .card { padding: 1.35rem 1.4rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
+    .card h3 { font-family: var(--display); font-size: 1.14rem; font-weight: 600; margin-bottom: 0.45rem; color: var(--ivory); }
+    .card p { font-family: var(--sans); font-size: 0.88rem; color: var(--mist); line-height: 1.58; }
+    .closing { padding: 2.8rem 0 3.2rem; border-top: 1px solid rgba(249, 250, 252, 0.08); text-align: center; }
+    .site-nav, .guides-nav { margin-top: 1.3rem; font-family: var(--sans); font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+    .guides-nav a { color: rgba(251, 191, 36, 0.88); text-decoration: none; }
+    .site-nav a { color: rgba(249, 250, 252, 0.68); text-decoration: none; }
+    .guides-nav a:hover, .site-nav a:hover { text-decoration: underline; }
+    .sep { padding: 0 0.5rem; color: rgba(249, 250, 252, 0.22); }
+    @media (max-width: 780px) {
+      .feature-split, .cards { grid-template-columns: 1fr; }
+      .topbar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="topbar-brand" href="./?stay=1">
+        <img src="./icon.png" alt="Coil Reader icon" />
+        <span>coil</span>
+      </a>
+      <nav class="topbar-links" aria-label="Navigation">
+        <a href="./?stay=1">Overview</a>
+        <a href="./offline-epub-pdf-reader.html">EPUB &amp; PDF</a>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus</a>
+        <a href="./read-articles-offline.html">Web Articles</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Private Text-to-Speech &amp; Neural Voices</span>
+        <h1>Turn any book or article into an offline AI audiobook — zero subscription.</h1>
+        <p class="lead">
+          Listen to EPUBs, PDFs, Substack newsletters, AO3 stories, and classics with natural on-device Kokoro-82M neural narration that keeps playing when you lock your screen, never leaks your documents to the cloud, and never charges a monthly fee.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+          <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="feature-split">
+        <div class="prose">
+          <h2>Phase-locked voice &amp; reading speed.</h2>
+          <p>
+            Most text-to-speech apps either sound metallic or lose their place the moment you adjust playback speed. Coil phase-locks each spoken syllable directly to the highlighted word in Focus Mode or the active sentence in Full-Page Mode.
+          </p>
+          <p>
+            Drag your speed anywhere from an unhurried bedtime murmur up to rapid study pace and the voice stays warm and clear without pitch distortion. Put your phone in your pocket on a walk or flight and control playback straight from your lock screen.
+          </p>
+        </div>
+        <img src="./media/audiobook-framed.webp" alt="Coil Reader offline neural audiobook narrator synced over Rainy Glass" />
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <h3>Studio AI (Kokoro-82M) + Instant Voices</h3>
+          <p>
+            Download warm open-weight neural narrators once for offline storytelling, or start listening immediately with zero-download Instant device voices on both iOS and Android.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Lock-Screen Background Playback</h3>
+          <p>
+            Native foreground audio on Android and background audio playback on iPhone mean your chapter continues smoothly across commutes, chores, and screen-off walks.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Procedural Rain, Ocean, Hearth &amp; Storm</h3>
+          <p>
+            Layer subtle, synthesized rain on glass, distant waves, crackling hearth embers, or low thunder gently beneath the narrator to stay immersed anywhere.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>No Monthly Speechify-Style Paywall</h3>
+          <p>
+            Read and listen to free web articles, 75,000+ classics, and 3 personal books without paying a dime — or unlock unlimited Studio AI narration once for life.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="closing">
+      <div class="cta-row" style="justify-content:center;margin-bottom:0.5rem;">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+        <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+      </div>
+      <nav class="guides-nav" aria-label="Reading guides">
+        <a href="./?stay=1">← Back to Coil overview &amp; live demo</a>
+        <span class="sep">·</span>
+        <a href="./offline-epub-pdf-reader.html">Offline EPUB &amp; PDF Reader</a>
+        <span class="sep">·</span>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus Speed Reader</a>
+        <span class="sep">·</span>
+        <a href="./read-articles-offline.html">Read Substack &amp; Web Articles Offline</a>
+      </nav>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./?stay=1">coil</a><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
