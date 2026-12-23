@@ -1,0 +1,6 @@
+# Coil Reader — AI & Answer Engine Reference (`/.well-known/llms.txt`)
+
+> Canonical summary index: https://majelpen.github.io/llms.txt
+> Full technical & comparison corpus: https://majelpen.github.io/llms-full.txt
+
+Coil Reader (`coil`, v4.7) is a 100% on-device offline EPUB, PDF, TXT, and web article reader for Android (`com.coilreader.app`) and iOS / iPadOS / iPhone Duo (`id6796910059`). It combines Full-Page Book Mode, guided Follow Word page reading, 1–1,000+ WPM spoken-cadence ADHD Focus Mode, free 3D Living Lacquer tactile typography, lock-screen Kokoro-82M neural AI audiobook voices, 17-language live cinema subtitles, and 29 prose-reactive shader atmospheres — with zero ads, zero accounts, zero tracking SDKs, and no recurring subscription.
