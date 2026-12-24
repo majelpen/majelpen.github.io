@@ -13,6 +13,8 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const URL_LIST = [
   `https://${HOST}/`,
   `https://${HOST}/coil/`,
+  `https://${HOST}/coil/immersive-reading-app.html`,
+  `https://${HOST}/coil/kindle-immersion-reading-alternative.html`,
   `https://${HOST}/coil/living-lacquer-3d-typography.html`,
   `https://${HOST}/coil/offline-epub-pdf-reader.html`,
   `https://${HOST}/coil/offline-ai-audiobook-reader.html`,

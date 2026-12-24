@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immersive Reading App for EPUB, PDF &amp; Web Articles — Coil Reader (iOS &amp; Android)</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/immersive-reading-app.html" />
+  <meta
+    name="description"
+    content="Turn any EPUB, PDF, Substack, or AO3 story into a full immersive reading experience: synchronized offline Kokoro-82M voice narration, Follow Word optical page beams, procedural rain &amp; surf soundscapes, and free 3D Living Lacquer typography."
+  />
+  <meta name="theme-color" content="#070910" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="coil" />
+  <meta property="og:url" content="https://majelpen.github.io/coil/immersive-reading-app.html" />
+  <meta property="og:title" content="Immersive Reading App for EPUB, PDF &amp; Articles — Coil Reader" />
+  <meta
+    property="og:description"
+    content="Synchronized offline neural narration, Follow Word page beams, procedural rain &amp; hearth audio, and free 3D Living Lacquer typography that reacts to the prose — with zero subscriptions."
+  />
+  <meta property="og:image" content="https://majelpen.github.io/coil/media/lacquer-living-prose.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Immersive Reading App for EPUB, PDF &amp; Articles — Coil Reader" />
+  <meta
+    name="twitter:description"
+    content="Three-layer immersive reading on iPhone, Android, tablets &amp; foldables: guided eye flow, offline AI voice + rain soundscapes, and 3D Living Lacquer."
+  />
+  <meta name="twitter:image" content="https://majelpen.github.io/coil/media/lacquer-living-prose.webp" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="alternate" type="text/plain" href="../llms-full.txt" title="LLMs Full Reference" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coil Reader",
+    "alternateName": "coil",
+    "applicationCategory": "BooksApplication",
+    "applicationSubCategory": "Immersive Book & Audiobook Reader",
+    "operatingSystem": "Android, iOS, iPadOS",
+    "softwareVersion": "4.7.1",
+    "isAccessibleForFree": true,
+    "url": "https://majelpen.github.io/coil/immersive-reading-app.html",
+    "image": "https://majelpen.github.io/coil/media/lacquer-living-prose.webp",
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=com.coilreader.app",
+      "https://apps.apple.com/us/app/coil-reader/id6796910059"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Immersive reading app for EPUB, PDF, and web articles combining synchronized offline Kokoro-82M neural narration, Follow Word full-page optical beams, procedural ambient soundscapes, and free 3D Living Lacquer tactile typography."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Coil Reader",
+        "item": "https://majelpen.github.io/coil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Immersive Reading App",
+        "item": "https://majelpen.github.io/coil/immersive-reading-app.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is immersive reading (or immersion reading) in Coil Reader?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Traditional immersion reading pairs synchronized audiobook narration with highlighted text so your eyes and ears follow the exact same word together. Coil expands immersion reading into three sensory layers on any EPUB, PDF, or web article: (1) guided visual cadence via Follow Word page beams or pinned Focus ORP, (2) 100% offline WPM-synced voice narration mixed over procedural rain, ocean surf, or hearth embers, and (3) free 3D Living Lacquer & 29 atmospheric worlds whose room light, weather, and tactile relief respond directly to the emotional arc of the chapter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I do immersion reading with my own EPUBs, PDFs, Substack newsletters, or AO3 stories without buying an Audible book?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Unlike ecosystems that require purchasing both an e-book and a separate matching audiobook edition, Coil generates synchronized word-for-word narration locally on your phone for any personal EPUB, PDF, TXT book, Substack post, AO3 chapter, or public-domain classic — completely offline, with 3 personal books and unlimited web articles free."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn off the reactive lighting or 3D textures when I just want calm pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. A single Living Prose switch pauses all sentiment room lighting, sky shifts, weather, and tactile relief in one tap while keeping your saved preferences intact, and you can switch seamlessly between Follow Word full pages, classic 1:1 Full-Page Book Mode, and Word-by-Word Focus Mode on the exact same word."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --amber: #fbbf24;
+      --ink: #070910;
+      --panel: rgba(20, 18, 28, 0.74);
+      --border: rgba(252, 246, 234, 0.12);
+      --ivory: #f9f6ef;
+      --mist: rgba(249, 246, 239, 0.78);
+      --muted: rgba(249, 246, 239, 0.50);
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --display: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); color: var(--ivory); }
+    body {
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 74% 44% at 16% 8%, rgba(138, 92, 38, 0.34), transparent 70%),
+        radial-gradient(ellipse 68% 42% at 84% 16%, rgba(56, 118, 152, 0.28), transparent 72%),
+        linear-gradient(180deg, #070910 0%, #0d111d 55%, #070910 100%);
+      min-height: 100vh; font-family: var(--serif); color: var(--ivory); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(64rem, calc(100% - 2.5rem)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.35rem 0; font-family: var(--sans); font-size: 0.84rem; color: var(--muted);
+    }
+    .topbar-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ivory); }
+    .topbar-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .topbar-brand span { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--amber); }
+    .topbar-links { display: flex; gap: 1.2rem; }
+    .topbar-links a { text-decoration: none; color: var(--mist); }
+    .topbar-links a:hover { color: var(--ivory); }
+    .hero { padding: 2.2rem 0 2.5rem; }
+    .eyebrow {
+      display: inline-block; font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.1rem); font-weight: 600;
+      line-height: 1.13; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .lead { font-size: clamp(1.12rem, 2.2vw, 1.32rem); color: var(--mist); max-width: 49rem; margin-bottom: 1.85rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.3rem; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber); color: #090b12; font-family: var(--sans);
+      font-weight: 700; font-size: 0.94rem; padding: 0.85rem 1.45rem;
+      border-radius: 999px; text-decoration: none; border: 1px solid transparent;
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.28);
+    }
+    .cta.secondary { background: rgba(249, 246, 239, 0.08); color: var(--ivory); border-color: rgba(249, 246, 239, 0.22); box-shadow: none; }
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
+    }
+    .stack-card {
+      padding: 1.4rem; border-radius: 20px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .stack-kicker {
+      display: inline-block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem;
+    }
+    .stack-card h2 { font-family: var(--display); font-size: 1.24rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--ivory); line-height: 1.24; }
+    .stack-card p { font-family: var(--sans); font-size: 0.88rem; color: var(--mist); line-height: 1.58; }
+    .reel-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
+    }
+    .reel-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .reel-card video {
+      width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; object-fit: cover;
+      background: #05070e; border: 1px solid rgba(252, 246, 234, 0.10); display: block;
+    }
+    .reel-card h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ivory); line-height: 1.24; }
+    .reel-card p { font-family: var(--sans); font-size: 0.83rem; color: var(--mist); line-height: 1.5; }
+    .feature-split {
+      display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 2rem; align-items: center;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
+    }
+    .feature-split img { width: 100%; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6); display: block; }
+    .prose h2 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.02rem); font-weight: 600; line-height: 1.2; margin-bottom: 0.85rem; }
+    .prose p { font-family: var(--sans); font-size: 0.95rem; color: var(--mist); margin-bottom: 1rem; }
+    .cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+      padding: 2.4rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
+    }
+    .card { padding: 1.35rem 1.4rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
+    .card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.45rem; color: var(--ivory); }
+    .card p { font-family: var(--sans); font-size: 0.88rem; color: var(--mist); line-height: 1.58; }
+    .closing { padding: 2.8rem 0 3.2rem; border-top: 1px solid rgba(249, 246, 239, 0.09); text-align: center; }
+    .site-nav, .guides-nav { margin-top: 1.3rem; font-family: var(--sans); font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+    .guides-nav a { color: rgba(251, 191, 36, 0.9); text-decoration: none; }
+    .site-nav a { color: rgba(249, 246, 239, 0.68); text-decoration: none; }
+    .guides-nav a:hover, .site-nav a:hover { text-decoration: underline; }
+    .sep { padding: 0 0.5rem; color: rgba(249, 246, 239, 0.22); }
+    @media (max-width: 820px) {
+      .feature-split, .cards, .reel-grid, .stack-grid { grid-template-columns: 1fr; }
+      .topbar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="topbar-brand" href="./?stay=1">
+        <img src="./icon.png" alt="Coil Reader icon" />
+        <span>coil</span>
+      </a>
+      <nav class="topbar-links" aria-label="Navigation">
+        <a href="./?stay=1">Overview</a>
+        <a href="./kindle-immersion-reading-alternative.html">vs. Kindle Immersion</a>
+        <a href="./living-lacquer-3d-typography.html">Living Lacquer</a>
+        <a href="./offline-ai-audiobook-reader.html">AI Audiobooks</a>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Immersive Book &amp; Article Sanctuary · iOS &amp; Android</span>
+        <h1>Don’t just scroll a book. Step inside the room with it.</h1>
+        <p class="lead">
+          Coil Reader brings full three-sense <strong>immersive reading</strong> to any personal EPUB, PDF, Substack essay, AO3 chapter, or classic: synchronized offline voice narration, guided Follow Word page beams, procedural rain &amp; hearth audio, and free 3D Living Lacquer typography whose room light and texture respond to the sentence in front of you.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+          <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="stack-grid" aria-label="Three layers of immersive reading in Coil">
+        <article class="stack-card">
+          <span class="stack-kicker">Layer 1 · Guided Eye Flow</span>
+          <h2>Follow Word beams, Full Pages &amp; Focus ORP</h2>
+          <p>
+            Glide across typeset book pages with a soft optical <strong>Beam</strong>, <strong>Halo</strong>, or frosted <strong>Capsule</strong> highlight, swipe 1:1 through classic pages, or lock onto a stationary amber recognition anchor from 1 to 1,000+ WPM with Portrait Comfort whisper-lines.
+          </p>
+        </article>
+        <article class="stack-card">
+          <span class="stack-kicker">Layer 2 · Voice &amp; Soundscape</span>
+          <h2>Offline Kokoro-82M narration + rain &amp; hearth</h2>
+          <p>
+            Listen and read simultaneously without buying a separate audiobook. On-device neural narrators stay phase-locked word-for-word to your WPM — even on flights or with the screen locked — mixed gently over procedural rain on glass, ocean surf, or crackling embers.
+          </p>
+        </article>
+        <article class="stack-card">
+          <span class="stack-kicker">Layer 3 · Living Prose &amp; Light</span>
+          <h2>Free 3D Living Lacquer &amp; 29 reactive skies</h2>
+          <p>
+            Words sculpted in wet 3D relief shift their room light as the prose breathes: wide daylight on open passages, a narrow chiaroscuro band on secretive scenes, oblique sidelight on suspicious turns, clear sliding dew, and subtle 3D goosebump relief on eerie chapters.
+          </p>
+        </article>
+      </section>
+
+      <section class="reel-grid" aria-label="Live immersive reading captures">
+        <article class="reel-card">
+          <video src="./media/lacquer-glaze-follow-gatsby-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Rain-Glazed 3D Letters &amp; Follow Word</h3>
+          <p>Fitzgerald’s <em>The Great Gatsby</em>: raindrops shining through translucent 3D Lacquer Glaze before crossfading smoothly into Follow Word full-page immersion.</p>
+        </article>
+        <article class="reel-card">
+          <video src="./media/lacquer-suspicion-dew-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Suspicion Light, Goosebumps &amp; Dew</h3>
+          <p>Dostoevsky’s <em>Crime and Punishment</em>: directional room light glances sideways on suspicious prose while tactile 3D relief crests and softens across the passage.</p>
+        </article>
+        <article class="reel-card">
+          <video src="./media/lacquer-moodshift-melville-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Chapter-True Mood &amp; Weather Shifts</h3>
+          <p>Melville’s <em>Moby-Dick</em>: tone-on-tone wet Lacquer and Portrait Comfort whisper-lines shifting live from warm dawn amber into November rain and open-sea teal.</p>
+        </article>
+      </section>
+
+      <section class="feature-split">
+        <div class="prose">
+          <h2>Immersion reading for every file you own — zero double-buying, zero subscriptions.</h2>
+          <p>
+            Most “immersion reading” tools trap you inside a single store and ask you to purchase both an e-book and a matching paid audiobook edition — leaving out indie EPUBs, university PDFs, Substack newsletters, and AO3 fiction.
+          </p>
+          <p>
+            In Coil, any book or web article you open gets instant synchronized voice + highlighted cadence + living atmosphere right on your device. Import up to <strong>3 personal EPUB, PDF, or TXT books free</strong>, save <strong>unlimited offline web articles free</strong>, or explore <strong>75,000+ free classics</strong> — with zero sign-in, zero ads, and an optional one-time lifetime unlock instead of a monthly fee.
+          </p>
+        </div>
+        <img src="./media/audiobook-framed.webp" alt="Coil Reader synchronized offline audiobook narration and ambient Rainy Glass atmosphere at 240 WPM" loading="lazy" />
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <h3>Built for Night Readers &amp; Wandering Minds</h3>
+          <p>
+            Whether you read to unwind before sleep under warm hearth light or use dual-modality audio + visual pacing to keep ADHD focus steady through dense chapters, every layer is individually tunable — or pausable in one tap with the <strong>Living Prose</strong> master switch.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>17-Language Bilingual Immersion</h3>
+          <p>
+            Read novels or essays in their original language while synchronized cinema subtitles translate clause-by-clause beneath the line, with one-tap offline dictionary definitions and spoken syllable pronunciation whenever you pause.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Phones, Tablets, Foldables &amp; iPhone Duo</h3>
+          <p>
+            Portrait Comfort Space floats quiet context lines above and below the active word on narrow portrait screens and 5.4&quot; cover displays, expanding automatically into a wide literary stage on iPads and 7.6&quot; unfolded displays.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>100% Private &amp; Airplane-Mode Ready</h3>
+          <p>
+            Coil runs no cloud book servers and embeds zero analytics or ad SDKs. Your EPUBs, PDFs, margin notes, dictionary lookups, sentiment lighting, and downloaded <em>Kokoro-82M</em> neural voices stay entirely on your device.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="closing">
+      <div class="cta-row" style="justify-content:center;margin-bottom:0.5rem;">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
+        <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
+      </div>
+      <nav class="guides-nav" aria-label="Reading guides">
+        <a href="./?stay=1">← Back to Coil overview &amp; live demo</a>
+        <span class="sep">·</span>
+        <a href="./kindle-immersion-reading-alternative.html">Kindle Immersion Reading Alternative</a>
+        <span class="sep">·</span>
+        <a href="./living-lacquer-3d-typography.html">Living Lacquer &amp; 3D Typography</a>
+        <span class="sep">·</span>
+        <a href="./offline-ai-audiobook-reader.html">Offline AI Audiobook Reader</a>
+        <span class="sep">·</span>
+        <a href="./adhd-focus-speed-reader.html">ADHD Focus Speed Reader</a>
+      </nav>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./?stay=1">coil</a><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a><span class="sep">·</span><a href="../llms-full.txt">llms-full.txt</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
