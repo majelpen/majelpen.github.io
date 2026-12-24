@@ -37,7 +37,7 @@
     "alternateName": "coil",
     "applicationCategory": "BooksApplication",
     "operatingSystem": "Android, iOS, iPadOS",
-    "softwareVersion": "4.7",
+    "softwareVersion": "4.7.1",
     "isAccessibleForFree": true,
     "url": "https://majelpen.github.io/coil/living-lacquer-3d-typography.html",
     "image": "https://majelpen.github.io/coil/media/lacquer-living-prose.webp",
@@ -170,6 +170,21 @@
       box-shadow: 0 6px 26px rgba(251, 191, 36, 0.28);
     }
     .cta.secondary { background: rgba(249, 246, 239, 0.08); color: var(--ivory); border-color: rgba(249, 246, 239, 0.22); box-shadow: none; }
+    .reel-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+      padding: 2.2rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
+    }
+    .reel-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .reel-card video {
+      width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; object-fit: cover;
+      background: #05070e; border: 1px solid rgba(252, 246, 234, 0.10); display: block;
+    }
+    .reel-card h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ivory); line-height: 1.24; }
+    .reel-card p { font-family: var(--sans); font-size: 0.83rem; color: var(--mist); line-height: 1.5; }
     .feature-split {
       display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 2rem; align-items: center;
       padding: 2.2rem 0; border-top: 1px solid rgba(249, 246, 239, 0.09);
@@ -191,7 +206,7 @@
     .guides-nav a:hover, .site-nav a:hover { text-decoration: underline; }
     .sep { padding: 0 0.5rem; color: rgba(249, 246, 239, 0.22); }
     @media (max-width: 780px) {
-      .feature-split, .cards { grid-template-columns: 1fr; }
+      .feature-split, .cards, .reel-grid { grid-template-columns: 1fr; }
       .topbar-links { display: none; }
     }
   </style>
@@ -223,6 +238,24 @@
           <a class="cta" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Get it on Google Play</a>
           <a class="cta secondary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">Download on the App Store</a>
         </div>
+      </section>
+
+      <section class="reel-grid" aria-label="Living Lacquer live typography reels">
+        <article class="reel-card">
+          <video src="./media/lacquer-suspicion-dew-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Suspicion Light, Climax Goosebumps &amp; Dew</h3>
+          <p>Dostoevsky’s <em>Crime and Punishment</em>: additive light glances sideways, 3D shadows swing left, letter-colored hairs crest at the climax, and clear dew slides off the stems.</p>
+        </article>
+        <article class="reel-card">
+          <video src="./media/lacquer-moodshift-melville-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Mood-Shifting Wet 3D Lacquer</h3>
+          <p>Melville’s <em>Moby-Dick</em>: tone-on-tone 3D relief and Portrait Comfort whisper-lines shifting live from Amber Dawn to November rain-dew and Oceanic Teal.</p>
+        </article>
+        <article class="reel-card">
+          <video src="./media/lacquer-glaze-follow-gatsby-loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <h3>Translucent Sky Glaze &amp; Follow Word</h3>
+          <p>Fitzgerald’s <em>The Great Gatsby</em>: raindrops shining through 3D glazed letters, crossfading into Follow Word full-page mode on emerald-slate Lacquer.</p>
+        </article>
       </section>
 
       <section class="feature-split">

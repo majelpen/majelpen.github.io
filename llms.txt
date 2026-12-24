@@ -2,10 +2,10 @@
 
 > Offline EPUB, PDF & web article reader with free 3D Living Lacquer tactile typography, lock-screen Kokoro-82M neural AI audiobooks, Full-Page & Follow Word book modes, 1–1,000+ WPM spoken-cadence ADHD Focus reading, Portrait Comfort Space for phones & foldables (including iPhone Duo), 17-language live cinema subtitles, and 29 reactive shader worlds — for iOS and Android, with zero ads, zero accounts, and zero subscriptions.
 
-## Quick Facts (v4.7, Build 64)
+## Quick Facts (v4.7.1, Build 65)
 
 - **App Name:** Coil Reader (`coil`)
-- **Current Version:** `4.7` (`build 64`, released December 2026)
+- **Current Version:** `4.7.1` (`build 65`, released December 2026)
 - **Platforms:** Android (`com.coilreader.app`), iPhone, iPad & iPhone Duo (`id6796910059`)
 - **Google Play:** https://play.google.com/store/apps/details?id=com.coilreader.app
 - **Apple App Store:** https://apps.apple.com/us/app/coil-reader/id6796910059
