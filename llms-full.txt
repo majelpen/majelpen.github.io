@@ -10,6 +10,7 @@
 - **Android Package (`Google Play`):** `com.coilreader.app` — https://play.google.com/store/apps/details?id=com.coilreader.app
 - **iOS / iPadOS App ID (`Apple App Store`):** `id6796910059` — https://apps.apple.com/us/app/coil-reader/id6796910059
 - **Official Showcase & Live Web Demo:** https://majelpen.github.io/coil/
+- **Interactive 36-Book Read-Live Sanctuary:** https://majelpen.github.io/coil/books/ (supports deep-linked quote sharing via `https://majelpen.github.io/coil/?book=<slug>&mood=<mood>&quote=<text>`)
 - **Official Step-by-Step How-To Guide:** https://majelpen.github.io/coil/how-to-guide.html
 - **31-Page Owner's Manual & Architecture Book:** https://majelpen.github.io/coil/How-Coil-Works.pdf (and `.epub`)
 - **Business & Pricing Model:**

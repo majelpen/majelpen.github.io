@@ -1540,6 +1540,8 @@
 
       <nav class="guides-nav" aria-label="Reading guides">
         Guides:
+        <a href="./books/">Read 36 Classics Live</a>
+        <span class="sep">·</span>
         <a href="./how-to-guide.html">How-To Guide</a>
         <span class="sep">·</span>
         <a href="./immersive-reading-app.html">Immersive Reading App</a>
@@ -1616,7 +1618,7 @@
       var ref = document.referrer || '';
       var explicitPageVisit =
         /\/index\.html$/i.test(path) ||
-        /[?&](stay|preview|landing|utm_)\b/i.test(location.search || '') ||
+        /[?&](stay|preview|landing|utm_|quote|book|mood)\b/i.test(location.search || '') ||
         Boolean(ref);
 
       if (!explicitPageVisit && !isBot) {
@@ -2225,6 +2227,43 @@
 
       renderWord(0, false);
       scheduleNext();
+
+      // ── Deep-linked ?quote= / ?book= / ?mood= interactive share card mode ─
+      try {
+        var qs = new URLSearchParams(location.search || '');
+        var qText = (qs.get('quote') || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+        var qBook = (qs.get('book') || '').replace(/[^a-z0-9-]/gi, '').toLowerCase();
+        var qFrom = (qs.get('from') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        var qMood = (qs.get('mood') || '').toLowerCase();
+        if (qText) {
+          var allowedMoods = { storm: 1, frost: 1, embers: 1, horizon: 1 };
+          var chosenMood = allowedMoods[qMood] ? qMood : 'storm';
+          var labelTitle = qFrom || (qBook ? qBook.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : 'Shared Passage');
+          SCENES.shared = {
+            book: labelTitle,
+            caption: 'Shared quote · ' + chosenMood + ' · 250 wpm',
+            wpm: 250,
+            text: qText
+          };
+          sceneKey = 'shared';
+          stage.setAttribute('data-scene', chosenMood);
+          words = tokenizeProse(qText);
+          i = 0;
+          sessionWords = 0;
+          bookEl.textContent = labelTitle;
+          captionEl.textContent = SCENES.shared.caption;
+          if (qBook && /^[a-z0-9-]+$/.test(qBook)) {
+            var readLink = document.createElement('a');
+            readLink.href = './books/' + qBook + '.html';
+            readLink.textContent = 'Read Live →';
+            readLink.style.cssText = 'color:#fbbf24;text-decoration:none;margin-left:0.6rem;font-weight:600;';
+            readLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
+            if (captionEl && captionEl.parentNode) captionEl.appendChild(readLink);
+          }
+          renderWord(0, false);
+          scheduleNext();
+        }
+      } catch (err) { /* ignore malformed URL params */ }
     })();
   </script>
 </body>

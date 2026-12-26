@@ -37,7 +37,8 @@
 
 ## Core Guides & Deep Dives
 
-- [Coil Reader Overview & Interactive Live Demo](https://majelpen.github.io/coil/): Main showcase, interactive ORP stage, 60-second walkthrough video, and FAQ.
+- [Coil Reader Overview & Interactive Live Demo](https://majelpen.github.io/coil/): Main showcase, interactive ORP stage, shareable `?quote=` & `?book=` passage links, 60-second walkthrough video, and FAQ.
+- [Read 36 Classic Books Live (Interactive Sanctuary)](https://majelpen.github.io/coil/books/): Try *Moby-Dick*, *Crime and Punishment*, *Frankenstein*, *Pride and Prejudice*, *Meditations*, *Dracula*, *The Great Gatsby*, *Walden*, *Sherlock Holmes*, *The Raven*, and 26 more classics live in Centered Focus or Follow Word page mode with reading-time tables.
 - [How to Use Coil Reader (v4.7.1 Complete User & Touch Guide)](https://majelpen.github.io/coil/how-to-guide.html): Step-by-step instructions for all three reading modes, Centered Portrait Comfort, touch gestures, Living Lacquer Auto/On/Off layers, offline AI voices, and downloadable 31-page PDF/EPUB manual.
 - [Immersive Reading App for EPUB, PDF & Web Articles](https://majelpen.github.io/coil/immersive-reading-app.html): How Coil combines synchronized offline voice narration, Follow Word page beams, procedural rain/hearth audio, and 3D Living Lacquer into three-sense immersion reading.
 - [Living Lacquer, 3D Tactile Typography & Foldable Reading](https://majelpen.github.io/coil/living-lacquer-3d-typography.html): How free 3D wet-lacquer typography, eerie-passage goosebump relief, suspicion sidelight, clear dew drips, and Portrait Comfort Space work across phones, tablets, and iPhone Duo.
