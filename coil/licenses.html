@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>coil — Open-Source Licenses &amp; Attributions</title>
+  <title>Coil Reader — Open-Source Licenses &amp; Attributions</title>
   <style>
     :root { color-scheme: dark; }
     body {
-      margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 720px;
+      margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 780px;
       background: #0b0d16; color: #cbd2e0;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.65; font-size: 1rem;
@@ -16,11 +16,17 @@
     h2 { color: #e2e7f2; font-size: 1.15rem; margin-top: 2rem; }
     a { color: #a5b4fc; }
     .meta { color: #7c869c; font-size: 0.85rem; }
-    table { border-collapse: collapse; width: 100%; margin-top: 0.75rem; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #232839; vertical-align: top; }
+    table { border-collapse: collapse; width: 100%; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid #232839; vertical-align: top; }
     th { color: #8b95ab; font-weight: 600; }
     ul { padding-left: 1.25rem; }
     li { margin: 0.35rem 0; }
+    details {
+      margin-top: 0.85rem; padding: 0.75rem 0.9rem;
+      background: #101423; border: 1px solid #232839; border-radius: 8px;
+    }
+    summary { cursor: pointer; color: #e2e7f2; font-weight: 600; font-size: 0.94rem; }
+    .table-wrap { overflow-x: auto; margin-top: 0.5rem; }
     .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
     .site-nav {
       margin-top: 3rem; padding-top: 1.25rem;
@@ -34,15 +40,14 @@
   </style>
 </head>
 <body>
-  <a class="back" href="./index.html">← Back to coil</a>
+  <a class="back" href="./index.html">&larr; Back to Coil Reader</a>
   <h1>Open-Source Licenses &amp; Attributions</h1>
-  <p class="meta">coil — kinetic speed reader &amp; living audiobook sanctuary · Updated December 5, 2026</p>
+  <p class="meta">Coil Reader (coil) &middot; Infinite Epiphany Inc., New York, NY &middot; Updated December 25, 2026</p>
 
-  <p>coil is built with open-source software, open-weight neural speech models, and
-  public-domain art and literature. We're grateful to the authors, researchers, and
-  communities below.</p>
+  <p>Coil Reader is built with open-source software, open-weight neural speech models, and public-domain art and literature. We are grateful to the authors, researchers, and communities below.</p>
 
-  <h2>Software libraries</h2>
+  <h2>Software libraries &amp; platform SDKs</h2>
+  <div class="table-wrap">
   <table>
     <tr><th>Project</th><th>Author / Owner</th><th>License</th></tr>
     <tr><td><a href="https://react.dev">React &amp; React DOM</a></td><td>Meta Platforms, Inc.</td><td>MIT</td></tr>
@@ -54,92 +59,107 @@
     <tr><td><a href="https://onnxruntime.ai">ONNX Runtime</a> (<code>onnxruntime-android</code> &amp; <code>onnxruntime-web</code>)</td><td>Microsoft Corporation</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/huggingface/transformers.js">@huggingface/transformers</a></td><td>Hugging Face, Inc. &amp; Joshua Lochner</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/hexgrad/misaki">Misaki</a> (English G2P rules &amp; lexicon, incl. <a href="http://www.speech.cs.cmu.edu/cgi-bin/cmudict">CMU Pronouncing Dictionary</a>)</td><td>hexgrad / Carnegie Mellon University</td><td>Apache-2.0 / BSD-2-Clause</td></tr>
-    <tr><td><a href="https://github.com/thisandagain/sentiment">sentiment</a> (incl. the AFINN-165 word list by Finn Årup Nielsen)</td><td>Andrew Sliwinski et&nbsp;al.</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/thisandagain/sentiment">sentiment</a> (incl. the AFINN-165 word list by Finn &Aring;rup Nielsen)</td><td>Andrew Sliwinski et&nbsp;al.</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/j3k0/cordova-plugin-purchase">cordova-plugin-purchase</a> &amp; Google Play Billing</td><td>Jean-Christophe Hoelt (Fovea) / Google LLC</td><td>MIT / Apache-2.0</td></tr>
     <tr><td><a href="https://vite-pwa-org.netlify.app">vite-plugin-pwa</a> &amp; <a href="https://developer.chrome.com/docs/workbox">Workbox</a></td><td>Anthony Fu / Google LLC</td><td>MIT</td></tr>
     <tr><td><a href="https://developer.android.com/jetpack/androidx">AndroidX</a> (<code>appcompat</code>, <code>coordinatorlayout</code>, <code>core-splashscreen</code>)</td><td>The Android Open Source Project</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://developers.google.com/ml-kit/language/translation">Google ML Kit Translate</a> (<code>com.google.mlkit:translate</code>)</td><td>Google LLC</td><td>Google APIs / ML Kit Terms of Service</td></tr>
+    <tr><td><a href="https://developer.android.com/guide/playcore/in-app-review">Google Play In-App Review</a> (<code>com.google.android.play:review</code>)</td><td>Google LLC</td><td>Play Core SDK Terms of Service</td></tr>
+    <tr><td><a href="https://developer.apple.com/documentation/">Apple System Frameworks</a> (<code>StoreKit 2</code>, <code>AVSpeechSynthesizer</code>, iOS&nbsp;18+ <code>Translation</code>)</td><td>Apple Inc.</td><td>Apple Xcode &amp; SDK Agreement</td></tr>
   </table>
+  </div>
 
   <h2>On-device neural voice models</h2>
   <ul>
-    <li><strong><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></strong>
-      (quantized ONNX conversion via
-      <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">onnx-community/Kokoro-82M-v1.0-ONNX</a>)
-      by hexgrad — licensed under the
-      <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
-      Powers the optional on-device <em>Studio AI</em> audiobook narrator.</li>
-    <li><strong><a href="https://huggingface.co/canopylabs/orpheus-3b-0.1-ft">Orpheus-3B</a></strong>
-      by Canopy Labs (model layer licensed under the
-      <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>),
-      built on <strong>Meta Llama 3.2</strong> (<code>Llama-3.2-3B-Instruct</code>).
-      Used offline at build time to render the bundled word and phonics pronunciation
-      sprites.<br>
-      <strong>Built with Llama.</strong> Llama 3.2 is licensed under the
-      <a href="https://www.llama.com/llama3_2/license/">Llama 3.2 Community License</a>,
-      Copyright &copy; Meta Platforms, Inc. All Rights Reserved.</li>
+    <li><strong><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></strong> (quantized ONNX conversion via <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">onnx-community/Kokoro-82M-v1.0-ONNX</a>) by hexgrad &mdash; licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Powers the optional on-device <em>Studio AI</em> audiobook narrator.</li>
+    <li><strong><a href="https://huggingface.co/canopylabs/orpheus-3b-0.1-ft">Orpheus-3B</a></strong> by Canopy Labs (model layer licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>), built on <strong>Meta Llama 3.2</strong> (<code>Llama-3.2-3B-Instruct</code>). Used offline at build time to render the bundled word and phonics pronunciation sprites.<br>
+      <strong>Built with Llama.</strong> Llama 3.2 is licensed under the <a href="https://www.llama.com/llama3_2/license/">Llama 3.2 Community License</a>, Copyright &copy; Meta Platforms, Inc. All Rights Reserved.</li>
   </ul>
 
+  <h2>Build-time visual asset tools</h2>
+  <p>Procedural specimen textures (<em>Under the Lens</em>) and night-sky band textures were generated offline at build time using <strong><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL</a></strong> (Stability AI, <a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md">CreativeML OpenRAIL++-M</a>) and upscaled with <strong><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></strong> (Xintao Wang et&nbsp;al., BSD-3-Clause). No generative image model runs on user devices.</p>
+
   <h2>Typefaces</h2>
-  <p>Merriweather, EB Garamond, Playfair Display, Inter, Outfit, Fredoka, Heebo, and
-  Vazirmatn are bundled with the app under the
-  <a href="https://openfontlicense.org">SIL Open Font License 1.1</a> (packaged via
-  the <a href="https://fontsource.org">Fontsource</a> project, MIT). Heebo and
-  Vazirmatn are used for Hebrew and Farsi/Arabic text.</p>
+  <p>Merriweather, EB Garamond, Playfair Display, Inter, Outfit, Fredoka, Heebo, and Vazirmatn are bundled with the app under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a> (packaged via the <a href="https://fontsource.org">Fontsource</a> project, MIT). Heebo and Vazirmatn are used for Hebrew and Farsi/Arabic text.</p>
 
   <h2>Dictionary data</h2>
   <ul>
-    <li>Online definitions are provided by the
-      <a href="https://dictionaryapi.dev">Free Dictionary API</a>, whose data is
-      sourced from Wiktionary
-      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>).</li>
-    <li>The bundled offline dictionary is derived from <em>Webster's Unabridged
-      Dictionary</em> (1913 edition), which is in the public domain.</li>
+    <li>Online definitions are provided by the <a href="https://dictionaryapi.dev">Free Dictionary API</a>, whose data is sourced from Wiktionary (<a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>).</li>
+    <li>The bundled offline dictionary is derived from <em>Webster&rsquo;s Unabridged Dictionary</em> (1913 edition), which is in the public domain.</li>
   </ul>
 
   <h2>Book texts</h2>
-  <p>The classic literature available in coil consists of works in the public
-  domain in the United States, sourced from
-  <a href="https://www.gutenberg.org">Project Gutenberg</a>. "Project Gutenberg"
-  is a registered trademark of the Project Gutenberg Literary Archive Foundation.
-  coil is not affiliated with, sponsored by, or endorsed by the Foundation.
-  Public-domain texts are distributed here without Project Gutenberg's license
-  header, as permitted when the trademark is not used to sell the texts.</p>
+  <p>The classic literature available in Coil Reader consists of works in the public domain in the United States, sourced from <a href="https://www.gutenberg.org">Project Gutenberg</a>. &ldquo;Project Gutenberg&rdquo; is a registered trademark of the Project Gutenberg Literary Archive Foundation. Infinite Epiphany Inc. and Coil Reader are not affiliated with, sponsored by, or endorsed by the Foundation. Public-domain texts are distributed here without Project Gutenberg&rsquo;s license header, as permitted when the trademark is not used to sell the texts.</p>
 
   <h2>Fine art &amp; traditional symbology</h2>
   <ul>
-    <li><strong>The Gallery</strong> — paintings displayed in The Gallery room
-      (works by Caspar David Friedrich, Katsushika Hokusai, Vincent van Gogh,
-      Vilhelm Hammershøi, James McNeill Whistler, Francisco Goya, Henry Fuseli,
-      Arnold Böcklin, Gustav Klimt, Théodore Géricault, J.M.W. Turner, and Claude
-      Monet) are public-domain reproductions sourced from museum open-access
-      collections and <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</li>
-    <li><strong>Woven room symbology</strong> — the Adinkra and global traditional
-      symbol glyphs woven in the Woven room (see
-      <a href="./adinkra/catalog.json">adinkra/catalog.json</a> for per-symbol
-      sources, authors, and licences) are derived from vector illustrations on
-      <a href="https://commons.wikimedia.org">Wikimedia Commons</a> under Public
-      Domain, CC0, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>,
-      and <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 2.5–4.0</a>.</li>
+    <li><strong>The Gallery (14 public-domain paintings)</strong> &mdash; works by Caspar David Friedrich, Katsushika Hokusai, Vincent van Gogh, Vilhelm Hammersh&oslash;i, James McNeill Whistler, Francisco Goya, Henry Fuseli, Arnold B&ouml;cklin, Gustav Klimt, Th&eacute;odore G&eacute;ricault, J.M.W. Turner, and Claude Monet are public-domain or CC0 reproductions sourced from museum open-access collections (incl. The Met) and <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</li>
+    <li><strong>Woven room symbology (122 symbols)</strong> &mdash; 79 glyphs are Public Domain / CC0 (plus 1 WTFPL) and 42 glyphs carry attribution licenses (CC BY, CC BY-SA, MIT, or SIL OFL). Full machine-readable metadata is published at <a href="./adinkra/catalog.json">adinkra/catalog.json</a>. <em>Modification notice:</em> source vector illustrations were rasterized into monochrome woven-thread glyphs for the Woven loom texture atlas; adaptations of CC BY-SA glyphs remain available under their respective CC BY-SA licenses.</li>
   </ul>
+
+  <details>
+    <summary>Per-symbol attributions for all 42 attribution-licensed Woven glyphs (CC BY, CC BY-SA, MIT, SIL OFL)</summary>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Symbol</th><th>Tradition</th><th>Author / Creator</th><th>Source</th><th>License</th></tr>
+      <tr><td>Akoma Ntoso</td><td>Akan Adinkra · Ghana</td><td>Pablo Busatto</td><td><a href="https://commons.wikimedia.org/wiki/File%3AAkoma_ntoso.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Nkyinkyim</td><td>Akan Adinkra · Ghana</td><td>Pablo Busatto</td><td><a href="https://commons.wikimedia.org/wiki/File%3ANkyinkyim.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Mmere Dane</td><td>Akan Adinkra · Ghana</td><td>Pablo Busatto</td><td><a href="https://commons.wikimedia.org/wiki/File%3AMmere_dane.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Nea Onnim No Sua A, Ohu</td><td>Akan Adinkra · Ghana</td><td>Pablo Busatto</td><td><a href="https://commons.wikimedia.org/wiki/File%3ANea_onnim_no_sua_a_ohu.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Indalo Cave Figure</td><td>Neolithic Cave Art · Spain</td><td>Icono-indalo-01.png : Original uploader was Haylli at es.wikipedia / derivative work: Bea '</td><td><a href="https://commons.wikimedia.org/wiki/File%3AIndalo_symbol.svg">Wikimedia File</a></td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Fremont Guardian Petroglyph</td><td>Prehistoric Rock Art · Utah</td><td>Luukas</td><td><a href="https://commons.wikimedia.org/wiki/File%3AFremont_rock_art.svg">Wikimedia File</a></td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Paleolithic Earth Mother</td><td>Upper Paleolithic · Central Europe</td><td>User:Outstandy , derivative work by User:Di (they-them)</td><td><a href="https://commons.wikimedia.org/wiki/File%3AVenus_of_WIllendorf_icon_filled.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Kokopelli Petroglyph</td><td>Ancestral Puebloan · Southwest</td><td>Alexander Lange</td><td><a href="https://commons.wikimedia.org/wiki/File%3AKokopelli_Catrinity.svg">Wikimedia File</a></td><td><a href="https://openfontlicense.org/open-font-license-official-text/">OFL</a></td></tr>
+      <tr><td>Owl of Athena (Glaux)</td><td>Classical Greece · Athens</td><td>original png by &quot;-- SGOvD webmaster ( talk ) 19:11, 24 July 2006 (UTC)&quot; (user later changed name to &quot;Libera…</td><td><a href="https://commons.wikimedia.org/wiki/File%3AOwl_of_Minerva.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Vergina Sun (Argead Star)</td><td>Ancient Macedon · Greece</td><td>MacedonianBoy</td><td><a href="https://commons.wikimedia.org/wiki/File%3ASun_of_Vergina_black.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Meander (Greek Key)</td><td>Classical Greece · Aegean</td><td>Zach Bogart</td><td><a href="https://commons.wikimedia.org/wiki/File%3AMeander_Spiral.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Wedjat (Eye of Horus)</td><td>Ancient Egypt · Nile Valley</td><td>Jeff Dahl</td><td><a href="https://commons.wikimedia.org/wiki/File%3AEye_of_Horus_bw.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Yaz (Aza)</td><td>Amazigh / Berber · North Africa</td><td>Alex Great</td><td><a href="https://commons.wikimedia.org/wiki/File%3ATifinagh_Letter_Yaz.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Padma (Sacred Lotus)</td><td>Vedic, Buddhist &amp; Jain · India</td><td>Ministry of Education</td><td><a href="https://commons.wikimedia.org/wiki/File%3ALotus_flower_symbol.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Mitsudomoe</td><td>Shinto &amp; Classical · Japan</td><td>User:Shogyoku</td><td><a href="https://commons.wikimedia.org/wiki/File%3AHidari_gomon.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Torii</td><td>Shinto · Japan</td><td>MesserWoland Recoloured by Lokal_Profil</td><td><a href="https://commons.wikimedia.org/wiki/File%3AShinto_torii_vermillion.svg">Wikimedia File</a></td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Hamsa (Khamsa)</td><td>Middle East &amp; North Africa</td><td>first version Fluff This W3C-unspecified vector image was created with Adobe Illustrator . new version from…</td><td><a href="https://commons.wikimedia.org/wiki/File%3AWPVA-khamsa.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Quetzalcoatl (Plumed Serpent)</td><td>Mesoamerica · Toltec, Aztec &amp; Maya</td><td>File:Quetzalcoatl isolated.png : Cangadoba derivative work: Jerimee</td><td><a href="https://commons.wikimedia.org/wiki/File%3AQuetzalcoatl_isolated_bw.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Chakana (Andean Cross)</td><td>Quechua &amp; Aymara · Andes</td><td>Huhsunqu</td><td><a href="https://commons.wikimedia.org/wiki/File%3ATawa_chakana.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a></td></tr>
+      <tr><td>Taíno Solar Petroglyph</td><td>Taíno · Caribbean &amp; Antilles</td><td>Mistman123</td><td><a href="https://commons.wikimedia.org/wiki/File%3ATainosun1.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Sacred Rosette</td><td>Ancient Comparative Geometry</td><td>Karl432</td><td><a href="https://commons.wikimedia.org/wiki/File%3AFlower_of_Life_rosette_%28petals_filled%29.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Caduceus of Mercurius</td><td>Jungian Psychopomp Archetype</td><td>sdfkjlksdfj</td><td><a href="https://commons.wikimedia.org/wiki/File%3ACaduceus_-_black.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Alchemical Sulfur (Calcinatio)</td><td>Jungian Alchemical Archetype</td><td>Kwamikagami</td><td><a href="https://commons.wikimedia.org/wiki/File%3ASulphur_symbol_%28fixed_width%29.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Spirit Mercurius</td><td>Jungian Alchemical Archetype</td><td>Kwamikagami</td><td><a href="https://commons.wikimedia.org/wiki/File%3AMercury_symbol_%28bold%29.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Arbor Philosophica (World Tree)</td><td>Jungian Individuation Archetype</td><td>Edanaz Tınmazlar</td><td><a href="https://commons.wikimedia.org/wiki/File%3AYggdrasil_motifi_-_Bitki_Tabani_cizimi.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Inuksuk</td><td>Inuit · Arctic North America</td><td>Judicieux</td><td><a href="https://commons.wikimedia.org/wiki/File%3AInukshuk_Icon.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Four Winds Sun Cross</td><td>Mississippian &amp; Southeastern Nations</td><td>PapaRappa97</td><td><a href="https://commons.wikimedia.org/wiki/File%3ASun_Cross.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Asibikaashi (Spider Web)</td><td>Ojibwe (Anishinaabe) · Great Lakes</td><td>Delapouite</td><td><a href="https://commons.wikimedia.org/wiki/File%3ADream-catcher_-_Delapouite_-_game-icons.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Sacred Eagle Feather (Migizi)</td><td>Plains &amp; Woodland Nations</td><td>Wikimedia Commons contributor (see source page)</td><td><a href="https://commons.wikimedia.org/wiki/File%3AMeuble_h%C3%A9raldique_Plume_d%27aigle.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td></tr>
+      <tr><td>Tipi Sanctuary</td><td>Great Plains Nations</td><td>Delapouite</td><td><a href="https://commons.wikimedia.org/wiki/File%3ATipi_-_Delapouite_-_game-icons.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Knapped Flint Arrowhead</td><td>Indigenous North America</td><td>Lorc</td><td><a href="https://commons.wikimedia.org/wiki/File%3AArrowhead_-_Lorc_-_game-icons.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Wolf Spirit (Ma'iingan)</td><td>Anishinaabe &amp; Northern Nations</td><td>Lorc</td><td><a href="https://commons.wikimedia.org/wiki/File%3AWolf_howl_icon.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Trishula (Trident)</td><td>Shaiva &amp; Vedic · India</td><td>Frater5</td><td><a href="https://commons.wikimedia.org/wiki/File%3ATrishula.svg">Wikimedia File</a></td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Shankha (Sacred Conch)</td><td>Vedic, Hindu &amp; Buddhist · India</td><td>Christopher J. Fynn</td><td><a href="https://commons.wikimedia.org/wiki/File%3AAshtamangala_right_whorl_conch.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Deepa (Diya Clay Lamp)</td><td>Pan-Indian Tradition</td><td>Microsoft Corporation</td><td><a href="https://commons.wikimedia.org/wiki/File%3AFluent_Emoji_high_contrast_1fa94.svg">Wikimedia File</a></td><td><a href="http://opensource.org/licenses/mit-license.php">MIT</a></td></tr>
+      <tr><td>Ahimsa Hand (Abhaya)</td><td>Jain &amp; Sramana · India</td><td>Chainwit.</td><td><a href="https://commons.wikimedia.org/wiki/File%3AAhimsa_Jainism.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Vajra (Thunderbolt)</td><td>Vedic &amp; Vajrayana · India</td><td>Christopher J. Fynn</td><td><a href="https://commons.wikimedia.org/wiki/File%3AVajra_symbol.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Ganesha (Vighnaharta)</td><td>Hindu · India</td><td>Ameya Narvankar</td><td><a href="https://commons.wikimedia.org/wiki/File%3ANoun_Project_Ganesha_icon_744441_cc.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Gaja (Sacred Elephant)</td><td>Classical Indian Tradition</td><td>Six Plus by Libé</td><td><a href="https://commons.wikimedia.org/wiki/File%3AElephant_profil.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+      <tr><td>Naga (Sacred Cobra)</td><td>Vedic, Hindu &amp; Buddhist · India</td><td>Delapouite</td><td><a href="https://commons.wikimedia.org/wiki/File%3ACobra_-_Delapouite_-_game-icons.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td></tr>
+      <tr><td>Lokakasha (Cosmic Silhouette)</td><td>Jain · India</td><td>Original: Mpanchratan Vector: Chainwit.</td><td><a href="https://commons.wikimedia.org/wiki/File%3AJain_Prateek_Chihna.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td></tr>
+      <tr><td>Ambi (Kashmiri Mango Shoot)</td><td>Indian Weaving &amp; Textile Tradition</td><td>Edanaz Tınmazlar</td><td><a href="https://commons.wikimedia.org/wiki/File%3ABoteh_%28%C5%9Fal_deseni%29_motifi_-_Bitki_Tabani_cizimi.svg">Wikimedia File</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td></tr>
+    </table>
+    </div>
+  </details>
 
   <h2>External services</h2>
   <ul>
-    <li><a href="https://dictionaryapi.dev">Free Dictionary API</a> — online word definitions.</li>
-    <li><a href="https://huggingface.co">Hugging Face Hub</a> — one-time download host
-      for the open-weight Kokoro-82M ONNX voice model.</li>
-    <li><a href="https://gutendex.com">gutendex.com</a> — the catalogue index behind
-      Project Gutenberg book search and browsing.</li>
-    <li><a href="https://corsproxy.io">corsproxy.io</a>,
-      <a href="https://codetabs.com">api.codetabs.com</a>, and
-      <a href="https://allorigins.win">api.allorigins.win</a> — cross-origin relays
-      used by the browser version only.</li>
-    <li><a href="https://mymemory.translated.net">MyMemory Translation API</a>
-      (Translated S.r.l.) — fallback sentence translation on platforms without
-      Chrome's on-device Translator API.</li>
+    <li><a href="https://dictionaryapi.dev">Free Dictionary API</a> &mdash; online word definitions.</li>
+    <li><a href="https://huggingface.co">Hugging Face Hub</a> &mdash; one-time download host for the open-weight Kokoro-82M ONNX voice model.</li>
+    <li><a href="https://gutendex.com">gutendex.com</a> &mdash; the catalogue index behind Project Gutenberg book search and browsing.</li>
+    <li><a href="https://developers.google.com/ml-kit/language/translation">Google ML Kit model servers</a> &amp; Google Translate endpoint (<code>translate.googleapis.com</code>) &mdash; on-device Android translation model downloads and online neural translation fallback.</li>
+    <li><a href="https://mymemory.translated.net">MyMemory Translation API</a> (Translated S.r.l.) &mdash; secondary online translation fallback when primary backends are unavailable.</li>
+    <li><a href="https://corsproxy.io">corsproxy.io</a>, <a href="https://codetabs.com">api.codetabs.com</a>, and <a href="https://allorigins.win">api.allorigins.win</a> &mdash; cross-origin relays used by the browser version only.</li>
   </ul>
 
   <nav class="site-nav">
-    <a href="./index.html">coil</a><span class="sep">·</span><a href="./privacy.html">Privacy</a><span class="sep">·</span><span aria-current="page">Licences &amp; attributions</span>
+    <a href="./index.html">coil</a><span class="sep">&middot;</span><a href="./privacy.html">Privacy</a><span class="sep">&middot;</span><a href="./terms.html">Terms of Use</a><span class="sep">&middot;</span><span aria-current="page">Licenses &amp; attributions</span>
   </nav>
 </body>
 </html>

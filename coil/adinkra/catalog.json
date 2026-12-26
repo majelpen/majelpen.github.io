@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "gye_nyame",
+    "name": "Gye Nyame",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Except for God",
+    "meaning": "Supremacy of the divine, endurance, spiritual awe",
+    "registers": [
+      "awe",
+      "mystery"
+    ],
+    "atlasSlot": 0,
+    "png": "/adinkra/gye_nyame.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AGye_Nyame_%28Adinkra_Symbol%29.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "sankofa",
+    "name": "Sankofa",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Go back and fetch it",
+    "meaning": "Wisdom of retrieving the past to carry forward",
+    "registers": [
+      "sorrow",
+      "calm",
+      "warm"
+    ],
+    "atlasSlot": 1,
+    "png": "/adinkra/sankofa.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASankofa_bird_symbol.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "dwennimmen",
+    "name": "Dwennimmen",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Ram's horns",
+    "meaning": "Humility paired with strength and inner fortitude",
+    "registers": [
+      "anger",
+      "tense"
+    ],
+    "atlasSlot": 2,
+    "png": "/adinkra/dwennimmen.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADwennimmen.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "abe_dua",
+    "name": "Abe Dua",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Palm tree",
+    "meaning": "Self-sufficiency, resilience, enduring vitality",
+    "registers": [
+      "tense",
+      "dread",
+      "warm"
+    ],
+    "atlasSlot": 3,
+    "png": "/adinkra/abe_dua.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAbe_dua.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "adinkrahene",
+    "name": "Adinkrahene",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Chief of Adinkra symbols",
+    "meaning": "Greatness, charisma, sovereign presence",
+    "registers": [
+      "awe",
+      "warm"
+    ],
+    "atlasSlot": 4,
+    "png": "/adinkra/adinkrahene.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAdinkrahene.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "akoma_ntoso",
+    "name": "Akoma Ntoso",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Linked hearts",
+    "meaning": "Understanding, agreement, enduring bond",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 5,
+    "png": "/adinkra/akoma_ntoso.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAkoma_ntoso.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Pablo Busatto",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "nkyinkyim",
+    "name": "Nkyinkyim",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Twisting",
+    "meaning": "Initiative, dynamism, navigating life's turns",
+    "registers": [
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 6,
+    "png": "/adinkra/nkyinkyim.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANkyinkyim.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Pablo Busatto",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "funtunfunefu",
+    "name": "Funtunfunefu",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Conjoined crocodiles",
+    "meaning": "Unity in diversity, shared destiny, reconciliation",
+    "registers": [
+      "calm",
+      "warm"
+    ],
+    "atlasSlot": 7,
+    "png": "/adinkra/funtunfunefu.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFuntunfunefu_Denkyemfunefu.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "nyansapo",
+    "name": "Nyansapo",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Wisdom knot",
+    "meaning": "Wisdom, ingenuity, intelligence, patience",
+    "registers": [
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 8,
+    "png": "/adinkra/nyansapo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANyansapo.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "owo_foro_adobe",
+    "name": "Owo Foro Adobe",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Snake climbing the raffia palm",
+    "meaning": "Steadfastness, prudence, persistent diligence",
+    "registers": [
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 9,
+    "png": "/adinkra/owo_foro_adobe.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AOwo_Foro_Adobe.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "mmere_dane",
+    "name": "Mmere Dane",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Time changes",
+    "meaning": "Impermanence, transformation, turning seasons",
+    "registers": [
+      "sorrow",
+      "mystery"
+    ],
+    "atlasSlot": 10,
+    "png": "/adinkra/mmere_dane.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMmere_dane.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Pablo Busatto",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "nea_onnim",
+    "name": "Nea Onnim No Sua A, Ohu",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "One who does not know can learn",
+    "meaning": "Lifelong knowledge, curiosity, open inquiry",
+    "registers": [
+      "calm",
+      "awe"
+    ],
+    "atlasSlot": 11,
+    "png": "/adinkra/nea_onnim.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANea_onnim_no_sua_a_ohu.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Pablo Busatto",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "boa_me",
+    "name": "Boa Me Na Me Mmoa Wo",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Help me and let me help you",
+    "meaning": "Cooperation, interdependence, mutual care",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 12,
+    "png": "/adinkra/boa_me.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABoa_me_na_me_boa_wo_-_Adinkra.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "denkyem",
+    "name": "Denkyem",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Crocodile",
+    "meaning": "Adaptability, resilience across elements",
+    "registers": [
+      "tense",
+      "anger"
+    ],
+    "atlasSlot": 13,
+    "png": "/adinkra/denkyem.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADenkyem.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "aban",
+    "name": "Aban",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "Fortress / Two-story house",
+    "meaning": "Strength, sanctuary, protection, seat of power",
+    "registers": [
+      "anger",
+      "dread"
+    ],
+    "atlasSlot": 14,
+    "png": "/adinkra/aban.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAban_-_Adinkra_symbol.svg",
+    "license": "WTFPL"
+  },
+  {
+    "id": "ohene_aniwa",
+    "name": "Ohene Aniwa",
+    "tradition": "Akan Adinkra · Ghana",
+    "category": "adinkra",
+    "literal": "King's eyes",
+    "meaning": "Vigilance, watchful protection, excellence",
+    "registers": [
+      "dread",
+      "sorrow",
+      "awe"
+    ],
+    "atlasSlot": 15,
+    "png": "/adinkra/ohene_aniwa.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AOhene_aniwa.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "lascaux_bull",
+    "name": "Lascaux Cave Bull",
+    "tradition": "Paleolithic Cave Art · France",
+    "category": "ancient",
+    "literal": "Great Aurochs of Lascaux (c. 17,000 BCE)",
+    "meaning": "Primal life-force, untamed courage, reverent awe",
+    "registers": [
+      "anger",
+      "tense",
+      "awe"
+    ],
+    "atlasSlot": 16,
+    "png": "/adinkra/lascaux_bull.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "indalo",
+    "name": "Indalo Cave Figure",
+    "tradition": "Neolithic Cave Art · Spain",
+    "category": "ancient",
+    "literal": "Bearer of the rainbow arch (c. 2500 BCE)",
+    "meaning": "Shelter from storm, covenant with sky, good fortune",
+    "registers": [
+      "warm",
+      "awe",
+      "calm"
+    ],
+    "atlasSlot": 17,
+    "png": "/adinkra/indalo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AIndalo_symbol.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Icono-indalo-01.png : Original uploader was Haylli at es.wikipedia / derivative work: Bea '",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "fremont_petroglyph",
+    "name": "Fremont Guardian Petroglyph",
+    "tradition": "Prehistoric Rock Art · Utah",
+    "category": "ancient",
+    "literal": "Canyon ancestor figure",
+    "meaning": "Ancestral memory, threshold between worlds, solemn watch",
+    "registers": [
+      "dread",
+      "mystery",
+      "sorrow"
+    ],
+    "atlasSlot": 18,
+    "png": "/adinkra/fremont_petroglyph.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFremont_rock_art.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Luukas",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "venus_willendorf",
+    "name": "Paleolithic Earth Mother",
+    "tradition": "Upper Paleolithic · Central Europe",
+    "category": "ancient",
+    "literal": "Venus of Willendorf (c. 28,000 BCE)",
+    "meaning": "Primordial fertility, abundance, embodied survival",
+    "registers": [
+      "warm",
+      "romance"
+    ],
+    "atlasSlot": 19,
+    "png": "/adinkra/venus_willendorf.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AVenus_of_WIllendorf_icon_filled.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "User:Outstandy , derivative work by User:Di (they-them)",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "kokopelli",
+    "name": "Kokopelli Petroglyph",
+    "tradition": "Ancestral Puebloan · Southwest",
+    "category": "native_american",
+    "literal": "Humpbacked flute player",
+    "meaning": "Storytelling, music, seasonal renewal, wandering joy",
+    "registers": [
+      "warm",
+      "romance",
+      "calm"
+    ],
+    "atlasSlot": 20,
+    "png": "/adinkra/kokopelli.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AKokopelli_Catrinity.svg",
+    "license": "OFL",
+    "author": "Alexander Lange",
+    "licenseUrl": "https://openfontlicense.org/open-font-license-official-text/",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "owl_of_athena",
+    "name": "Owl of Athena (Glaux)",
+    "tradition": "Classical Greece · Athens",
+    "category": "ancient",
+    "literal": "Owl of Minerva",
+    "meaning": "Wisdom, clear sight in darkness, philosophical inquiry",
+    "registers": [
+      "mystery",
+      "calm"
+    ],
+    "atlasSlot": 21,
+    "png": "/adinkra/owl_of_athena.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AOwl_of_Minerva.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "original png by \"-- SGOvD webmaster ( talk ) 19:11, 24 July 2006 (UTC)\" (user later changed name to \"Libera…",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "rod_of_asclepius",
+    "name": "Rod of Asclepius",
+    "tradition": "Classical Greece · Epidaurus",
+    "category": "ancient",
+    "literal": "Serpent-entwined healing staff",
+    "meaning": "Healing, recovery from grief, renewal of life",
+    "registers": [
+      "sorrow",
+      "calm",
+      "warm"
+    ],
+    "atlasSlot": 22,
+    "png": "/adinkra/rod_of_asclepius.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARod_of_Asclepius_vector.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "vergina_sun",
+    "name": "Vergina Sun (Argead Star)",
+    "tradition": "Ancient Macedon · Greece",
+    "category": "ancient",
+    "literal": "Sixteen-rayed royal star",
+    "meaning": "Solar radiance, cosmic order, heroic splendor",
+    "registers": [
+      "awe",
+      "warm"
+    ],
+    "atlasSlot": 23,
+    "png": "/adinkra/vergina_sun.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASun_of_Vergina_black.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "MacedonianBoy",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "greek_meander",
+    "name": "Meander (Greek Key)",
+    "tradition": "Classical Greece · Aegean",
+    "category": "ancient",
+    "literal": "Winding Maiandros river",
+    "meaning": "Infinity, eternal flow, unbroken bond through turns",
+    "registers": [
+      "calm",
+      "tense"
+    ],
+    "atlasSlot": 24,
+    "png": "/adinkra/greek_meander.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMeander_Spiral.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Zach Bogart",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "labyrinth",
+    "name": "Classical Labyrinth",
+    "tradition": "Minoan & Greek · Crete",
+    "category": "ancient",
+    "literal": "Seven-circuit inward path",
+    "meaning": "Contemplative pilgrimage through trial to the center",
+    "registers": [
+      "sorrow",
+      "dread",
+      "mystery"
+    ],
+    "atlasSlot": 25,
+    "png": "/adinkra/labyrinth.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACretan-labyrinth-round.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "roman_laurel",
+    "name": "Corona Civica (Laurel Wreath)",
+    "tradition": "Ancient Rome · Latium",
+    "category": "ancient",
+    "literal": "Triumphal bay laurel crown",
+    "meaning": "Victory through struggle, civic honor, enduring peace",
+    "registers": [
+      "anger",
+      "awe",
+      "warm"
+    ],
+    "atlasSlot": 26,
+    "png": "/adinkra/roman_laurel.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "solomons_knot",
+    "name": "Solomon's Knot",
+    "tradition": "Roman Mosaic · Mediterranean",
+    "category": "ancient",
+    "literal": "Interlaced quaternary links",
+    "meaning": "Eternity, indissoluble union, sacred crossroads",
+    "registers": [
+      "romance",
+      "calm"
+    ],
+    "atlasSlot": 27,
+    "png": "/adinkra/solomons_knot.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASolomons-knot-quadruple.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "chi_rho",
+    "name": "Chi-Rho (Labarum)",
+    "tradition": "Late Roman Antiquity",
+    "category": "ancient",
+    "literal": "Monogram of Χ and Ρ",
+    "meaning": "Hope in tribulation, solemn covenant, deliverance",
+    "registers": [
+      "sorrow",
+      "awe",
+      "dread"
+    ],
+    "atlasSlot": 28,
+    "png": "/adinkra/chi_rho.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASimple_Labarum2.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "sign_of_tanit",
+    "name": "Sign of Tanit",
+    "tradition": "Phoenician & Punic · Carthage",
+    "category": "ancient",
+    "literal": "Emblem of Tanit",
+    "meaning": "Mediator bridging mortal earth and celestial heavens",
+    "registers": [
+      "awe",
+      "mystery",
+      "sorrow"
+    ],
+    "atlasSlot": 29,
+    "png": "/adinkra/sign_of_tanit.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATanit-Symbol.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "ankh",
+    "name": "Ankh",
+    "tradition": "Ancient Egypt · Nile Valley",
+    "category": "ancient",
+    "literal": "Key of life",
+    "meaning": "Eternal life, breath of existence, vitality",
+    "registers": [
+      "awe",
+      "warm"
+    ],
+    "atlasSlot": 30,
+    "png": "/adinkra/ankh.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAnkh.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "eye_of_horus",
+    "name": "Wedjat (Eye of Horus)",
+    "tradition": "Ancient Egypt · Nile Valley",
+    "category": "ancient",
+    "literal": "The whole restored eye",
+    "meaning": "Watchful protection, healing, warding off dread",
+    "registers": [
+      "mystery",
+      "dread"
+    ],
+    "atlasSlot": 31,
+    "png": "/adinkra/eye_of_horus.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AEye_of_Horus_bw.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Jeff Dahl",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "yaz",
+    "name": "Yaz (Aza)",
+    "tradition": "Amazigh / Berber · North Africa",
+    "category": "ancient",
+    "literal": "Free person",
+    "meaning": "Freedom, human dignity, open defiance",
+    "registers": [
+      "anger",
+      "tense"
+    ],
+    "atlasSlot": 32,
+    "png": "/adinkra/yaz.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATifinagh_Letter_Yaz.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Alex Great",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "star_of_ishtar",
+    "name": "Star of Ishtar (Inanna)",
+    "tradition": "Mesopotamia · Sumer & Babylon",
+    "category": "ancient",
+    "literal": "Eight-pointed star of Venus",
+    "meaning": "Twin sovereignty of passionate love and fierce battle",
+    "registers": [
+      "romance",
+      "anger",
+      "awe"
+    ],
+    "atlasSlot": 33,
+    "png": "/adinkra/star_of_ishtar.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AIshtar-star-symbol.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "endless_knot",
+    "name": "Shrivatsa (Endless Knot)",
+    "tradition": "Indic, Jain & Tibetan · South Asia",
+    "category": "indian",
+    "literal": "Auspicious endless knot",
+    "meaning": "Interconnectedness, union of wisdom and compassion",
+    "registers": [
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 34,
+    "png": "/adinkra/endless_knot.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AEndlessknot.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "dharmachakra",
+    "name": "Dharmachakra",
+    "tradition": "Buddhist & Indic · India",
+    "category": "indian",
+    "literal": "Wheel of Dharma",
+    "meaning": "Cosmic law, truth, awakening, noble path",
+    "registers": [
+      "awe",
+      "calm"
+    ],
+    "atlasSlot": 35,
+    "png": "/adinkra/dharmachakra.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADharma_Wheel_%282%29.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "om",
+    "name": "Om (Aum)",
+    "tradition": "Vedic / Hindu · India",
+    "category": "indian",
+    "literal": "Sacred primordial sound",
+    "meaning": "Consciousness, cosmic resonance, inner stillness",
+    "registers": [
+      "awe",
+      "calm"
+    ],
+    "atlasSlot": 36,
+    "png": "/adinkra/om.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAum_Om_red.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "padma_lotus",
+    "name": "Padma (Sacred Lotus)",
+    "tradition": "Vedic, Buddhist & Jain · India",
+    "category": "indian",
+    "literal": "Lotus blossom",
+    "meaning": "Purity and grace blossoming unstained from mud",
+    "registers": [
+      "romance",
+      "warm",
+      "sorrow"
+    ],
+    "atlasSlot": 37,
+    "png": "/adinkra/padma_lotus.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ALotus_flower_symbol.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Ministry of Education",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "taijitu",
+    "name": "Taijitu (Yin-Yang)",
+    "tradition": "Daoist · China",
+    "category": "world",
+    "literal": "Supreme ultimate",
+    "meaning": "Complementary duality, dynamic balance in motion",
+    "registers": [
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 38,
+    "png": "/adinkra/taijitu.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AYin_and_Yang_symbol.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "bagua",
+    "name": "Bagua (Eight Trigrams)",
+    "tradition": "Daoist / I Ching · China",
+    "category": "world",
+    "literal": "Eight cosmic trigrams",
+    "meaning": "Ceaseless change across heaven, earth, thunder, water, fire",
+    "registers": [
+      "tense",
+      "mystery",
+      "awe"
+    ],
+    "atlasSlot": 39,
+    "png": "/adinkra/bagua.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "double_happiness",
+    "name": "Shuangxi (Double Happiness)",
+    "tradition": "Traditional · China",
+    "category": "world",
+    "literal": "Paired joy ligature (囍)",
+    "meaning": "Shared felicity, marriage, auspicious celebration",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 40,
+    "png": "/adinkra/double_happiness.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADouble_happiness.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "enso",
+    "name": "Enso (Zen Circle)",
+    "tradition": "Zen Buddhist · Japan",
+    "category": "world",
+    "literal": "Single-breath ink circle",
+    "meaning": "Emptiness, luminous presence, beauty of imperfection",
+    "registers": [
+      "calm",
+      "sorrow",
+      "awe"
+    ],
+    "atlasSlot": 41,
+    "png": "/adinkra/enso.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AEnso.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "mitsudomoe",
+    "name": "Mitsudomoe",
+    "tradition": "Shinto & Classical · Japan",
+    "category": "world",
+    "literal": "Threefold swirling commas",
+    "meaning": "Dynamic vortex of earth, heavens, and warrior spirit",
+    "registers": [
+      "tense",
+      "anger"
+    ],
+    "atlasSlot": 42,
+    "png": "/adinkra/mitsudomoe.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AHidari_gomon.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "User:Shogyoku",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "torii",
+    "name": "Torii",
+    "tradition": "Shinto · Japan",
+    "category": "world",
+    "literal": "Sacred threshold gate",
+    "meaning": "Passage from everyday turmoil into sacred stillness",
+    "registers": [
+      "awe",
+      "sorrow"
+    ],
+    "atlasSlot": 43,
+    "png": "/adinkra/torii.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AShinto_torii_vermillion.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "MesserWoland Recoloured by Lokal_Profil",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "hamsa",
+    "name": "Hamsa (Khamsa)",
+    "tradition": "Middle East & North Africa",
+    "category": "world",
+    "literal": "Open hand of five",
+    "meaning": "Protection from harm, blessing, open-handed grace",
+    "registers": [
+      "warm",
+      "calm",
+      "dread"
+    ],
+    "atlasSlot": 44,
+    "png": "/adinkra/hamsa.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AWPVA-khamsa.svg",
+    "license": "CC BY 3.0",
+    "author": "first version Fluff This W3C-unspecified vector image was created with Adobe Illustrator . new version from…",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "triskelion",
+    "name": "Triskelion",
+    "tradition": "Celtic · Western Europe",
+    "category": "world",
+    "literal": "Triple spiral",
+    "meaning": "Continuous motion, cycles of life, perseverance",
+    "registers": [
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 45,
+    "png": "/adinkra/triskelion.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATriskelion-spiral-threespoked-inspiral.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "celtic_knot",
+    "name": "Dara (Celtic Shield Knot)",
+    "tradition": "Celtic · Ireland & Britain",
+    "category": "world",
+    "literal": "Interlaced oak root knot",
+    "meaning": "Deep roots, inner resilience, unbroken fellowship",
+    "registers": [
+      "warm",
+      "romance",
+      "anger"
+    ],
+    "atlasSlot": 46,
+    "png": "/adinkra/celtic_knot.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACeltic-knot-insquare.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "hei_matau",
+    "name": "Hei Matau",
+    "tradition": "Māori · Aotearoa / Polynesia",
+    "category": "world",
+    "literal": "Carved bone fish-hook",
+    "meaning": "Safe passage over deep waters, abundance, determination",
+    "registers": [
+      "warm",
+      "calm",
+      "tense"
+    ],
+    "atlasSlot": 47,
+    "png": "/adinkra/hei_matau.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMaori_hei_matau.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "aztec_ollin",
+    "name": "Ollin (Fifth Sun Motion)",
+    "tradition": "Nahua / Aztec · Central Mexico",
+    "category": "americas",
+    "literal": "Movement & heart-pulse",
+    "meaning": "Transformative motion, earthquake energy, wholehearted action",
+    "registers": [
+      "tense",
+      "anger",
+      "awe"
+    ],
+    "atlasSlot": 48,
+    "png": "/adinkra/aztec_ollin.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "maya_hunab_ku",
+    "name": "Mayan Cosmic Center",
+    "tradition": "Maya Tradition · Mesoamerica",
+    "category": "americas",
+    "literal": "Whirling measure & dual loom",
+    "meaning": "Dynamic equilibrium of light and shadow across cosmic cycles",
+    "registers": [
+      "mystery",
+      "awe",
+      "calm"
+    ],
+    "atlasSlot": 49,
+    "png": "/adinkra/maya_hunab_ku.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMaya_calendar_%28Hunab-Ku%29.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "quetzalcoatl",
+    "name": "Quetzalcoatl (Plumed Serpent)",
+    "tradition": "Mesoamerica · Toltec, Aztec & Maya",
+    "category": "americas",
+    "literal": "Feathered serpent",
+    "meaning": "Union of terrestrial matter and celestial wind, knowledge, dawn",
+    "registers": [
+      "awe",
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 50,
+    "png": "/adinkra/quetzalcoatl.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQuetzalcoatl_isolated_bw.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "File:Quetzalcoatl isolated.png : Cangadoba derivative work: Jerimee",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "chakana",
+    "name": "Chakana (Andean Cross)",
+    "tradition": "Quechua & Aymara · Andes",
+    "category": "americas",
+    "literal": "Bridge to above",
+    "meaning": "Reciprocity across Ukhu Pacha, Kay Pacha, and Hanan Pacha",
+    "registers": [
+      "awe",
+      "sorrow",
+      "calm"
+    ],
+    "atlasSlot": 51,
+    "png": "/adinkra/chakana.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATawa_chakana.svg",
+    "license": "CC BY-SA 2.5",
+    "author": "Huhsunqu",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "taino_sun",
+    "name": "Taíno Solar Petroglyph",
+    "tradition": "Taíno · Caribbean & Antilles",
+    "category": "americas",
+    "literal": "Radiant island sun",
+    "meaning": "Life-giving warmth, ancestral kinship, cyclical rebirth",
+    "registers": [
+      "warm",
+      "awe"
+    ],
+    "atlasSlot": 52,
+    "png": "/adinkra/taino_sun.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATainosun1.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Mistman123",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "zia_sun",
+    "name": "Zia Sacred Sun",
+    "tradition": "Zia Pueblo · New Mexico",
+    "category": "native_american",
+    "literal": "Fourfold rays of harmony",
+    "meaning": "Sacred balance of seasons, directions, life stages, and spirit",
+    "registers": [
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 53,
+    "png": "/adinkra/zia_sun.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_New_Mexico.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "flower_of_life",
+    "name": "Sacred Rosette",
+    "tradition": "Ancient Comparative Geometry",
+    "category": "ancient",
+    "literal": "Six-petal compass rosette",
+    "meaning": "Harmonic proportion, order emerging from chaos",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 54,
+    "png": "/adinkra/flower_of_life.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFlower_of_Life_rosette_%28petals_filled%29.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Karl432",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "ouroboros",
+    "name": "Ouroboros",
+    "tradition": "Jungian & Alchemical Archetype",
+    "category": "jungian",
+    "literal": "Tail-devouring serpent",
+    "meaning": "Psychic wholeness, shadow integration, death and self-renewal",
+    "registers": [
+      "mystery",
+      "dread",
+      "awe"
+    ],
+    "atlasSlot": 55,
+    "png": "/adinkra/ouroboros.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AOuroboros.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "squared_circle",
+    "name": "Quadratura Circuli",
+    "tradition": "Jungian Alchemical Opus",
+    "category": "jungian",
+    "literal": "Squaring of the circle",
+    "meaning": "Philosopher's Stone: union of quaternity, spirit, matter, and Self",
+    "registers": [
+      "awe",
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 56,
+    "png": "/adinkra/squared_circle.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASquared_circle.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "circumpunct_self",
+    "name": "Circumpunct (The Self)",
+    "tradition": "Jungian Depth Psychology",
+    "category": "jungian",
+    "literal": "Centered solar monad (☉)",
+    "meaning": "Ego-Self axis: conscious center anchored within the total psyche",
+    "registers": [
+      "awe",
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 57,
+    "png": "/adinkra/circumpunct_self.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "mercurius_caduceus",
+    "name": "Caduceus of Mercurius",
+    "tradition": "Jungian Psychopomp Archetype",
+    "category": "jungian",
+    "literal": "Twin-serpent herald's wand",
+    "meaning": "Mediator between conscious and unconscious; healing polarity",
+    "registers": [
+      "tense",
+      "mystery",
+      "calm"
+    ],
+    "atlasSlot": 58,
+    "png": "/adinkra/mercurius_caduceus.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACaduceus_-_black.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "sdfkjlksdfj",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "alchemical_sulfur",
+    "name": "Alchemical Sulfur (Calcinatio)",
+    "tradition": "Jungian Alchemical Archetype",
+    "category": "jungian",
+    "literal": "Fire triangle over cross (🜍)",
+    "meaning": "Fiery passion, active will, purification through inner conflict",
+    "registers": [
+      "anger",
+      "tense",
+      "dread"
+    ],
+    "atlasSlot": 59,
+    "png": "/adinkra/alchemical_sulfur.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASulphur_symbol_%28fixed_width%29.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kwamikagami",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "alchemical_mercury",
+    "name": "Spirit Mercurius",
+    "tradition": "Jungian Alchemical Archetype",
+    "category": "jungian",
+    "literal": "Horned lunar-solar glyph (☿)",
+    "meaning": "Quicksilver liminality, fluid unconscious, paradoxical guide",
+    "registers": [
+      "mystery",
+      "sorrow"
+    ],
+    "atlasSlot": 60,
+    "png": "/adinkra/alchemical_mercury.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMercury_symbol_%28bold%29.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kwamikagami",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "vesica_coniunctio",
+    "name": "Vesica Piscis (Coniunctio)",
+    "tradition": "Jungian Syzygy · Anima & Animus",
+    "category": "jungian",
+    "literal": "Sacred intersection of two spheres",
+    "meaning": "Alchemical marriage of opposites; creative third born of tension",
+    "registers": [
+      "romance",
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 61,
+    "png": "/adinkra/vesica_coniunctio.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "arbor_mundi",
+    "name": "Arbor Philosophica (World Tree)",
+    "tradition": "Jungian Individuation Archetype",
+    "category": "jungian",
+    "literal": "Cosmic axis tree",
+    "meaning": "Individuation: deep roots in the shadow feeding conscious growth",
+    "registers": [
+      "warm",
+      "sorrow",
+      "awe"
+    ],
+    "atlasSlot": 62,
+    "png": "/adinkra/arbor_mundi.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AYggdrasil_motifi_-_Bitki_Tabani_cizimi.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Edanaz Tınmazlar",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "archetypal_triquetra",
+    "name": "Archetypal Triad (Triquetra)",
+    "tradition": "Jungian Dynamic Triad",
+    "category": "jungian",
+    "literal": "Threefold interlaced vesicae",
+    "meaning": "Dynamic transformation across maiden-mother-crone & time",
+    "registers": [
+      "sorrow",
+      "dread",
+      "romance"
+    ],
+    "atlasSlot": 63,
+    "png": "/adinkra/archetypal_triquetra.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATriquetra_Black.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "medicine_wheel",
+    "name": "Medicine Wheel (Sacred Hoop)",
+    "tradition": "Plains & Pan-Indigenous · North America",
+    "category": "native_american",
+    "literal": "Circle of the four directions",
+    "meaning": "Harmony of body, mind, emotion, and spirit across life's seasons",
+    "registers": [
+      "calm",
+      "warm",
+      "awe"
+    ],
+    "atlasSlot": 64,
+    "png": "/adinkra/medicine_wheel.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AUSVAMedicineWheel.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "thunderbird",
+    "name": "Thunderbird (Animikii)",
+    "tradition": "Anishinaabe, Lakota & Northwest Coast",
+    "category": "native_american",
+    "literal": "Sacred storm bird",
+    "meaning": "Fierce protection, thunderous power, cleansing renewal",
+    "registers": [
+      "anger",
+      "tense",
+      "awe"
+    ],
+    "atlasSlot": 65,
+    "png": "/adinkra/thunderbird.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "hiawatha_belt",
+    "name": "Hiawatha Belt",
+    "tradition": "Haudenosaunee (Iroquois Confederacy)",
+    "category": "native_american",
+    "literal": "Great Law of Peace wampum",
+    "meaning": "Five Nations united beneath the Great Tree of Peace",
+    "registers": [
+      "calm",
+      "warm",
+      "romance"
+    ],
+    "atlasSlot": 66,
+    "png": "/adinkra/hiawatha_belt.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "man_in_the_maze",
+    "name": "I'itoi (Man in the Maze)",
+    "tradition": "Tohono & Akimel O'odham · Sonoran Desert",
+    "category": "native_american",
+    "literal": "Elder Brother at the labyrinth threshold",
+    "meaning": "Winding choices and trials of life leading to peaceful balance",
+    "registers": [
+      "sorrow",
+      "mystery",
+      "dread"
+    ],
+    "atlasSlot": 67,
+    "png": "/adinkra/man_in_the_maze.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AO%27odham_unofficial_flag.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "morning_star",
+    "name": "Morning Star (Vóo'héhéve)",
+    "tradition": "Northern Cheyenne · Great Plains",
+    "category": "native_american",
+    "literal": "Diamond dawn star",
+    "meaning": "Hope after long night, ancestral remembrance, steadfast spirit",
+    "registers": [
+      "sorrow",
+      "awe",
+      "warm"
+    ],
+    "atlasSlot": 68,
+    "png": "/adinkra/morning_star.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Northern_Cheyenne.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "inuksuk",
+    "name": "Inuksuk",
+    "tradition": "Inuit · Arctic North America",
+    "category": "native_american",
+    "literal": "In the likeness of a human",
+    "meaning": "Wayfinding across vast tundra, safe guidance, human fellowship",
+    "registers": [
+      "calm",
+      "sorrow",
+      "dread"
+    ],
+    "atlasSlot": 69,
+    "png": "/adinkra/inuksuk.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AInukshuk_Icon.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Judicieux",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "tatanka_bison",
+    "name": "Tatanka (Sacred Buffalo)",
+    "tradition": "Lakota, Cheyenne & Blackfoot · Plains",
+    "category": "native_american",
+    "literal": "Great plains bison",
+    "meaning": "Selfless abundance, endurance through winter, deep gratitude",
+    "registers": [
+      "warm",
+      "anger",
+      "awe"
+    ],
+    "atlasSlot": 70,
+    "png": "/adinkra/tatanka_bison.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASilhouette_of_a_Bison.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "turtle_island",
+    "name": "Turtle Island (Mikinak)",
+    "tradition": "Anishinaabe, Lenape & Woodland Nations",
+    "category": "native_american",
+    "literal": "Earth-bearing turtle",
+    "meaning": "Creation, Mother Earth, steadfast patience, longevity",
+    "registers": [
+      "calm",
+      "warm"
+    ],
+    "atlasSlot": 71,
+    "png": "/adinkra/turtle_island.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "sun_cross",
+    "name": "Four Winds Sun Cross",
+    "tradition": "Mississippian & Southeastern Nations",
+    "category": "native_american",
+    "literal": "Sacred fire & cardinal cross",
+    "meaning": "Cosmic hearth balancing the four winds and earthly order",
+    "registers": [
+      "awe",
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 72,
+    "png": "/adinkra/sun_cross.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASun_Cross.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "PapaRappa97",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "dreamcatcher_web",
+    "name": "Asibikaashi (Spider Web)",
+    "tradition": "Ojibwe (Anishinaabe) · Great Lakes",
+    "category": "native_american",
+    "literal": "Protective woven hoop",
+    "meaning": "Warding away night dread while letting clear wisdom pass through",
+    "registers": [
+      "dread",
+      "mystery",
+      "calm"
+    ],
+    "atlasSlot": 73,
+    "png": "/adinkra/dreamcatcher_web.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADream-catcher_-_Delapouite_-_game-icons.svg",
+    "license": "CC BY 3.0",
+    "author": "Delapouite",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "eagle_feather",
+    "name": "Sacred Eagle Feather (Migizi)",
+    "tradition": "Plains & Woodland Nations",
+    "category": "native_american",
+    "literal": "Golden eagle plume",
+    "meaning": "Truth spoken from the heart, courage, prayer carried skyward",
+    "registers": [
+      "awe",
+      "sorrow",
+      "romance"
+    ],
+    "atlasSlot": 74,
+    "png": "/adinkra/eagle_feather.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMeuble_h%C3%A9raldique_Plume_d%27aigle.svg",
+    "license": "CC BY 4.0",
+    "author": "Wikimedia Commons contributor (see source page)",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "tipi_hearth",
+    "name": "Tipi Sanctuary",
+    "tradition": "Great Plains Nations",
+    "category": "native_american",
+    "literal": "Conical lodge & hearth",
+    "meaning": "Shelter, kinship, hospitality, warmth amidst open plains",
+    "registers": [
+      "warm",
+      "romance",
+      "calm"
+    ],
+    "atlasSlot": 75,
+    "png": "/adinkra/tipi_hearth.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATipi_-_Delapouite_-_game-icons.svg",
+    "license": "CC BY 3.0",
+    "author": "Delapouite",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "flint_arrowhead",
+    "name": "Knapped Flint Arrowhead",
+    "tradition": "Indigenous North America",
+    "category": "native_american",
+    "literal": "Chipped stone point",
+    "meaning": "Watchful alertness, swift direction, fearless resolve",
+    "registers": [
+      "tense",
+      "anger",
+      "dread"
+    ],
+    "atlasSlot": 76,
+    "png": "/adinkra/flint_arrowhead.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AArrowhead_-_Lorc_-_game-icons.svg",
+    "license": "CC BY 3.0",
+    "author": "Lorc",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "wolf_maingan",
+    "name": "Wolf Spirit (Ma'iingan)",
+    "tradition": "Anishinaabe & Northern Nations",
+    "category": "native_american",
+    "literal": "Howling pathfinder",
+    "meaning": "Fierce loyalty, kinship, walking alongside humanity through shadow",
+    "registers": [
+      "mystery",
+      "sorrow",
+      "romance"
+    ],
+    "atlasSlot": 77,
+    "png": "/adinkra/wolf_maingan.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AWolf_howl_icon.svg",
+    "license": "CC BY 3.0",
+    "author": "Lorc",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "three_sisters_maize",
+    "name": "Sacred Maize (Corn)",
+    "tradition": "Pueblo, Haudenosaunee & Woodland",
+    "category": "native_american",
+    "literal": "Giver of sustenance",
+    "meaning": "Reciprocity with the earth, harvest abundance, shared life",
+    "registers": [
+      "warm",
+      "calm",
+      "romance"
+    ],
+    "atlasSlot": 78,
+    "png": "/adinkra/three_sisters_maize.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACorn_%2880431%29_-_The_Noun_Project.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "northwest_totem",
+    "name": "Northwest Crest Pole",
+    "tradition": "Haida, Tlingit & Kwakwaka'wakw · Coast",
+    "category": "native_american",
+    "literal": "Carved cedar lineage crest",
+    "meaning": "Ancestral covenant, guardian spirits, living memory",
+    "registers": [
+      "awe",
+      "mystery",
+      "dread"
+    ],
+    "atlasSlot": 79,
+    "png": "/adinkra/northwest_totem.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "sri_yantra",
+    "name": "Sri Yantra",
+    "tradition": "Vedic & Tantric · India",
+    "category": "indian",
+    "literal": "Nine interlocking cosmic triangles",
+    "meaning": "Sacred geometry uniting Shiva and Shakti in cosmic harmony",
+    "registers": [
+      "awe",
+      "mystery",
+      "calm"
+    ],
+    "atlasSlot": 80,
+    "png": "/adinkra/sri_yantra.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "trishula",
+    "name": "Trishula (Trident)",
+    "tradition": "Shaiva & Vedic · India",
+    "category": "indian",
+    "literal": "Three-pronged sacred spear",
+    "meaning": "Transcendence of the three gunas, time, and inner delusion",
+    "registers": [
+      "anger",
+      "tense",
+      "awe"
+    ],
+    "atlasSlot": 81,
+    "png": "/adinkra/trishula.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATrishula.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Frater5",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "shankha_conch",
+    "name": "Shankha (Sacred Conch)",
+    "tradition": "Vedic, Hindu & Buddhist · India",
+    "category": "indian",
+    "literal": "Right-spiraling ocean shell",
+    "meaning": "Auspicious call of awakening, courage, and victory of truth",
+    "registers": [
+      "awe",
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 82,
+    "png": "/adinkra/shankha_conch.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAshtamangala_right_whorl_conch.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Christopher J. Fynn",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "purna_kalasha",
+    "name": "Purna-Kalasha",
+    "tradition": "Vedic, Hindu & Jain · India",
+    "category": "indian",
+    "literal": "Overflowing vessel of abundance",
+    "meaning": "Inexhaustible life-nectar, prosperity, sacred welcome",
+    "registers": [
+      "warm",
+      "romance",
+      "calm"
+    ],
+    "atlasSlot": 83,
+    "png": "/adinkra/purna_kalasha.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "deepa_diya",
+    "name": "Deepa (Diya Clay Lamp)",
+    "tradition": "Pan-Indian Tradition",
+    "category": "indian",
+    "literal": "Flame in earthen vessel",
+    "meaning": "Light dispelling darkness, remembrance, unwavering hope",
+    "registers": [
+      "warm",
+      "sorrow",
+      "awe"
+    ],
+    "atlasSlot": 84,
+    "png": "/adinkra/deepa_diya.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFluent_Emoji_high_contrast_1fa94.svg",
+    "license": "MIT",
+    "author": "Microsoft Corporation",
+    "licenseUrl": "http://opensource.org/licenses/mit-license.php",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "ahimsa_hand",
+    "name": "Ahimsa Hand (Abhaya)",
+    "tradition": "Jain & Sramana · India",
+    "category": "indian",
+    "literal": "Wheel of non-violence on open palm",
+    "meaning": "Fearlessness, compassion, reverence for all living beings",
+    "registers": [
+      "calm",
+      "warm",
+      "sorrow"
+    ],
+    "atlasSlot": 85,
+    "png": "/adinkra/ahimsa_hand.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAhimsa_Jainism.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Chainwit.",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "ashoka_chakra",
+    "name": "Ashoka Chakra",
+    "tradition": "Mauryan & Classical · India",
+    "category": "indian",
+    "literal": "Twenty-four-spoked wheel of law",
+    "meaning": "Righteousness in motion, justice, tireless civic virtue",
+    "registers": [
+      "awe",
+      "tense",
+      "calm"
+    ],
+    "atlasSlot": 86,
+    "png": "/adinkra/ashoka_chakra.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAshoka_Chakra.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "vajra_dorje",
+    "name": "Vajra (Thunderbolt)",
+    "tradition": "Vedic & Vajrayana · India",
+    "category": "indian",
+    "literal": "Diamond thunderbolt",
+    "meaning": "Indestructible spirit and lightning flash of clarity",
+    "registers": [
+      "anger",
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 87,
+    "png": "/adinkra/vajra_dorje.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AVajra_symbol.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Christopher J. Fynn",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "khanda",
+    "name": "Khanda",
+    "tradition": "Sikh · Punjab, India",
+    "category": "indian",
+    "literal": "Double-edged sword & chakkar",
+    "meaning": "Spiritual and temporal sovereignty, courage, eternal one",
+    "registers": [
+      "anger",
+      "awe",
+      "tense"
+    ],
+    "atlasSlot": 88,
+    "png": "/adinkra/khanda.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AKhanda_Pinhead_icon.svg",
+    "license": "CC0"
+  },
+  {
+    "id": "mayura_murali",
+    "name": "Mayura Pankha & Murali",
+    "tradition": "Bhakti & Vaishnava · India",
+    "category": "indian",
+    "literal": "Peacock plume and bamboo flute",
+    "meaning": "Lyrical devotion, divine play, beauty calling the heart",
+    "registers": [
+      "romance",
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 89,
+    "png": "/adinkra/mayura_murali.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3APeacock_feather_with_flute.svg",
+    "license": "Public domain"
+  },
+  {
+    "id": "ganesha",
+    "name": "Ganesha (Vighnaharta)",
+    "tradition": "Hindu · India",
+    "category": "indian",
+    "literal": "Remover of obstacles",
+    "meaning": "Auspicious beginnings, intellect, steady wisdom",
+    "registers": [
+      "warm",
+      "calm",
+      "awe"
+    ],
+    "atlasSlot": 90,
+    "png": "/adinkra/ganesha.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANoun_Project_Ganesha_icon_744441_cc.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Ameya Narvankar",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "gaja_elephant",
+    "name": "Gaja (Sacred Elephant)",
+    "tradition": "Classical Indian Tradition",
+    "category": "indian",
+    "literal": "Royal rain-cloud bearer",
+    "meaning": "Deep memory, noble strength, patient dignity",
+    "registers": [
+      "warm",
+      "calm",
+      "sorrow"
+    ],
+    "atlasSlot": 91,
+    "png": "/adinkra/gaja_elephant.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AElephant_profil.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Six Plus by Libé",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "naga_serpent",
+    "name": "Naga (Sacred Cobra)",
+    "tradition": "Vedic, Hindu & Buddhist · India",
+    "category": "indian",
+    "literal": "Hooded serpent guardian",
+    "meaning": "Subterranean waters, coiled kundalini energy, threshold watch",
+    "registers": [
+      "dread",
+      "mystery",
+      "tense"
+    ],
+    "atlasSlot": 92,
+    "png": "/adinkra/naga_serpent.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACobra_-_Delapouite_-_game-icons.svg",
+    "license": "CC BY 3.0",
+    "author": "Delapouite",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "urdhva_pundra",
+    "name": "Sri Tilaka (Urdhva Pundra)",
+    "tradition": "Vaishnava · India",
+    "category": "indian",
+    "literal": "Sacred upward temple mark",
+    "meaning": "Sanctuary of the soul, devotion, contemplative poise",
+    "registers": [
+      "awe",
+      "sorrow",
+      "calm"
+    ],
+    "atlasSlot": 93,
+    "png": "/adinkra/urdhva_pundra.png",
+    "source": "Procedural Coil Authentic Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "jain_lokakasha",
+    "name": "Lokakasha (Cosmic Silhouette)",
+    "tradition": "Jain · India",
+    "category": "indian",
+    "literal": "Three realms of the universe",
+    "meaning": "Path from karmic trial to liberated stillness above the cosmos",
+    "registers": [
+      "mystery",
+      "sorrow",
+      "dread"
+    ],
+    "atlasSlot": 94,
+    "png": "/adinkra/jain_lokakasha.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AJain_Prateek_Chihna.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Original: Mpanchratan Vector: Chainwit.",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "ambi_boteh",
+    "name": "Ambi (Kashmiri Mango Shoot)",
+    "tradition": "Indian Weaving & Textile Tradition",
+    "category": "indian",
+    "literal": "Flowering mango bud",
+    "meaning": "Fertility, spring vitality, timeless woven grace",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 95,
+    "png": "/adinkra/ambi_boteh.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABoteh_%28%C5%9Fal_deseni%29_motifi_-_Bitki_Tabani_cizimi.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "Edanaz Tınmazlar",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Rasterized into monochrome woven-thread glyph atlas"
+  },
+  {
+    "id": "tarot_fool",
+    "name": "0 · The Fool",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Zero & Wanderer's Rose",
+    "meaning": "Leap of faith, unconditioned beginning, innocent wonder",
+    "registers": [
+      "awe",
+      "warm",
+      "mystery"
+    ],
+    "atlasSlot": 96,
+    "png": "/adinkra/tarot_fool.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_magician",
+    "name": "I · The Magician",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Lemniscate & Hermetic Wand",
+    "meaning": "Conscious will, channeling above into below, creative mastery",
+    "registers": [
+      "awe",
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 97,
+    "png": "/adinkra/tarot_magician.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_high_priestess",
+    "name": "II · The High Priestess",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Pillars of Boaz & Jachin",
+    "meaning": "Liminal threshold, veiled gnosis, deep lunar intuition",
+    "registers": [
+      "mystery",
+      "calm"
+    ],
+    "atlasSlot": 98,
+    "png": "/adinkra/tarot_high_priestess.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_empress",
+    "name": "III · The Empress",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Venus Scepter & Twelve Stars",
+    "meaning": "Abundance, sensory flowering, nurturing warmth and creation",
+    "registers": [
+      "warm",
+      "romance",
+      "calm"
+    ],
+    "atlasSlot": 99,
+    "png": "/adinkra/tarot_empress.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_emperor",
+    "name": "IV · The Emperor",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Crown, Ram Horns & Ankh Orb",
+    "meaning": "Sovereign order, resolute structure, unyielding foundation",
+    "registers": [
+      "tense",
+      "anger"
+    ],
+    "atlasSlot": 100,
+    "png": "/adinkra/tarot_emperor.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_hierophant",
+    "name": "V · The Hierophant",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Triple Cross & Crossed Keys",
+    "meaning": "Sacred tradition, unlocked doctrine, spiritual transmission",
+    "registers": [
+      "calm",
+      "awe",
+      "mystery"
+    ],
+    "atlasSlot": 101,
+    "png": "/adinkra/tarot_hierophant.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_lovers",
+    "name": "VI · The Lovers",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Winged Sun & Twin Hearts",
+    "meaning": "Sacred union, heartfelt devotion, fateful choice of love",
+    "registers": [
+      "romance",
+      "warm"
+    ],
+    "atlasSlot": 102,
+    "png": "/adinkra/tarot_lovers.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_chariot",
+    "name": "VII · The Chariot",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Canopy Star & Winged Chariot",
+    "meaning": "Triumphant momentum, harnessed opposites, charging resolve",
+    "registers": [
+      "tense",
+      "anger",
+      "awe"
+    ],
+    "atlasSlot": 103,
+    "png": "/adinkra/tarot_chariot.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_strength",
+    "name": "VIII · Strength",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Infinity Crown & Solar Lion",
+    "meaning": "Gentle fortitude, tamed passion, fearless inner grace",
+    "registers": [
+      "warm",
+      "calm",
+      "anger"
+    ],
+    "atlasSlot": 104,
+    "png": "/adinkra/tarot_strength.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_hermit",
+    "name": "IX · The Hermit",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Pilgrim Staff & Star Lantern",
+    "meaning": "Solitary contemplation, inner beacon, quiet truth-seeking",
+    "registers": [
+      "calm",
+      "sorrow",
+      "mystery"
+    ],
+    "atlasSlot": 105,
+    "png": "/adinkra/tarot_hermit.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_wheel_of_fortune",
+    "name": "X · Wheel of Fortune",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Eight-Spoked Cosmic Rota",
+    "meaning": "Turning cycles of fate, kairos, destiny in motion",
+    "registers": [
+      "awe",
+      "tense",
+      "mystery"
+    ],
+    "atlasSlot": 106,
+    "png": "/adinkra/tarot_wheel_of_fortune.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_justice",
+    "name": "XI · Justice",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Sword & Twin Balance Scales",
+    "meaning": "Impartial truth, karmic equilibrium, clear moral reckoning",
+    "registers": [
+      "calm",
+      "tense",
+      "anger"
+    ],
+    "atlasSlot": 107,
+    "png": "/adinkra/tarot_justice.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_hanged_man",
+    "name": "XII · The Hanged Man",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Living Tau & Inverted Halo",
+    "meaning": "Willing surrender, suspended perspective, quiet illumination",
+    "registers": [
+      "sorrow",
+      "calm",
+      "mystery"
+    ],
+    "atlasSlot": 108,
+    "png": "/adinkra/tarot_hanged_man.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_death",
+    "name": "XIII · Death",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Harvest Scythe & Mystic Rose",
+    "meaning": "Inevitable ending, shedding the old form, threshold of rebirth",
+    "registers": [
+      "dread",
+      "sorrow",
+      "mystery"
+    ],
+    "atlasSlot": 109,
+    "png": "/adinkra/tarot_death.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_temperance",
+    "name": "XIV · Temperance",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Twin Chalices & Living Stream",
+    "meaning": "Alchemical harmony, patient blending of opposites, serenity",
+    "registers": [
+      "calm",
+      "warm"
+    ],
+    "atlasSlot": 110,
+    "png": "/adinkra/tarot_temperance.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_devil",
+    "name": "XV · The Devil",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Horned Pentagram & Chains",
+    "meaning": "Shadow entanglement, compulsion, confronting hidden bondage",
+    "registers": [
+      "dread",
+      "tense",
+      "anger"
+    ],
+    "atlasSlot": 111,
+    "png": "/adinkra/tarot_devil.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_tower",
+    "name": "XVI · The Tower",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Lightning-Struck Crown & Keep",
+    "meaning": "Sudden upheaval, shattered artifice, fierce revelation",
+    "registers": [
+      "anger",
+      "dread",
+      "tense"
+    ],
+    "atlasSlot": 112,
+    "png": "/adinkra/tarot_tower.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_star",
+    "name": "XVII · The Star",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Eight-Pointed Star & Waters",
+    "meaning": "Luminous hope after storm, healing renewal, celestial guidance",
+    "registers": [
+      "calm",
+      "awe",
+      "warm",
+      "sorrow"
+    ],
+    "atlasSlot": 113,
+    "png": "/adinkra/tarot_star.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_moon",
+    "name": "XVIII · The Moon",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Crescent Moon & Watchtowers",
+    "meaning": "Uncanny dreamscape, twilight uncertainty, deep unconscious tide",
+    "registers": [
+      "dread",
+      "mystery",
+      "sorrow"
+    ],
+    "atlasSlot": 114,
+    "png": "/adinkra/tarot_moon.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_sun",
+    "name": "XIX · The Sun",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Twelve-Rayed Blazing Sun",
+    "meaning": "Radiant vitality, unclouded joy, triumphant clarity",
+    "registers": [
+      "warm",
+      "awe"
+    ],
+    "atlasSlot": 115,
+    "png": "/adinkra/tarot_sun.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_judgement",
+    "name": "XX · Judgement",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Herald Trumpet & Cross Banner",
+    "meaning": "Clarion awakening, absolution, answering the higher call",
+    "registers": [
+      "awe",
+      "sorrow"
+    ],
+    "atlasSlot": 116,
+    "png": "/adinkra/tarot_judgement.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_world",
+    "name": "XXI · The World",
+    "tradition": "Tarot · Major Arcana",
+    "category": "tarot",
+    "literal": "Cosmic Wreath & Four Fixed Stars",
+    "meaning": "Wholeness achieved, cosmic dance, integration of the journey",
+    "registers": [
+      "awe",
+      "warm",
+      "calm"
+    ],
+    "atlasSlot": 117,
+    "png": "/adinkra/tarot_world.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_ace_wands",
+    "name": "Suit of Wands",
+    "tradition": "Tarot · Minor Arcana (Fire)",
+    "category": "tarot",
+    "literal": "Flaming Sprouted Staff",
+    "meaning": "Primal spark, fierce ambition, passionate creative drive",
+    "registers": [
+      "anger",
+      "warm",
+      "tense"
+    ],
+    "atlasSlot": 118,
+    "png": "/adinkra/tarot_ace_wands.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_ace_cups",
+    "name": "Suit of Cups",
+    "tradition": "Tarot · Minor Arcana (Water)",
+    "category": "tarot",
+    "literal": "Overflowing Grail Chalice",
+    "meaning": "Outpoured affection, emotional depth, tender empathy",
+    "registers": [
+      "romance",
+      "sorrow",
+      "warm"
+    ],
+    "atlasSlot": 119,
+    "png": "/adinkra/tarot_ace_cups.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_ace_swords",
+    "name": "Suit of Swords",
+    "tradition": "Tarot · Minor Arcana (Air)",
+    "category": "tarot",
+    "literal": "Crowned Double-Edged Blade",
+    "meaning": "Piercing intellect, decisive severance, sharp conflict",
+    "registers": [
+      "tense",
+      "anger",
+      "dread"
+    ],
+    "atlasSlot": 120,
+    "png": "/adinkra/tarot_ace_swords.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  },
+  {
+    "id": "tarot_ace_pentacles",
+    "name": "Suit of Pentacles",
+    "tradition": "Tarot · Minor Arcana (Earth)",
+    "category": "tarot",
+    "literal": "Talisman Coin & Pentagram",
+    "meaning": "Grounded sanctuary, enduring craft, tangible prosperity",
+    "registers": [
+      "calm",
+      "warm",
+      "romance"
+    ],
+    "atlasSlot": 121,
+    "png": "/adinkra/tarot_ace_pentacles.png",
+    "source": "Procedural Coil Woodcut Tarot Emblem (CC0 / Public Domain)",
+    "license": "CC0"
+  }
+]

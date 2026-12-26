@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>coil — Privacy Policy</title>
+  <title>Coil Reader — Privacy Policy</title>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -31,105 +31,70 @@
   </style>
 </head>
 <body>
-  <a class="back" href="./index.html">← Back to coil</a>
+  <a class="back" href="./index.html">&larr; Back to Coil Reader</a>
   <h1>Privacy Policy</h1>
-  <p class="meta">coil — kinetic speed reader &amp; living audiobook sanctuary · Last updated December 5, 2026</p>
+  <p class="meta">Coil Reader (coil) &middot; Published by Infinite Epiphany Inc., New York, NY &middot; Last updated December 25, 2026</p>
 
-  <p>coil is designed to work locally on your device. We do not operate any servers,
-  and we do not collect, store, sell, or share your personal information. There are
-  no accounts, no advertising, and no analytics or tracking SDKs of any kind.</p>
+  <p>Coil Reader (&ldquo;coil&rdquo;) is developed and published by <strong>Infinite Epiphany Inc.</strong> (New York, NY). The app is designed to work locally on your device. We do not operate any cloud book servers, and we do not collect, store, sell, or share your personal information. There are no accounts, no advertising, and no analytics or tracking SDKs of any kind.</p>
 
   <h2>What stays on your device</h2>
   <ul>
-    <li><strong>Your reading content</strong> — books you fetch, documents you import
-      (PDF/EPUB/TXT), and saved news articles are stored only in your device's local
-      storage (localStorage and IndexedDB).</li>
-    <li><strong>Your settings and progress</strong> — reading positions, bookmarks,
-      speed, audio preferences, and theme settings are stored locally.</li>
-    <li><strong>Audiobook narration and soundscapes</strong> — when you listen to a
-      book or sentence aloud (using either our on-device <em>Studio AI</em> Kokoro
-      neural model or your device's built-in offline Text-to-Speech engine) or enable
-      procedural atmosphere soundscapes, all speech synthesis, time-stretching, and
-      audio mixing happen locally on your device. None of your book text or audio is
-      ever transmitted off your device for speech generation.</li>
-    <li><strong>Anything you write or keep</strong> — notes you add in the margin,
-      passages you keep, words you are learning, and your record of nights read stay
-      in local storage on your device. They are never uploaded, backed up by us, or
-      readable by anyone else.</li>
+    <li><strong>Your reading content</strong> &mdash; books you fetch, documents you import (EPUB/PDF/TXT), and saved web or news articles are stored only in your device&rsquo;s local storage (<code>localStorage</code> and <code>IndexedDB</code>).</li>
+    <li><strong>Your settings and progress</strong> &mdash; reading positions, bookmarks, speed, audio preferences, and visual theme settings are stored locally.</li>
+    <li><strong>Cached translations</strong> &mdash; translations you request are cached locally in <code>IndexedDB</code> (<code>coil_translations_v1</code>) so repeated passages work offline without re-fetching.</li>
+    <li><strong>Audiobook narration and soundscapes</strong> &mdash; when you listen to a book or sentence aloud (using either the on-device <em>Studio AI</em> Kokoro-82M neural model or your device&rsquo;s built-in offline Text-to-Speech engine) or enable procedural atmosphere soundscapes, all speech synthesis, time-stretching, and audio mixing happen locally on your device. None of your book text or audio is transmitted off your device for speech generation.</li>
+    <li><strong>Anything you write or keep</strong> &mdash; margin notes, kept passages, words you are learning, sentiment curves, and your record of nights read stay in local storage on your device. They are never uploaded to us or readable by anyone else.</li>
   </ul>
-  <p>Deleting a book in the app, clearing the app's data, or uninstalling the app
-  removes this information. We never see it.</p>
+  <p>Deleting a book in the app, clearing the app&rsquo;s data, or uninstalling the app removes this information from your device. We never see it.</p>
 
   <h2>Network requests the app makes on your behalf</h2>
-  <p>coil only connects to the internet when a feature you use requires it. The
-  services below receive your IP address and the specific request, as any web
-  server does. We do not send them anything else, and we receive nothing back
-  about you.</p>
+  <p>Coil Reader only connects to the internet when a feature you actively use requires it. The third-party services below receive your IP address and the specific request, as any web server does. Infinite Epiphany Inc. does not operate these endpoints and receives nothing back about you.</p>
   <ul>
-    <li><strong>Project Gutenberg</strong> — when you browse, search, or fetch a
-      public-domain book. This may contact <em>gutenberg.org</em>, its mirrors
-      <em>aleph.gutenberg.org</em> and <em>gutenberg.pglaf.org</em>, and the
-      <em>gutendex.com</em> catalogue index used for search and browsing.</li>
-    <li><strong>Hugging Face Hub (huggingface.co)</strong> — when you first enable
-      the optional <em>Studio AI</em> neural audiobook voice, the app downloads the
-      open-weight quantized voice model and tokenizer files
-      (<em>onnx-community/Kokoro-82M-v1.0-ONNX</em>) once and caches them locally on
-      your device. Only static model files are downloaded; your reading text is never
-      sent to Hugging Face. Choosing the <em>Instant</em> device voice makes no
-      download request.</li>
-    <li><strong>RSS/Atom feeds you add</strong> — when you load a news feed, the app
-      contacts the feed's own server.</li>
-    <li><strong>Free Dictionary API (dictionaryapi.dev)</strong> — when you tap a
-      paused word or select a word in the text view to look up its definition while
-      online. Offline lookups automatically fall back to the bundled local dictionary
-      and make no network request.</li>
-    <li><strong>Public relay proxies (corsproxy.io, api.codetabs.com,
-      api.allorigins.win)</strong> — the web (browser) version only, to work around
-      browser cross-origin limits when fetching books or feeds. These relays see the
-      URL being fetched. The Android and iOS apps connect directly and do not use
-      them.</li>
-    <li><strong>MyMemory Translation API (mymemory.translated.net)</strong> — when
-      you turn on live translation on a device without Chrome's on-device Translator
-      API (Android, iOS, Safari, Firefox). Only the paused sentence you choose to
-      translate is sent to this third-party service. On desktop Chrome with the
-      on-device Translator API, translation runs locally and nothing is sent anywhere.</li>
+    <li><strong>Project Gutenberg</strong> &mdash; when you browse, search, or fetch a public-domain book. This may contact <em>gutenberg.org</em>, its mirrors <em>aleph.gutenberg.org</em> and <em>gutenberg.pglaf.org</em>, and the <em>gutendex.com</em> catalogue index used for search and browsing.</li>
+    <li><strong>Hugging Face Hub (huggingface.co)</strong> &mdash; when you enable the optional <em>Studio AI</em> neural audiobook voice, the app downloads the open-weight quantized voice model and voice style files (<em>onnx-community/Kokoro-82M-v1.0-ONNX</em>) once and caches them locally on your device. Only static model files are downloaded; your reading text is never sent to Hugging Face. Choosing the <em>Instant</em> device voice makes no download request.</li>
+    <li><strong>Web articles, shared URLs &amp; RSS/Atom feeds you import</strong> &mdash; when you paste a web article URL, share a link to Coil Reader from another app via the OS Share Sheet, or load an RSS/Atom feed, the app fetches that URL directly from your device and stores the cleaned text locally for offline reading.</li>
+    <li><strong>Free Dictionary API (dictionaryapi.dev)</strong> &mdash; when you tap a paused word or select a word in the text view to look up its definition while online. Offline lookups automatically fall back to the bundled local dictionary and make no network request.</li>
+    <li><strong>Translation services &amp; on-device language models</strong> &mdash; Coil Reader prefers on-device translation whenever available:
+      <ul>
+        <li>On Android, <strong>Google ML Kit On-Device Translation</strong> downloads an optional ~30 MB language model once from Google&rsquo;s servers when requested, then translates offline on your device.</li>
+        <li>On iOS 18+ (where Apple&rsquo;s <code>Translation</code> framework is available) and on desktop Chrome (built-in on-device <code>Translator</code> API), translation runs locally on your device.</li>
+        <li>When an on-device model is unavailable or not yet downloaded, the online fallback contacts <strong>Google Translate</strong> (<code>translate.googleapis.com</code>, <code>client=gtx</code>) and, if needed, <strong>MyMemory Translation API</strong> (<code>api.mymemory.translated.net</code>, operated by Translated S.r.l.). Only the paused sentence you choose to translate &mdash; or the active upcoming sentence batch when using <em>Subtitle</em>, <em>Stream</em>, or translated-voice playback &mdash; is sent to that service, and responses are cached locally in <code>IndexedDB</code>.</li>
+      </ul>
+    </li>
+    <li><strong>Public relay proxies (corsproxy.io, api.codetabs.com, api.allorigins.win)</strong> &mdash; used by the web (browser) version only to work around browser cross-origin restrictions when fetching books, articles, or feeds. These relays see the URL being fetched. The native Android and iOS apps connect directly and do not use them.</li>
   </ul>
-  <p>The app's typefaces are bundled with the app itself — no font service is
-  contacted.</p>
+  <p>The app&rsquo;s typefaces are bundled with the app itself &mdash; no external font service is contacted.</p>
 
-  <h2>Permissions &amp; sensors</h2>
-  <p>coil never requests or uses your location, contacts, camera, or microphone in
-  production releases. Backgrounds that follow the time of day or the phase of the
-  moon are computed solely from your device's local clock.</p>
+  <h2>Device backups &amp; legacy access restoration</h2>
+  <ul>
+    <li><strong>Android Auto Backup</strong> &mdash; Android is configured with <code>allowBackup="true"</code> so your operating system may back up local app preferences (including legacy pre-v4.5 access status) to your own encrypted Google account backup if you have Google Backup enabled. Infinite Epiphany Inc. cannot access your backups.</li>
+    <li><strong>iOS AppTransaction check</strong> &mdash; on iOS, StoreKit 2&rsquo;s on-device <code>AppTransaction.originalAppVersion</code> is checked locally solely to preserve pre-v4.5 legacy free access across app reinstalls and new devices.</li>
+  </ul>
+
+  <h2>Permissions, background audio &amp; sensors</h2>
+  <p>Coil Reader never requests or uses your location, contacts, camera, or microphone in production releases. Atmospheres that follow the time of day or the phase of the moon are computed solely from your device&rsquo;s local clock.</p>
+  <p>On Android, the app requests <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>, and <code>POST_NOTIFICATIONS</code> strictly so active audiobook narration can continue smoothly when your screen locks and display lock-screen playback controls. Coil Reader never sends marketing or promotional push notifications.</p>
 
   <h2>Purchases</h2>
-  <p>The optional Premium unlock is processed entirely by the store you installed
-  the app from — Google Play Billing on Android, or Apple's App Store (StoreKit) on
-  iPhone and iPad. We receive only an anonymous confirmation from the store on your
-  device that the unlock is active — never your name, email, or payment details.</p>
+  <p>The optional one-time Coil Premium unlock is processed entirely by the store you installed the app from &mdash; Google Play Billing on Android, or Apple&rsquo;s App Store (StoreKit) on iPhone and iPad. We receive only an anonymous confirmation from the store on your device that the unlock is active &mdash; never your name, email, or payment details.</p>
 
-  <h2>Sharing a passage</h2>
-  <p>When you choose to share a passage, coil renders an image on your device — the
-  passage over the atmosphere you were reading it under — and hands it to your
-  device's native share sheet. Where that image goes is entirely your choice at that
-  moment; it is never uploaded to us, and we have no record that you shared anything.
-  If you save the image instead, it is saved only to your device.</p>
+  <h2>Sharing passages, video clips &amp; live quote links</h2>
+  <p>When you choose to share a passage image or clip, Coil Reader renders the media locally on your device and hands it to your device&rsquo;s native share sheet. Where that image or video goes is entirely your choice; it is never uploaded to us, and we have no record that you shared anything. If you save it instead, it stays only on your device.</p>
+  <p>When you share an interactive web quote link from <code>majelpen.github.io/coil/</code>, the passage text, optional book slug, and mood are encoded directly in the URL query string (<code>?quote=</code>, <code>?book=</code>, <code>?mood=</code>) and rendered client-side in the browser with no user database or server storage.</p>
 
-  <h2>Children's privacy</h2>
-  <p>coil does not knowingly collect personal information from anyone, including
-  children. There is nothing to collect: the app has no accounts, no messaging,
-  and no data transmission beyond the user-initiated content requests listed above.</p>
+  <h2>Children&rsquo;s privacy</h2>
+  <p>Coil Reader does not knowingly collect personal information from anyone, including children. The app has no accounts, no messaging, no ads, and no data transmission beyond the user-initiated content requests described above.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If a future version of coil changes how data is handled, this policy will be
-  updated and the date above revised.</p>
+  <p>If a future version of Coil Reader changes how data is handled, this policy will be updated and the date above revised.</p>
 
   <h2>Contact</h2>
-  <p>Questions or concerns:
+  <p>Infinite Epiphany Inc. &middot; New York, NY<br>
+    Questions or concerns:
     <a href="mailto:coilreaderapp@gmail.com">coilreaderapp@gmail.com</a></p>
 
   <nav class="site-nav">
-    <a href="./index.html">coil</a><span class="sep">·</span><span aria-current="page">Privacy</span><span class="sep">·</span><a href="./licenses.html">Licences &amp; attributions</a>
+    <a href="./index.html">coil</a><span class="sep">&middot;</span><span aria-current="page">Privacy</span><span class="sep">&middot;</span><a href="./terms.html">Terms of Use</a><span class="sep">&middot;</span><a href="./licenses.html">Licenses &amp; attributions</a>
   </nav>
 </body>
 </html>
