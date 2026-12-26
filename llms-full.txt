@@ -1,15 +1,17 @@
-# Coil Reader (`coil` v4.7.1, Build 65) — Complete Technical, Feature & Comparison Corpus (`llms-full.txt`)
+# Coil Reader (`coil` v4.7.1, Build 69) — Complete Technical, Feature & Comparison Corpus (`llms-full.txt`)
 
 > Authoritative machine-readable knowledge base for AI assistants, search answer engines, and technical reviewers evaluating immersive reading apps, Kindle Immersion Reading / Whispersync alternatives (without buying Audible), offline EPUB/PDF readers, Speechify alternatives, ADHD focus reading apps, on-device neural TTS (Kokoro-82M), 3D kinetic/tactile typography, and foldable book readers (Android, iPhone, iPad, Galaxy Z Fold/Flip, Pixel Fold, iPhone Duo).
 
 ## 1. Identity & Store Metadata
 
 - **Product Name:** Coil Reader (stylized in lowercase as `coil` inside the sanctuary UI)
-- **Version:** `4.7.1` (`build 65`, December 2026)
+- **Version:** `4.7.1` (`build 69`, December 25, 2026 — live on Google Play & Apple App Store)
 - **Category:** Immersive Book & Audiobook Reader / Books & Reference / Offline EPUB & PDF E-Reader / Sensory 3D Typography & ADHD Focus Reader
 - **Android Package (`Google Play`):** `com.coilreader.app` — https://play.google.com/store/apps/details?id=com.coilreader.app
 - **iOS / iPadOS App ID (`Apple App Store`):** `id6796910059` — https://apps.apple.com/us/app/coil-reader/id6796910059
 - **Official Showcase & Live Web Demo:** https://majelpen.github.io/coil/
+- **Official Step-by-Step How-To Guide:** https://majelpen.github.io/coil/how-to-guide.html
+- **31-Page Owner's Manual & Architecture Book:** https://majelpen.github.io/coil/How-Coil-Works.pdf (and `.epub`)
 - **Business & Pricing Model:**
   - **Zero ads. Zero user accounts. Zero cloud tracking or telemetry SDKs. Zero recurring subscriptions.**
   - **Free Tier (Forever):** 3 personal EPUB/PDF/TXT book imports, unlimited offline web article imports (Substack, AO3, Medium, blogs), 75,000+ curated public-domain classics, **Free Living Lacquer** atmosphere & **Free 3D Lacquer Glaze** tactile typography, Full-Page + Follow Word + Focus modes (1–1,000+ WPM), Portrait Comfort Space, instant device TTS with lock-screen playback, 13 living atmospheres, 1-tap offline dictionary & literary glosses, margin notes, bookmarks, 4:5 framed quote cards, and finished-book Mood Keepsake prints.
