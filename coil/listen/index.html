@@ -72,7 +72,7 @@
       font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--stage-accent);
     }
-    .mood-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--stage-accent); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .mood-dot { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fffdf8 0%, var(--stage-accent) 44%, #1a120a 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.6), 0 0 8px rgba(246,206,120,0.5); transition: transform 0.12s ease, box-shadow 0.12s ease; }
     .view-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(8, 10, 16, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); }
     .view-btn {
       padding: 0.3rem 0.82rem; border-radius: 999px; border: none; background: transparent;
@@ -122,8 +122,8 @@
     .scrub-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
     .scrub-row input[type=range] { flex: 1; accent-color: var(--amber); cursor: pointer; }
     .time { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .eq { display: flex; align-items: flex-end; gap: 3px; height: 28px; width: 108px; flex-shrink: 0; }
-    .eq span { flex: 1; border-radius: 99px; background: var(--stage-accent); min-height: 4px; height: 20%; opacity: 0.78; transition: height 0.08s linear; }
+    .eq { width: 132px; height: 38px; flex-shrink: 0; display: flex; align-items: center; }
+    .eq canvas { width: 100%; height: 100%; display: block; }
 
     .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0 2.2rem; }
     .card {
@@ -212,7 +212,7 @@
             <span class="time" id="timeDur">0:32</span>
           </div>
         </div>
-        <div class="eq" id="eq" aria-hidden="true"></div>
+        <div class="eq" aria-hidden="true"><canvas id="eqCanvas"></canvas></div>
       </div>
     </section>
 
@@ -251,9 +251,96 @@
   </div>
 
   <script>
-    const eqEl = document.getElementById('eq');
-    for (let i = 0; i < 16; i += 1) { eqEl.appendChild(document.createElement('span')); }
-    const eqBars = [...eqEl.children];
+    const eqCanvas = document.getElementById('eqCanvas');
+    const eqCtx = eqCanvas.getContext('2d');
+    const clamp01 = (v) => Math.max(0, Math.min(1, Number(v) || 0));
+    const parseHex = (h) => {
+      const s = String(h || '#f6ce78').replace('#', '');
+      return /^[0-9a-f]{6}$/i.test(s) ? [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)] : [246, 206, 120];
+    };
+    const mixRgb = (a, b, k) => [Math.round(a[0]+(b[0]-a[0])*k), Math.round(a[1]+(b[1]-a[1])*k), Math.round(a[2]+(b[2]-a[2])*k)];
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+    function paintLacquerWave(bars, beat, sec, playing, toneHex) {
+      const cssW = eqCanvas.clientWidth || 132;
+      const cssH = eqCanvas.clientHeight || 38;
+      const dpr = Math.min(3, window.devicePixelRatio || 2);
+      if (eqCanvas.width !== Math.round(cssW * dpr) || eqCanvas.height !== Math.round(cssH * dpr)) {
+        eqCanvas.width = Math.round(cssW * dpr);
+        eqCanvas.height = Math.round(cssH * dpr);
+      }
+      eqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      eqCtx.clearRect(0, 0, cssW, cssH);
+
+      const base = parseHex(toneHex);
+      const obs = [12, 10, 14];
+      const deep = mixRgb(obs, base, 0.28);
+      const mid = mixRgb(obs, base, 0.88);
+      const crown = mixRgb(base, [255, 253, 248], 0.34);
+      const bounce = mixRgb(base, [253, 226, 152], 0.42);
+      const spec = mixRgb(base, [255, 253, 248], 0.88);
+
+      const n = 42;
+      const raw = new Array(n);
+      for (let i = 0; i < n; i += 1) {
+        const u = i / (n - 1);
+        const f = u * (bars.length - 1);
+        const lo = Math.floor(f), hi = Math.min(bars.length - 1, lo + 1);
+        const fft = bars[lo] * (1 - (f - lo)) + bars[hi] * (f - lo);
+        const taper = Math.pow(Math.sin(u * Math.PI), 0.62);
+        const bell = Math.exp(-Math.pow((u - 0.5) / 0.28, 2));
+        raw[i] = clamp01((playing ? 0.16 + fft * 0.74 + bell * beat * 0.26 + 0.045 * Math.sin(sec * 2.5 + u * 5.8) : 0.15 + 0.03 * Math.sin(u * Math.PI * 3)) * taper);
+      }
+      let sm = raw;
+      for (let p = 0; p < 2; p += 1) {
+        sm = sm.map((v, i) => (i === 0 || i === n - 1 ? v * 0.35 : sm[i - 1] * 0.2 + v * 0.6 + sm[i + 1] * 0.2));
+      }
+
+      const padX = 5, usableW = cssW - padX * 2, midY = cssH * 0.59, maxUp = cssH * 0.35, maxDown = cssH * 0.22, minH = 1.6;
+      const upper = sm.map((a, i) => ({ x: padX + (i / (n - 1)) * usableW, y: midY - minH - a * maxUp, a, s: (sm[Math.min(n-1,i+1)] - sm[Math.max(0,i-1)]) * 14 }));
+      const lower = sm.map((a, i) => ({ x: padX + (i / (n - 1)) * usableW, y: midY + minH * 0.8 + a * maxDown }));
+
+      const trace = (pts) => {
+        for (let i = 0; i < pts.length - 1; i += 1) {
+          const p0 = pts[i], p1 = pts[i + 1];
+          if (i === 0) eqCtx.lineTo(p0.x, p0.y);
+          eqCtx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5);
+        }
+        eqCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      };
+      const ribbon = () => {
+        eqCtx.beginPath(); eqCtx.moveTo(upper[0].x, midY); trace(upper);
+        eqCtx.lineTo(lower[n - 1].x, midY); trace([...lower].reverse()); eqCtx.closePath();
+      };
+
+      const g = eqCtx.createLinearGradient(0, midY - maxUp, 0, midY + maxDown + 3);
+      g.addColorStop(0, rgba(crown, 0.98)); g.addColorStop(0.3, rgba(mid, 0.96));
+      g.addColorStop(0.64, rgba(deep, 0.96)); g.addColorStop(1, rgba(bounce, 0.94));
+      eqCtx.save();
+      eqCtx.shadowColor = 'rgba(2,4,10,0.74)'; eqCtx.shadowBlur = 8; eqCtx.shadowOffsetX = 1.2; eqCtx.shadowOffsetY = 3;
+      ribbon(); eqCtx.fillStyle = g; eqCtx.fill(); eqCtx.restore();
+
+      eqCtx.save(); ribbon(); eqCtx.lineWidth = 1; eqCtx.strokeStyle = rgba(deep, 0.85); eqCtx.stroke(); eqCtx.restore();
+
+      eqCtx.save(); eqCtx.lineCap = 'round';
+      for (let i = 0; i < n - 1; i += 1) {
+        const lit = clamp01(0.56 + ((upper[i].s + upper[i + 1].s) * 0.5) * 0.42);
+        eqCtx.beginPath(); eqCtx.moveTo(upper[i].x, upper[i].y + 1.4); eqCtx.lineTo(upper[i + 1].x, upper[i + 1].y + 1.4);
+        eqCtx.lineWidth = 0.95 + lit * 1.15; eqCtx.strokeStyle = rgba(spec, 0.22 + lit * 0.75); eqCtx.stroke();
+      }
+      eqCtx.restore();
+
+      for (let i = 2; i < n - 2; i += 1) {
+        const p = upper[i];
+        if (p.a >= upper[i - 1].a && p.a >= upper[i + 1].a && p.a > 0.34) {
+          const r = 1.9 + p.a * 1.6;
+          const cy = Math.max(r * 1.15, p.y + 1.4);
+          const pg = eqCtx.createRadialGradient(p.x - 0.5, cy - 0.2, 0, p.x, cy, r * 1.15);
+          pg.addColorStop(0, 'rgba(255,255,252,0.96)'); pg.addColorStop(0.38, rgba(spec, 0.62)); pg.addColorStop(1, rgba(base, 0));
+          eqCtx.fillStyle = pg; eqCtx.beginPath(); eqCtx.arc(p.x, cy, r * 1.15, 0, Math.PI * 2); eqCtx.fill();
+        }
+      }
+    }
 
     const DEMO_LINES = [
       { t: 0.0, e: 4.0, label: 'Candlelight · I of IV', accent: '#f6ce78', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(128,84,34,0.52) 0%, rgba(20,16,20,0.94) 68%, #07080d 100%)', chord: [174.61, 220.0, 261.63, 329.63], text: 'Golden lanterns drift across the quiet harbor' },
@@ -369,20 +456,21 @@
 
       const beat = Math.exp(-((state.cur % 0.6) / 0.14));
       document.getElementById('moodDot').style.transform = `scale(${state.playing ? (1 + beat * 0.55).toFixed(2) : 1})`;
+      const waveBars = new Array(16).fill(0.18);
       if (state.source === 'local' && state.analyser && state.freqBuf && state.playing) {
         state.analyser.getByteFrequencyData(state.freqBuf);
-        eqBars.forEach((b, i) => {
-          const val = state.freqBuf[Math.min(state.freqBuf.length - 1, Math.floor(i * 4.5))] / 255;
-          b.style.height = `${Math.max(14, Math.round(val * 100))}%`;
-        });
+        for (let i = 0; i < 16; i += 1) {
+          waveBars[i] = state.freqBuf[Math.min(state.freqBuf.length - 1, Math.floor(i * 4.5))] / 255;
+        }
+      } else if (state.playing) {
+        for (let i = 0; i < 16; i += 1) {
+          waveBars[i] = clamp01(Math.pow(1 - i / 15, 1.25) * beat * 0.72 + 0.28 + 0.26 * Math.sin(state.cur * (2.8 + i * 0.5) + i));
+        }
       } else {
-        eqBars.forEach((b, i) => {
-          const h = state.playing
-            ? Math.max(14, Math.min(100, Math.round((Math.pow(1 - i / 15, 1.3) * beat * 0.65 + 0.25 + 0.25 * Math.sin(state.cur * (2.8 + i * 0.5) + i)) * 100)))
-            : 16;
-          b.style.height = `${h}%`;
-        });
+        const restProfile = [0.22,0.46,0.78,0.52,0.34,0.88,0.68,0.42,0.74,0.92,0.58,0.36,0.64,0.48,0.3,0.18];
+        for (let i = 0; i < 16; i += 1) waveBars[i] = restProfile[i];
       }
+      paintLacquerWave(waveBars, state.playing ? beat : 0.45, state.cur, true, line.accent || '#f6ce78');
 
       if (state.source === 'demo' && state.playing && activeIdx !== lastChordIdx && line.chord) {
         lastChordIdx = activeIdx;
