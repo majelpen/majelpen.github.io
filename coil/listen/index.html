@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listen Live — 3D Living Lacquer Music &amp; Synced Lyrics | Coil Reader</title>
+  <link rel="canonical" href="https://majelpen.github.io/coil/listen/" />
+  <meta name="description" content="Sample Coil Reader's 3D Living Lacquer lyric visualizer live in your browser with zero install. Play the built-in 4-movement acoustic nocturne or drop your own MP3, FLAC, M4A, or WAV file locally." />
+  <meta name="theme-color" content="#070910" />
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --amber: #f6ce78;
+      --ink: #070910;
+      --panel: rgba(20, 17, 24, 0.78);
+      --border: rgba(246, 224, 180, 0.14);
+      --ivory: #f9f6ef;
+      --mist: rgba(249, 246, 239, 0.78);
+      --muted: rgba(249, 246, 239, 0.52);
+      --display: 'Playfair Display', Georgia, serif;
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --stage-accent: #f6ce78;
+      --stage-bg: radial-gradient(ellipse 66% 56% at 50% 45%, rgba(110, 74, 34, 0.48) 0%, rgba(20, 16, 20, 0.94) 68%, #07080d 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--ink); color: var(--ivory); }
+    body {
+      background:
+        radial-gradient(ellipse 72% 40% at 22% 6%, rgba(128, 84, 34, 0.24), transparent 72%),
+        radial-gradient(ellipse 64% 38% at 80% 12%, rgba(44, 96, 132, 0.22), transparent 74%),
+        linear-gradient(180deg, #070910 0%, #0d1019 55%, #070910 100%);
+      min-height: 100vh; font-family: var(--sans); color: var(--ivory); line-height: 1.55;
+    }
+    .wrap { width: min(64rem, calc(100% - 2rem)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; font-size: 0.84rem; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ivory); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand span { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--amber); }
+    .navlinks { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+    .navlinks a { text-decoration: none; color: var(--mist); }
+    .navlinks a:hover, .navlinks a.active { color: var(--amber); }
+
+    .hero { text-align: center; padding: 1.4rem 0 1.6rem; }
+    .eyebrow { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--display); font-size: clamp(2rem, 4.8vw, 3.15rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 0.65rem; }
+    .lead { font-family: var(--serif); color: var(--mist); max-width: 38rem; margin: 0 auto; font-size: 1.18rem; }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid rgba(246, 224, 180, 0.18);
+      background: var(--stage-bg);
+      padding: 2rem 1.75rem 1.5rem;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 245, 220, 0.1);
+      transition: background 0.9s ease;
+    }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .mood-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.34rem 0.8rem; border-radius: 999px;
+      background: rgba(8, 10, 16, 0.48); border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--stage-accent);
+    }
+    .mood-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--stage-accent); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .view-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(8, 10, 16, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .view-btn {
+      padding: 0.3rem 0.82rem; border-radius: 999px; border: none; background: transparent;
+      color: var(--mist); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .view-btn.active { background: rgba(246, 206, 120, 0.22); color: var(--amber); }
+
+    .lyric-center {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2.2rem 0.5rem; gap: 0.9rem;
+    }
+    .ctx-line {
+      font-family: var(--serif); font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      color: rgba(244, 238, 226, 0.52); min-height: 1.5em; transition: opacity 0.25s ease;
+    }
+    .hero-word {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(2.8rem, 8.5vw, 5.4rem);
+      line-height: 1.05; letter-spacing: -0.015em;
+      background: linear-gradient(180deg, #fffdf8 12%, var(--stage-accent) 68%, #6d5022 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.56));
+      transition: transform 0.16s ease;
+      min-height: 1.15em;
+    }
+    .hero-word.is-verse {
+      font-size: clamp(1.6rem, 4.2vw, 2.55rem);
+      line-height: 1.3;
+      max-width: 34rem;
+    }
+    .orp-glyph { color: #fde68a; -webkit-text-fill-color: #fde68a; }
+
+    .bar {
+      display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+      padding: 0.85rem 1.05rem; border-radius: 18px;
+      background: rgba(9, 12, 19, 0.68); border: 1px solid rgba(255, 255, 255, 0.13);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    }
+    .play-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(246, 206, 120, 0.55);
+      background: linear-gradient(180deg, #fae09f, #e2b256); color: #16110a;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .track-meta { flex: 1 1 200px; min-width: 0; }
+    .track-title { font-size: 0.92rem; font-weight: 600; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.76rem; color: var(--muted); }
+    .scrub-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
+    .scrub-row input[type=range] { flex: 1; accent-color: var(--amber); cursor: pointer; }
+    .time { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .eq { display: flex; align-items: flex-end; gap: 3px; height: 28px; width: 108px; flex-shrink: 0; }
+    .eq span { flex: 1; border-radius: 99px; background: var(--stage-accent); min-height: 4px; height: 20%; opacity: 0.78; transition: height 0.08s linear; }
+
+    .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0 2.2rem; }
+    .card {
+      padding: 1.35rem 1.4rem; border-radius: 20px; background: var(--panel); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.55rem;
+    }
+    .card h2 { font-family: var(--display); font-size: 1.2rem; font-weight: 500; color: var(--ivory); }
+    .card p { font-family: var(--serif); font-size: 1rem; color: var(--mist); flex: 1; }
+    .drop-btn {
+      margin-top: 0.4rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem 1.15rem; border-radius: 12px; border: 1px solid rgba(246, 206, 120, 0.35);
+      background: rgba(246, 206, 120, 0.1); color: #f8e4b6; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .drop-btn:hover { background: rgba(246, 206, 120, 0.18); }
+    .store-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+    .store-btn {
+      text-decoration: none; padding: 0.6rem 1.1rem; border-radius: 12px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border); color: var(--ivory); background: rgba(255, 255, 255, 0.05);
+    }
+    .store-btn.primary { background: linear-gradient(180deg, #fae09f, #e2b256); color: #16110a; border-color: transparent; }
+    .status-note { font-size: 0.78rem; color: var(--amber); min-height: 1.2em; }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 1.5rem 0 2.5rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--mist); text-decoration: none; margin: 0 0.5rem; }
+    @media (max-width: 700px) {
+      .ways { grid-template-columns: 1fr; }
+      .eq { width: 100%; height: 22px; }
+      .stage { min-height: 360px; padding: 1.35rem 1.1rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand" href="../?stay=1">
+        <img src="../icon.png" alt="Coil Reader" />
+        <span>coil</span>
+      </a>
+      <div class="navlinks">
+        <a href="../?stay=1">Overview</a>
+        <a href="../books/">Read 36 Classics</a>
+        <a class="active" href="./">Listen Live</a>
+        <a href="../how-to-guide.html">How-To Guide</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Living Lacquer &middot; Listening Room</span>
+      <h1>Words held to the music</h1>
+      <p class="lead">
+        Play the four-movement acoustic nocturne right here, or open any song from your computer &mdash;
+        audio stays completely private on your device.
+      </p>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Interactive music and lyric stage">
+      <div class="stage-top">
+        <div class="mood-pill">
+          <span class="mood-dot" id="moodDot"></span>
+          <span id="moodLabel">Candlelight &middot; I of IV</span>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Lyric display mode">
+          <button type="button" class="view-btn active" id="modeWord">Word</button>
+          <button type="button" class="view-btn" id="modeVerse">Verse</button>
+        </div>
+      </div>
+
+      <div class="lyric-center">
+        <div class="ctx-line" id="ctxTop">Press play to begin</div>
+        <div class="hero-word" id="heroWord">Nocturne</div>
+        <div class="ctx-line" id="ctxBot">Four movements in candlelight, rain, hearth &amp; dawn</div>
+      </div>
+
+      <div class="bar">
+        <button type="button" class="play-btn" id="playBtn" aria-label="Play or pause">
+          <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+        <div class="track-meta">
+          <div class="track-title" id="trackTitle">Lacquer Nocturne in Four Moods</div>
+          <div class="track-sub" id="trackSub">Coil Acoustic Studio &middot; Built-in WebAudio Synth</div>
+          <div class="scrub-row">
+            <span class="time" id="timeCur">0:00</span>
+            <input type="range" id="scrubber" min="0" max="32" step="0.05" value="0" aria-label="Playback position" />
+            <span class="time" id="timeDur">0:32</span>
+          </div>
+        </div>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ways">
+      <div class="card">
+        <h2>Try your own song privately</h2>
+        <p>
+          Choose any local <strong>MP3, FLAC, M4A, or WAV</strong> file. Playback runs 100% inside your browser
+          &mdash; nothing is uploaded &mdash; and Coil looks up synced timestamps from LRCLIB automatically.
+        </p>
+        <input type="file" id="audioPicker" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg" hidden />
+        <button type="button" class="drop-btn" id="pickBtn">Choose an audio file</button>
+        <div class="status-note" id="localStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Carry it in your pocket</h2>
+        <p>
+          The 3D reading sanctuary, 3 personal books, and your first song stay <strong>free forever</strong>.
+          Optional <strong>Coil Pro</strong> ($4.99 one-time, zero subscriptions) adds Live Companion Sync for
+          <em>Spotify, TIDAL &amp; YT Music</em> (Android) and <em>Apple Music</em> (iOS), unlimited albums, and offline Kokoro-82M voices.
+        </p>
+        <div class="store-row">
+          <a class="store-btn primary" href="https://apps.apple.com/us/app/coil-reader/id6796910059">App Store</a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.coilreader.app">Google Play</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../licenses.html">Licenses</a>
+      <a href="mailto:coilreaderapp@gmail.com">Contact</a>
+    </footer>
+  </div>
+
+  <script>
+    const eqEl = document.getElementById('eq');
+    for (let i = 0; i < 16; i += 1) { eqEl.appendChild(document.createElement('span')); }
+    const eqBars = [...eqEl.children];
+
+    const DEMO_LINES = [
+      { t: 0.0, e: 4.0, label: 'Candlelight · I of IV', accent: '#f6ce78', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(128,84,34,0.52) 0%, rgba(20,16,20,0.94) 68%, #07080d 100%)', chord: [174.61, 220.0, 261.63, 329.63], text: 'Golden lanterns drift across the quiet harbor' },
+      { t: 4.0, e: 8.0, label: 'Candlelight · I of IV', accent: '#fbbf24', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(138,94,36,0.5) 0%, rgba(20,16,20,0.94) 68%, #07080d 100%)', chord: [196.0, 246.94, 293.66, 392.0], text: 'Warm beeswax flickers on the turning page' },
+      { t: 8.0, e: 12.0, label: 'Silver Rain · II of IV', accent: '#7dd3fc', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(44,104,148,0.5) 0%, rgba(14,20,30,0.94) 68%, #060910 100%)', chord: [164.81, 196.0, 246.94, 329.63], text: 'Silver rain awakens every sleeping windowpane' },
+      { t: 12.0, e: 16.0, label: 'Silver Rain · II of IV', accent: '#93c5fd', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(40,92,140,0.52) 0%, rgba(14,20,30,0.94) 68%, #060910 100%)', chord: [146.83, 174.61, 220.0, 293.66], text: 'Clear droplets gather slowly along the glass' },
+      { t: 16.0, e: 20.0, label: 'Hearth & Ember · III of IV', accent: '#fb923c', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(148,66,34,0.5) 0%, rgba(26,14,16,0.94) 68%, #08060a 100%)', chord: [130.81, 164.81, 196.0, 246.94], text: 'A gentle fever warms the waiting embers' },
+      { t: 20.0, e: 24.0, label: 'Hearth & Ember · III of IV', accent: '#fdba74', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(154,76,38,0.48) 0%, rgba(26,14,16,0.94) 68%, #08060a 100%)', chord: [174.61, 220.0, 261.63, 349.23], text: 'Holding every chorus in amber stillness' },
+      { t: 24.0, e: 28.0, label: 'Dawn Stillness · IV of IV', accent: '#e2e8f0', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(78,94,116,0.44) 0%, rgba(14,18,26,0.94) 68%, #06080e 100%)', chord: [196.0, 246.94, 329.63, 392.0], text: 'Morning opens wide across the silent room' },
+      { t: 28.0, e: 32.0, label: 'Dawn Stillness · IV of IV', accent: '#fde68a', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(110,88,48,0.44) 0%, rgba(14,18,24,0.94) 68%, #06080e 100%)', chord: [130.81, 196.0, 261.63, 329.63], text: 'Every word resting cleanly on the breath' },
+    ];
+
+    const state = {
+      mode: 'word',
+      source: 'demo',
+      playing: false,
+      dur: 32,
+      cur: 0,
+      lines: DEMO_LINES,
+      audioCtx: null,
+      synthGain: null,
+      synthOscs: [],
+      audioEl: null,
+      analyser: null,
+      freqBuf: null,
+      objectUrl: null,
+      raf: null,
+      startedAt: 0,
+      baseSec: 0,
+    };
+
+    const fmt = (s) => {
+      const sec = Math.max(0, Math.floor(s || 0));
+      return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+    };
+
+    const setPlayIcon = (playing) => {
+      document.getElementById('playIcon').innerHTML = playing
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    };
+
+    const formatOrp = (word) => {
+      if (!word) return '';
+      const idx = Math.min(word.length - 1, Math.max(0, Math.floor(word.length * 0.34)));
+      const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      return `${esc(word.slice(0, idx))}<span class="orp-glyph">${esc(word[idx])}</span>${esc(word.slice(idx + 1))}`;
+    };
+
+    function stopSynth() {
+      if (state.synthGain && state.audioCtx) {
+        try { state.synthGain.gain.setTargetAtTime(0.0001, state.audioCtx.currentTime, 0.08); } catch {}
+      }
+      state.synthOscs.forEach((o) => { try { o.stop(state.audioCtx.currentTime + 0.18); } catch {} });
+      state.synthOscs = [];
+    }
+
+    function startSynth(chord) {
+      if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
+      stopSynth();
+      const gain = state.audioCtx.createGain();
+      const lp = state.audioCtx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 920;
+      gain.gain.value = 0.0001;
+      lp.connect(gain); gain.connect(state.audioCtx.destination);
+      gain.gain.setTargetAtTime(0.085, state.audioCtx.currentTime, 0.25);
+      state.synthGain = gain;
+      state.synthOscs = chord.map((freq, idx) => {
+        const osc = state.audioCtx.createOscillator();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.value = freq;
+        osc.connect(lp);
+        osc.start();
+        return osc;
+      });
+    }
+
+    let lastChordIdx = -1;
+    function renderAt(sec) {
+      state.cur = Math.max(0, Math.min(state.dur, sec));
+      document.getElementById('scrubber').value = state.cur.toFixed(2);
+      document.getElementById('timeCur').textContent = fmt(state.cur);
+      document.getElementById('timeDur').textContent = fmt(state.dur);
+
+      const lineIdx = Math.max(0, state.lines.findIndex((l) => state.cur >= l.t && state.cur < l.e));
+      const activeIdx = lineIdx >= 0 ? lineIdx : state.lines.length - 1;
+      const line = state.lines[activeIdx] || DEMO_LINES[0];
+      const prevLine = activeIdx > 0 ? state.lines[activeIdx - 1] : null;
+      const nextLine = activeIdx + 1 < state.lines.length ? state.lines[activeIdx + 1] : null;
+
+      document.documentElement.style.setProperty('--stage-accent', line.accent || '#f6ce78');
+      if (line.bg) document.documentElement.style.setProperty('--stage-bg', line.bg);
+      document.getElementById('moodLabel').textContent = line.label || 'Synced Lyrics';
+
+      const heroEl = document.getElementById('heroWord');
+      const topEl = document.getElementById('ctxTop');
+      const botEl = document.getElementById('ctxBot');
+      if (state.mode === 'verse') {
+        heroEl.classList.add('is-verse');
+        heroEl.textContent = line.text;
+        topEl.textContent = prevLine ? prevLine.text : '';
+        botEl.textContent = nextLine ? nextLine.text : '';
+      } else {
+        heroEl.classList.remove('is-verse');
+        const words = line.text.split(/\s+/).filter(Boolean);
+        const span = Math.max(0.4, (line.e || line.t + 3.5) - line.t);
+        const wIdx = Math.min(words.length - 1, Math.max(0, Math.floor(((state.cur - line.t) / span) * words.length)));
+        heroEl.innerHTML = formatOrp(words[wIdx] || '');
+        topEl.textContent = words.slice(Math.max(0, wIdx - 4), wIdx).join(' ');
+        botEl.textContent = words.slice(wIdx + 1, wIdx + 5).join(' ');
+      }
+
+      const beat = Math.exp(-((state.cur % 0.6) / 0.14));
+      document.getElementById('moodDot').style.transform = `scale(${state.playing ? (1 + beat * 0.55).toFixed(2) : 1})`;
+      if (state.source === 'local' && state.analyser && state.freqBuf && state.playing) {
+        state.analyser.getByteFrequencyData(state.freqBuf);
+        eqBars.forEach((b, i) => {
+          const val = state.freqBuf[Math.min(state.freqBuf.length - 1, Math.floor(i * 4.5))] / 255;
+          b.style.height = `${Math.max(14, Math.round(val * 100))}%`;
+        });
+      } else {
+        eqBars.forEach((b, i) => {
+          const h = state.playing
+            ? Math.max(14, Math.min(100, Math.round((Math.pow(1 - i / 15, 1.3) * beat * 0.65 + 0.25 + 0.25 * Math.sin(state.cur * (2.8 + i * 0.5) + i)) * 100)))
+            : 16;
+          b.style.height = `${h}%`;
+        });
+      }
+
+      if (state.source === 'demo' && state.playing && activeIdx !== lastChordIdx && line.chord) {
+        lastChordIdx = activeIdx;
+        startSynth(line.chord);
+      }
+    }
+
+    function tick() {
+      if (!state.playing) return;
+      let t = state.cur;
+      if (state.source === 'local' && state.audioEl) {
+        t = state.audioEl.currentTime || 0;
+        if (state.audioEl.ended) { pause(); renderAt(0); return; }
+      } else {
+        t = state.baseSec + (performance.now() - state.startedAt) * 0.001;
+        if (t >= state.dur) { t = 0; state.baseSec = 0; state.startedAt = performance.now(); lastChordIdx = -1; }
+      }
+      renderAt(t);
+      state.raf = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      state.playing = true;
+      setPlayIcon(true);
+      if (state.source === 'local' && state.audioEl) {
+        if (state.audioCtx?.state === 'suspended') state.audioCtx.resume().catch(() => {});
+        state.audioEl.play().catch(() => {});
+      } else {
+        state.baseSec = state.cur >= state.dur - 0.1 ? 0 : state.cur;
+        state.startedAt = performance.now();
+        lastChordIdx = -1;
+      }
+      cancelAnimationFrame(state.raf);
+      state.raf = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      state.playing = false;
+      setPlayIcon(false);
+      cancelAnimationFrame(state.raf);
+      if (state.source === 'local' && state.audioEl) {
+        state.audioEl.pause();
+      } else {
+        stopSynth();
+      }
+      renderAt(state.cur);
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => (state.playing ? pause() : play()));
+    document.getElementById('scrubber').addEventListener('input', (e) => {
+      const val = Number(e.target.value) || 0;
+      if (state.source === 'local' && state.audioEl) state.audioEl.currentTime = val;
+      else { state.baseSec = val; state.startedAt = performance.now(); lastChordIdx = -1; }
+      renderAt(val);
+    });
+    document.getElementById('modeWord').addEventListener('click', () => {
+      state.mode = 'word';
+      document.getElementById('modeWord').classList.add('active');
+      document.getElementById('modeVerse').classList.remove('active');
+      renderAt(state.cur);
+    });
+    document.getElementById('modeVerse').addEventListener('click', () => {
+      state.mode = 'verse';
+      document.getElementById('modeVerse').classList.add('active');
+      document.getElementById('modeWord').classList.remove('active');
+      renderAt(state.cur);
+    });
+
+    function parseLrcText(raw, dur) {
+      const out = [];
+      const re = /\[(\d{1,2}):(\d{2}(?:\.\d{1,3})?)\]\s*(.+)/g;
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const t = Number(m[1]) * 60 + Number(m[2]);
+        const text = m[3].trim();
+        if (text) out.push({ t, e: t + 4, text, label: 'Synced Lyrics', accent: '#f6ce78' });
+      }
+      out.sort((a, b) => a.t - b.t);
+      for (let i = 0; i < out.length; i += 1) {
+        out[i].e = i + 1 < out.length ? Math.max(out[i].t + 0.5, out[i + 1].t) : Math.max(out[i].t + 3, dur || out[i].t + 4);
+      }
+      return out;
+    }
+
+    document.getElementById('pickBtn').addEventListener('click', () => document.getElementById('audioPicker').click());
+    document.getElementById('audioPicker').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      pause();
+      const status = document.getElementById('localStatus');
+      const rawTitle = file.name.replace(/\.[^.]+$/, '').replace(/^\d+\s*[-_.]\s*/, '').replace(/_/g, ' ').trim();
+      const parts = rawTitle.split(/\s+[-–—]\s+/);
+      const artist = parts.length > 1 ? parts[0].trim() : '';
+      const title = parts.length > 1 ? parts.slice(1).join(' - ').trim() : rawTitle;
+
+      if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+      state.objectUrl = URL.createObjectURL(file);
+      if (!state.audioEl) {
+        state.audioEl = new Audio();
+        state.audioCtx = state.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const src = state.audioCtx.createMediaElementSource(state.audioEl);
+        state.analyser = state.audioCtx.createAnalyser();
+        state.analyser.fftSize = 256;
+        state.freqBuf = new Uint8Array(state.analyser.frequencyBinCount);
+        src.connect(state.analyser);
+        state.analyser.connect(state.audioCtx.destination);
+      }
+      state.audioEl.src = state.objectUrl;
+      state.source = 'local';
+      await new Promise((res) => {
+        state.audioEl.onloadedmetadata = res;
+        state.audioEl.onerror = res;
+        setTimeout(res, 1500);
+      });
+      state.dur = Number.isFinite(state.audioEl.duration) && state.audioEl.duration > 0 ? state.audioEl.duration : 180;
+      document.getElementById('scrubber').max = String(state.dur);
+      document.getElementById('trackTitle').textContent = title || file.name;
+      document.getElementById('trackSub').textContent = `${artist || 'Local Audio'} · Private in Browser`;
+      state.lines = [{ t: 0, e: state.dur, label: 'Listening Locally', accent: '#7dd3fc', bg: 'radial-gradient(ellipse 66% 56% at 50% 45%, rgba(44,104,148,0.44) 0%, rgba(14,18,28,0.94) 68%, #060910 100%)', text: title || file.name }];
+      status.textContent = 'Looking up synced lyrics…';
+      renderAt(0);
+      play();
+
+      try {
+        const q = encodeURIComponent([artist, title].filter(Boolean).join(' '));
+        const res = await fetch(`https://lrclib.net/api/search?q=${q}`);
+        if (res.ok) {
+          const rows = await res.json();
+          const hit = (Array.isArray(rows) ? rows : []).find((r) => r.syncedLyrics);
+          if (hit?.syncedLyrics) {
+            const parsed = parseLrcText(hit.syncedLyrics, state.dur);
+            if (parsed.length) {
+              state.lines = parsed;
+              status.textContent = `Matched synced lyrics for "${hit.trackName || title}".`;
+              renderAt(state.audioEl.currentTime || 0);
+              return;
+            }
+          }
+        }
+        status.textContent = 'Playing locally — no synced lyrics found for this filename.';
+      } catch {
+        status.textContent = 'Playing locally — lyric lookup unavailable right now.';
+      }
+    });
+
+    renderAt(0);
+  </script>
+</body>
+</html>
