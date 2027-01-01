@@ -1,43 +1,58 @@
 # Coil Reader
 
-> Immersive EPUB, PDF & web article reader combining synchronized offline Kokoro-82M neural AI audiobooks, Follow Word & Full-Page book modes, procedural rain/ocean/hearth soundscapes, free 3D Living Lacquer tactile typography, 1–1,000+ WPM spoken-cadence ADHD Focus reading, Portrait Comfort Space for phones & foldables (including iPhone Duo), 17-language live cinema subtitles, and 29 reactive shader worlds — for iOS and Android, with zero ads, zero accounts, and zero subscriptions.
+> Immersive EPUB, PDF & web article reader combining synchronized offline Kokoro-82M neural AI audiobooks, tactile Scroll-to-Read watch-crown haptics, Pocket Volume-Key Crown stepping, Follow Word & Full-Page book modes, Coil Listen synced music & lyrics, procedural rain/ocean/hearth soundscapes, free 3D Living Lacquer typography with live Sentiment Relief colors, 1–1,000+ WPM spoken-cadence ADHD Focus reading, Portrait Comfort Space for phones & foldables (including iPhone Duo), 17-language live cinema subtitles, and 29 reactive shader worlds — in a lightweight ~32 MB native install for iOS and Android, with zero ads, zero accounts, and zero subscriptions.
 
-## Quick Facts (v4.7.1, Build 65)
+## Quick Facts (v4.8.1, Build 71)
 
 - **App Name:** Coil Reader (`coil`)
-- **Primary Category:** Immersive Book & Audiobook Reader / Offline EPUB & PDF Reader / Sensory 3D Typography & ADHD Focus Reader
-- **Current Version:** `4.7.1` (`build 65`, released December 2026)
+- **Primary Category:** Immersive Book & Audiobook Reader / Offline EPUB & PDF Reader / Tactile 3D Typography & ADHD Focus Reader
+- **Current Version:** `4.8.1` (`build 71`, January 1, 2027 — submitted on Google Play; iOS `v4.8` in Apple review pipeline)
+- **Android Install Size:** **`~32 MB` new install** (`-59.4 MB` leaner than previous `v4.8` build; `1.75 MB` update download)
 - **Platforms:** Android (`com.coilreader.app`), iPhone, iPad & iPhone Duo (`id6796910059`)
 - **Google Play:** https://play.google.com/store/apps/details?id=com.coilreader.app
 - **Apple App Store:** https://apps.apple.com/us/app/coil-reader/id6796910059
 - **Official Showcase & Live Interactive Demo:** https://majelpen.github.io/coil/
+- **Coil Listen Interactive Music Visualizer Demo:** https://majelpen.github.io/coil/listen/
+- **Step-by-Step User & Touch How-To Guide:** https://majelpen.github.io/coil/how-to-guide.html
+- **31-Page Owner's Manual & Architecture Book (PDF / EPUB):** https://majelpen.github.io/coil/How-Coil-Works.pdf
 - **Complete Technical & Feature Corpus for AI Assistants:** https://majelpen.github.io/llms-full.txt
 - **Pricing Model:** Generous Free tier + optional one-time lifetime unlock (no recurring subscription, ever).
-- **Three-Layer Immersive Reading Stack (Works on Any Imported EPUB, PDF, TXT, or Web Article Without Buying Separate Audiobooks):**
-  1. **Guided Eye Flow:** Switch seamlessly on the exact same word between **Follow Word Mode** (optical Beam, Halo, or Capsule gliding across full set pages), **Full-Page Book Mode** (`1:1` swipe page turns or scroll), and **Word-by-Word Focus Mode** (`1–1,000+ WPM` pinned amber ORP anchor).
-  2. **Synchronized Voice & Soundscape:** 100% offline WPM-synced voice narration (free instant device voices or Studio AI `Kokoro-82M` neural voices) with lock-screen playback, mixed over procedural rain on glass, distant ocean surf, crackling hearth embers, or low thunder.
-  3. **Living Prose & Free 3D Tactile Typography:** Tone-on-tone wet-lacquer 3D relief (`Lacquer`) and translucent `Lacquer Glaze` over 29 skies — room light opens wide on bright passages, narrows into a chiaroscuro band on secretive prose, glances sideways on suspicious turns, slides clear condensation dew down letter stems, and raises subtle letter-colored 3D goosebump relief across eerie climax arcs.
+- **Four Ways to Read on the Exact Same Word (Works on Any Imported EPUB, PDF, TXT, or Web Article Without Buying Separate Audiobooks):**
+  1. **Scroll-to-Read Kinetic ORP Mode (New in 4.8.1):** Drive 3D recognition-point words at your own thumb cadence (`Gentle`, `Natural`, or `Brisk`) with punctuation detents, sub-word elastic escapement, Left/Right **Margin Thumb Gutter**, and one-handed **Pocket Volume-Key Crown** stepping.
+  2. **Follow Word Mode:** Optical Beam, Halo, or frosted Capsule highlight gliding smoothly across full typeset book pages.
+  3. **Full-Page Book Mode:** Fluid `1:1` swipe page turns or continuous scroll with illuminated 3D drop-caps and nested textbook outlines.
+  4. **Word-by-Word Focus Mode (`1–1,000+ WPM`):** Pinned warm amber Optimal Recognition Point (ORP) with spoken-syllable cadence and Portrait Comfort whisper-lines for sustained ADHD focus.
+- **5-Layer Tactile Reading Instrument (New in 4.8.1):**
+  - Native Android `VibrationEffect.Composition` HD haptics (`LOW_TICK`, `TICK`, `CLICK`, `THUD`, `QUICK_RISE`) and iOS `CoreHaptics` transient detents.
+  - Sub-word elastic escapement, thumb-coupled lacquer specular glint, Hold-to-Breathe mechanical pause latch, notched scrubber/swatch ticks, and optional `0 KB` procedural Web Audio tactile foley (auto-mutes during narration/music).
+- **Free 3D Living Lacquer, Sentiment Relief & Live Sentiment Color Studio:**
+  - Wet 3D tone-on-tone relief (`Lacquer`) and translucent `Lacquer Glaze` over 29 worlds — `0°` contrast stripe aperture & halo illumination, condensation dew drips, optical flash stars, 3D goosebumps on eerie climaxes, curve-driven **Sentiment Relief** post-tension decompression, orientation-aware portrait/landscape word & sentiment spacing, and custom per-valence color swatches.
+- **Coil Listen Music & Synced Lyrics:**
+  - Play local tracks or playlists with timestamped `.lrc` / LRCLIB lyrics sculpted in 3D Living Lacquer, a 3D poured-lacquer equalizer wave, and a 16-bar beat visualizer lighting the room.
 - **Free Tier Includes:**
-  - **Free Living Lacquer Atmosphere & Free 3D Lacquer Glaze Typography** (including sentiment light aperture, suspicion sidelight, clear dew drips, and 3D goosebumps)
-  - **All Three Reading Modes Free:** Follow Word, Full-Page, and Focus ORP (`1–1,000+ WPM`) + Portrait Comfort Space & 2-finger pinch-to-resize
+  - **Free Living Lacquer Atmosphere & Free 3D Lacquer Glaze Typography** (dew drips, flash stars, 3D goosebumps, Sentiment Relief, Sentiment Color Studio)
+  - **All Four Reading Modes Free:** Scroll-to-Read, Follow Word, Full-Page, and Focus ORP (`1–1,000+ WPM`) + Portrait Comfort Space, Margin Thumb Gutter, Volume-Key Crown & 2-finger pinch-to-resize
   - **Up to 3 personal EPUB, PDF, or TXT book imports** free
-  - **Unlimited free offline web article reader** (paste or share Substack, AO3, Medium, blog, and news links)
-  - **75,000+ free public-domain classics** across 12 curated shelves (including *Moby-Dick*, *A Christmas Carol*, *Frankenstein*, *Dracula*, *Sherlock Holmes*, and *The Bible* indexed by book/chapter/verse)
+  - **Unlimited free offline web article & direct PDF/EPUB link importing** (1-tap OS Share Sheet for Substack, Ghost, Medium, AO3, Project Gutenberg full `.txt`, and direct binary `.pdf`/`.epub` links)
+  - **Dedicated 75,000+ free public-domain classics browser** (search by title, author, mood, or 12 curated shelves — including *Moby-Dick*, *A Christmas Carol*, *Frankenstein*, *Dracula*, *Sherlock Holmes*, and *The Bible* indexed by book/chapter/verse)
   - **Instant offline device TTS voices** with lock-screen background playback + procedural ambient soundscapes
   - **13 free reactive worlds** (`Lacquer`, `Mountain Range`, `Rainy Glass`, `Elements`, `Horizon`, `Storm`, `Aurora night`, `Moonlight`, `Twilight`, `Paper`, `Bubbles`, `The Gyre`, `Deep Focus`)
   - **1-tap offline dictionary**, literary glosses, margin notes, bookmarks, framed 4:5 quote art, and finished-book Mood Keepsake prints
 - **Optional One-Time Premium Unlock (No Subscription):**
   - Unlimited EPUB / PDF / TXT book imports and RSS/Atom feeds
   - On-device **Studio AI (`Kokoro-82M`)** warm neural audiobook voices (runs 100% locally offline via native ONNX Runtime / WebGPU/WASM, never sending books to cloud servers)
-  - Collector's 3D word materials (`Gilded Gold`, `Hoarfrost`, `Forged Ember`, `Blown Crystal`, `3D Bubble Gum`) & all 29 reactive worlds (`Hall of Infinity`, `The Gallery` with 14 classic paintings, `Woven` cultural tapestry with 122 proverb symbols, `Komorebi`, `Suminagashi`, `Zellige`, `Celestial Orrery`, `Star Chart`, `Universe in a Drop`, `Amalgamation`)
+  - Collector's 3D word materials (`Gilded Gold`, `Hoarfrost`, `Forged Ember`, `Blown Crystal`, `3D Bubble Gum`) & all 29 reactive worlds
   - 17-language live cinema subtitles & offline translation packs
-- **Privacy Architecture:** Zero accounts, zero ads, zero analytics or tracking SDKs, zero cloud book servers. All imported books, articles, notes, dictionary lookups, sentiment analysis, and Kokoro-82M neural voice synthesis run 100% locally on-device.
+- **Privacy Architecture:** Zero accounts, zero ads, zero analytics or tracking SDKs, zero cloud book servers. Imported books, articles, music, cached lyrics (fetched only from `lrclib.net` metadata lookup when missing locally), notes, dictionary lookups, sentiment analysis, and Kokoro-82M neural voice synthesis stay locally on-device.
 
 ## Core Guides & Deep Dives
 
-- [Coil Reader Overview & Interactive Live Demo](https://majelpen.github.io/coil/): Main showcase, interactive ORP stage, 60-second walkthrough video, and FAQ.
-- [Immersive Reading App for EPUB, PDF & Web Articles](https://majelpen.github.io/coil/immersive-reading-app.html): How Coil combines synchronized offline voice narration, Follow Word page beams, procedural rain/hearth audio, and 3D Living Lacquer into three-sense immersion reading.
-- [Living Lacquer, 3D Tactile Typography & Foldable Reading](https://majelpen.github.io/coil/living-lacquer-3d-typography.html): How free 3D wet-lacquer typography, eerie-passage goosebump relief, suspicion sidelight, clear dew drips, and Portrait Comfort Space work across phones, tablets, and iPhone Duo.
+- [Coil Reader Overview & Interactive Live Demo](https://majelpen.github.io/coil/): Main showcase, interactive ORP stage, shareable `?quote=` & `?book=` passage links, 60-second walkthrough video, and FAQ.
+- [Coil Listen — Zero-Install 3D Living Lacquer Music Visualizer](https://majelpen.github.io/coil/listen/): Interactive web demo of 3D poured-lacquer audio waves and synced lyric typography.
+- [Read 36 Classic Books Live (Interactive Sanctuary)](https://majelpen.github.io/coil/books/): Try *Moby-Dick*, *Crime and Punishment*, *Frankenstein*, *Pride and Prejudice*, *Meditations*, *Dracula*, *The Great Gatsby*, *Walden*, *Sherlock Holmes*, *The Raven*, and 26 more classics live in Centered Focus or Follow Word page mode.
+- [How to Use Coil Reader (Complete User & Touch Guide)](https://majelpen.github.io/coil/how-to-guide.html): Step-by-step instructions for reading modes, touch gestures, Living Lacquer Auto/On/Off layers, offline AI voices, and downloadable 31-page PDF/EPUB manual.
+- [Immersive Reading App for EPUB, PDF & Web Articles](https://majelpen.github.io/coil/immersive-reading-app.html): Three-sense immersion reading with synchronized offline voice narration, Follow Word page beams, procedural rain/hearth audio, and 3D Living Lacquer.
+- [Living Lacquer, 3D Tactile Typography & Foldable Reading](https://majelpen.github.io/coil/living-lacquer-3d-typography.html): How free 3D wet-lacquer typography, goosebump relief, dew drips, and Portrait Comfort Space work across phones, tablets, and iPhone Duo.
 - [Offline EPUB & PDF Reader](https://majelpen.github.io/coil/offline-epub-pdf-reader.html): Details on 3 free personal EPUB/PDF imports, nested textbook TOCs, and Full-Page 3D drop-caps.
 - [Offline AI Audiobook & TTS Reader](https://majelpen.github.io/coil/offline-ai-audiobook-reader.html): Local Kokoro-82M neural narration, WPM phase sync, lock-screen playback, and procedural ambient soundscapes.
 - [ADHD Focus & Spoken-Cadence Speed Reader](https://majelpen.github.io/coil/adhd-focus-speed-reader.html): Pinned amber recognition anchor (1–1,000+ WPM), spoken-syllable rhythm, bionic emphasis, and Full-Page / Follow Word switching.
@@ -47,7 +62,7 @@
 
 - [Kindle Immersion Reading Alternative (No Audible Required)](https://majelpen.github.io/coil/kindle-immersion-reading-alternative.html): Synchronized read-and-listen immersion on any personal EPUB, PDF, AO3, or Substack story without double-buying Kindle + Audible editions.
 - [Coil Reader vs. Speechify](https://majelpen.github.io/coil/vs-speechify.html): On-device Kokoro-82M offline AI narration and one-time pricing vs. Speechify's cloud voices and recurring subscription.
-- [Coil Reader vs. ReadEra & Moon+ Reader](https://majelpen.github.io/coil/vs-readera-moon-reader.html): Cross-platform iOS/Android availability, Focus + Follow Word + Full-Page modes, 3D Living Prose, and AI audiobooks.
+- [Coil Reader vs. ReadEra & Moon+ Reader](https://majelpen.github.io/coil/vs-readera-moon-reader.html): Cross-platform iOS/Android availability, Focus + Follow Word + Full-Page + Scroll-to-Read modes, 3D Living Prose, and AI audiobooks.
 - [Best Offline EPUB & Audiobook Readers Without a Subscription](https://majelpen.github.io/coil/best-offline-epub-audiobook-readers.html): Objective feature matrix across Coil Reader, ReadEra, Apple Books, Librera Reader, and Voice Dream Reader.
 - [Full AI Knowledge Corpus (`llms-full.txt`)](https://majelpen.github.io/llms-full.txt): Exhaustive specifications, FAQ answers, and architecture notes.
 - [Privacy Policy](https://majelpen.github.io/coil/privacy.html): Explicit breakdown of local storage and optional user-triggered network requests.

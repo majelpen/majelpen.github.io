@@ -5,6 +5,7 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const URL_LIST = [
   "https://majelpen.github.io/",
   "https://majelpen.github.io/coil/",
+  "https://majelpen.github.io/coil/listen/",
   "https://majelpen.github.io/coil/books/",
   "https://majelpen.github.io/coil/how-to-guide.html",
   "https://majelpen.github.io/coil/immersive-reading-app.html",
@@ -22,6 +23,8 @@ const URL_LIST = [
   "https://majelpen.github.io/coil/licenses.html",
   "https://majelpen.github.io/llms.txt",
   "https://majelpen.github.io/llms-full.txt",
+  "https://majelpen.github.io/coil/llms.txt",
+  "https://majelpen.github.io/coil/llms-full.txt",
   "https://majelpen.github.io/coil/books/a-christmas-carol.html",
   "https://majelpen.github.io/coil/books/a-tale-of-two-cities.html",
   "https://majelpen.github.io/coil/books/alice-in-wonderland.html",
